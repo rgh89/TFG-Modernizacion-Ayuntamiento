@@ -29,12 +29,18 @@ El servidor representa los recursos internos que requieren acceso desde determin
 
 ### Planta baja
 
-Zona principalmente orientada a la atención al ciudadano:
+Zona principalmente orientada a la atención al ciudadano y que incluye también una zona diferenciada para Policía Local:
 
 - Registro.
 - Tributos y Recaudación.
 - Puestos de atención al ciudadano.
-- Switch de acceso de planta baja.
+- Zona de Policía Local.
+- Switch de acceso de planta baja (SW-PB).
+- AP-01 para la zona general.
+- AP-04 para la zona de Policía Local.
+- Una impresora general de planta.
+- Una impresora de pequeño formato destinada a Registro.
+- Una impresora propia para Policía Local.
 
 ### Planta primera
 
@@ -43,7 +49,9 @@ Zona destinada principalmente a gestión administrativa:
 - Secretaría y Alcaldía.
 - Intervención y Tesorería.
 - Recursos Humanos.
-- Switch de acceso de planta primera.
+- Switch de acceso de planta primera (SW-P1).
+- AP-02.
+- Una impresora general de planta.
 
 ### Planta segunda
 
@@ -51,7 +59,9 @@ Zona destinada a servicios técnicos:
 
 - Urbanismo.
 - Informática.
-- Switch de acceso de planta segunda.
+- Switch de acceso de planta segunda (SW-P2).
+- AP-03.
+- Una impresora general de planta.
 - CPD principal.
 
 ### CPD
@@ -67,7 +77,9 @@ Desde el switch del CPD partirán los enlaces troncales hacia los tres switches 
 
 ### Zona de Policía Local
 
-La Policía Local se considera una zona diferenciada dentro de la misma sede municipal. Sus equipos pertenecerán a un segmento lógico independiente debido a las características particulares del servicio. Su conexión física al switch de acceso correspondiente se concretará durante el diseño detallado de la topología.
+La Policía Local se ubicará físicamente en una zona diferenciada de la planta baja y sus equipos se conectarán al SW-PB. A pesar de compartir switch físico con Registro, Tributos/Recaudación y los puestos de atención al ciudadano, los equipos de Policía pertenecerán a la VLAN 40 - POLICIA.
+
+La zona dispondrá de AP-04 y de una impresora propia. Esta distribución permite representar de forma práctica la independencia entre ubicación física y segmentación lógica: diferentes servicios conectados al mismo switch pueden permanecer separados mediante VLAN.
 
 Esta distribución permite relacionar la organización física del edificio con la infraestructura de switching. La segmentación principal de los puestos de usuario seguirá la distribución por plantas, manteniendo segmentos específicos para aquellos elementos que, por su función, requieran un tratamiento diferenciado.
 
