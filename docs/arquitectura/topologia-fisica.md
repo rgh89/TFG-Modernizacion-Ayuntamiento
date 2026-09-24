@@ -140,3 +140,28 @@ La topología diferencia la distribución física de la segmentación lógica. P
 Los enlaces troncales permiten extender estas VLAN hasta SW-CPD y el FortiGate. El firewall será el responsable de aplicar la matriz de comunicaciones definida para determinar qué tráfico puede pasar entre los diferentes segmentos.
 
 Esta distribución será la referencia para la posterior implementación del laboratorio y para documentar las configuraciones de switching y firewall.
+
+
+## Equipamiento seleccionado
+
+Para mantener una solución homogénea y proporcionada al tamaño de la sede, se selecciona la gama **HPE Networking Instant On** para la electrónica de acceso.
+
+### Switching
+
+- **SW-CPD:** HPE Networking Instant On 1960 **JL806A**, 24 puertos Gigabit, 2 puertos 10GBASE-T y 2 SFP+.
+- **SW-PB:** HPE Networking Instant On 1960 **JL809A**, 48 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
+- **SW-P1:** HPE Networking Instant On 1960 **JL807A**, 24 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
+- **SW-P2:** HPE Networking Instant On 1960 **JL807A**, 24 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
+
+### Red inalámbrica
+
+Se seleccionan **cuatro HPE Networking Instant On AP22**, puntos de acceso interiores Wi-Fi 6. La distribución prevista es:
+
+- AP-01: planta baja.
+- AP-02: planta 1.
+- AP-03: planta 2.
+- AP-04: zona de Policía Local.
+
+Los AP se alimentarán mediante PoE desde los switches de acceso. Se configurarán, como mínimo, una red inalámbrica corporativa asociada a la VLAN 80 y una red de invitados asociada a la VLAN 90. La administración de la infraestructura se mantendrá separada mediante la VLAN 70.
+
+La elección de una misma familia para switching y Wi-Fi simplifica la administración de la infraestructura sin trasladar al switching la función de control entre VLAN, que permanecerá centralizada en el firewall.
