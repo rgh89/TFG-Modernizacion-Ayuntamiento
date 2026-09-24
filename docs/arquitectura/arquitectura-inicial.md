@@ -34,9 +34,11 @@ El presente TFG se limita al diseño, implementación y validación de esta fase
 
 La infraestructura contará con un switch principal situado en el CPD y tres switches de acceso, uno para cada planta del edificio. Los puestos de trabajo, impresoras y puntos de acceso se conectarán a los switches de acceso, mientras que el servidor se conectará al switch del CPD.
 
-El Ayuntamiento dispone de un servidor físico ubicado en el CPD, de características similares a un HPE ProLiant, que se reutilizará como plataforma de virtualización. Sobre este equipo se representarán dos máquinas virtuales de servidor: un servidor Windows con Active Directory Domain Services y DNS, y un servidor Linux destinado al servicio de archivos mediante SMB/Samba.
+El Ayuntamiento dispone previamente de servicios corporativos de Active Directory, DNS y almacenamiento compartido para dar servicio a los puestos de trabajo municipales. Estos servicios forman parte de la infraestructura existente antes de iniciar el proyecto de modernización de la red.
 
-Estos servicios proporcionarán recursos corporativos reales sobre los que validar las políticas de comunicación. No obstante, la implantación y evaluación detallada de Active Directory no constituye el objeto principal del TFG; se utilizará como servicio auxiliar para disponer de un entorno corporativo representativo.
+Para representar esta situación en el laboratorio, se reutilizará un servidor físico ubicado en el CPD, de características similares a un HPE ProLiant, como plataforma de virtualización. Sobre este equipo se reproducirán dos máquinas virtuales: un servidor Windows con Active Directory Domain Services y DNS, y un servidor Linux destinado al servicio de archivos mediante SMB/Samba.
+
+La instalación realizada en el laboratorio tendrá únicamente el nivel de configuración necesario para reproducir los servicios ya existentes y validar las comunicaciones a través de la nueva arquitectura de red. La implantación, migración o evaluación detallada de Active Directory y del servicio de archivos no forma parte del alcance del TFG.
 
 ## 4. Distribución física y organizativa
 
@@ -85,8 +87,8 @@ El CPD se ubicará en la planta segunda, próximo al área de Informática. En �
 - Firewall FortiGate.
 - Switch principal de CPD.
 - Servidor físico reutilizado como host de virtualización.
-- Máquina virtual Windows Server con Active Directory Domain Services y DNS.
-- Máquina virtual Linux con servicio de archivos SMB/Samba.
+- Máquina virtual Windows Server que reproduce los servicios existentes de Active Directory Domain Services y DNS.
+- Máquina virtual Linux que reproduce el servicio existente de archivos mediante SMB/Samba.
 
 Desde el switch del CPD partirán los enlaces troncales hacia los tres switches de acceso de las plantas. El enlace entre el FortiGate y el switch del CPD transportará las VLAN necesarias para que el firewall actúe como puerta de enlace y punto de control de las comunicaciones entre segmentos.
 
