@@ -10,8 +10,6 @@ El objetivo de definir este escenario no es reproducir de forma exacta una entid
 
 ## 2. Infraestructura de partida
 
-Para el escenario inicial se considera la siguiente infraestructura de comunicaciones:
-
 | Elemento | Cantidad aproximada |
 | --- | ---: |
 | Empleados | 45 |
@@ -28,8 +26,6 @@ Los puestos de trabajo, impresoras, servidor y puntos de acceso comparten la inf
 El servidor representa los recursos internos que requieren acceso desde determinados equipos corporativos. Su función concreta no constituye el objeto de estudio del TFG, ya que se utilizará principalmente como recurso de red para comprobar las políticas de comunicación definidas posteriormente.
 
 ## 3. Distribución física y organizativa
-
-A efectos del proyecto se establece una distribución representativa de los departamentos municipales:
 
 ### Planta baja
 
@@ -58,23 +54,23 @@ Zona destinada a servicios técnicos:
 
 La Policía Local se considera una zona diferenciada dentro de la misma sede municipal. Sus equipos pertenecerán a un segmento lógico independiente debido a las características particulares del servicio.
 
-Esta distribución permite relacionar la organización física del edificio con la infraestructura de switching sin hacer depender la segmentación lógica de la ubicación física de los equipos. Las VLAN podrán estar disponibles en los switches que las necesiten mediante enlaces troncales IEEE 802.1Q.
+Esta distribución permite relacionar la organización física del edificio con la infraestructura de switching. La segmentación principal de los puestos de usuario seguirá la distribución por plantas, manteniendo segmentos específicos para aquellos elementos que, por su función, requieran un tratamiento diferenciado.
 
 ## 4. Criterio de segmentación previsto
 
-La futura arquitectura combinará dos criterios de segmentación.
+La futura arquitectura combinará la distribución física por plantas con la separación funcional de determinados recursos.
 
-Por una parte, los puestos de usuario se separarán de acuerdo con el departamento o función municipal al que pertenezcan. Se contemplarán inicialmente segmentos diferenciados para Secretaría, Registro, Intervención, Recursos Humanos, Tributos, Urbanismo, Policía Local e Informática.
+Los puestos cableados de la planta baja formarán un segmento lógico; los de la planta primera, un segundo segmento; y los de la planta segunda, donde se encuentran Urbanismo e Informática, un tercer segmento. Policía Local dispondrá de un segmento independiente.
 
-Por otra parte, determinados elementos de la infraestructura dispondrán de segmentos funcionales independientes. Se diferenciarán los servidores, las impresoras, la gestión de los dispositivos de red y los accesos inalámbricos corporativo y de invitados.
+Adicionalmente, se establecerán segmentos específicos para servidores, impresoras, gestión de infraestructura, Wi-Fi corporativa y Wi-Fi de invitados.
 
-Se distinguirá expresamente entre la red de Informática y la red de Gestión. La primera corresponderá a los puestos de trabajo habituales del personal técnico, mientras que la segunda estará reservada a las interfaces y elementos utilizados para administrar la infraestructura de comunicaciones. El acceso desde Informática hacia Gestión deberá estar controlado mediante las políticas definidas posteriormente.
+La red de Gestión estará reservada a las interfaces y elementos utilizados para administrar switches, puntos de acceso, firewall y otros dispositivos de comunicaciones. Su acceso estará restringido y se controlará mediante las políticas definidas posteriormente.
 
 La definición definitiva de identificadores de VLAN, direccionamiento IP y comunicaciones permitidas se realizará en documentos específicos durante la fase de diseño.
 
 ## 5. Situación inicial de la red
 
-La situación de partida representa una infraestructura que ha crecido progresivamente y que dispone de una segmentación lógica limitada. Los distintos tipos de dispositivos comparten una red con escasa separación entre departamentos, recursos internos, impresoras, elementos de infraestructura y accesos inalámbricos.
+La situación de partida representa una infraestructura que ha crecido progresivamente y que dispone de una segmentación lógica limitada. Los distintos tipos de dispositivos comparten una red con escasa separación entre zonas de trabajo, recursos internos, impresoras, elementos de infraestructura y accesos inalámbricos.
 
 Esta situación no implica que todos los dispositivos puedan necesariamente utilizar todos los servicios, pero sí dificulta establecer de forma centralizada qué comunicaciones deben permitirse entre grupos de equipos con funciones diferentes.
 
@@ -82,9 +78,7 @@ El acceso inalámbrico presenta igualmente una separación insuficiente entre lo
 
 ## 6. Limitaciones identificadas
 
-A partir del escenario inicial se identifican las siguientes limitaciones principales:
-
-- Segmentación lógica insuficiente entre departamentos y tipos de dispositivos.
+- Segmentación lógica insuficiente entre las diferentes zonas y tipos de dispositivos.
 - Ausencia de una separación específica para los elementos de gestión de la infraestructura.
 - Ausencia de una política explícita que determine qué segmentos pueden comunicarse entre sí.
 - Dificultad para restringir las comunicaciones hacia servidores e impresoras en función del origen.
