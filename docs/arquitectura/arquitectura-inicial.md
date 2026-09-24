@@ -26,12 +26,12 @@ El presente TFG se limita al diseño, implementación y validación de esta fase
 | --- | ---: |
 | Empleados | 45 |
 | Sedes | 1 |
-| Switches gestionables | 4 |
+| Switches existentes no gestionables o con capacidades insuficientes | 4 |
 | Puntos de acceso inalámbrico | 4 |
 | Impresoras de red | 5 |
 | Servidor físico | 1 |
 | Máquinas virtuales de servidor | 2 |
-| Firewall | 1 |
+| Firewall existente / elemento perimetral a sustituir o renovar | 1 |
 | Router/ONT del operador | 1 |
 
 Como parte de la modernización se sustituirán los switches actuales, de tipo no gestionable o con capacidades insuficientes para la segmentación requerida, por nueva electrónica gestionable. También se sustituirán los puntos de acceso inalámbrico existentes, cuya capacidad de configuración y separación de redes es limitada, por nuevos AP gestionables. La arquitectura propuesta contará con un switch principal situado en el CPD y tres switches de acceso, uno para cada planta del edificio. Los puestos de trabajo, impresoras y puntos de acceso reutilizarán, con carácter general, el cableado estructurado existente y se conectarán a los nuevos switches de acceso, mientras que el servidor se conectará al switch del CPD.
@@ -112,7 +112,7 @@ Adicionalmente, se establecerán segmentos específicos para servidores, impreso
 
 La red de Gestión estará reservada a las interfaces y elementos utilizados para administrar switches, puntos de acceso, firewall y otros dispositivos de comunicaciones. Su acceso estará restringido y se controlará mediante las políticas definidas posteriormente.
 
-La definición definitiva de identificadores de VLAN, direccionamiento IP y comunicaciones permitidas se realizará en documentos específicos durante la fase de diseño.
+La definición de identificadores de VLAN, direccionamiento IP y comunicaciones permitidas se recoge en los documentos específicos de diseño del repositorio.
 
 ## 6. Situación inicial de la red
 
