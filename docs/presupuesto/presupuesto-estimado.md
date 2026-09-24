@@ -31,18 +31,23 @@ La reutilización de estos elementos permite concentrar la inversión en la reno
 
 ## 4. Estado del presupuesto
 
-En esta fase se han seleccionado los modelos de switching y de acceso inalámbrico. Los precios se incorporarán posteriormente utilizando referencias de mercado fechadas. El modelo de firewall queda seleccionado como Fortinet FortiGate 120G. Los accesorios ópticos y los precios de referencia permanecen pendientes de completar.
+Se han seleccionado los principales equipos y se incorporan precios orientativos de mercado consultados en septiembre de 2026. Para el firewall se presupuesta el paquete FortiGate 120G con FortiCare Premium y FortiGuard UTP durante 12 meses, en lugar del hardware sin servicios, al resultar más representativo de una implantación real. Los importes deberán revisarse de nuevo antes de cerrar la memoria, ya que pueden variar según proveedor, disponibilidad y condiciones de contratación.
 
-| Concepto | Cantidad | Modelo | Importe |
-| --- | ---: | --- | ---: |
-| Switch principal CPD | 1 | HPE Networking Instant On 1960 JL806A | Pendiente |
-| Switch acceso planta baja, 48 puertos PoE | 1 | HPE Networking Instant On 1960 JL809A | Pendiente |
-| Switch acceso planta 1, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | Pendiente |
-| Switch acceso planta 2, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | Pendiente |
-| Puntos de acceso gestionables | 4 | HPE Networking Instant On AP22 | Pendiente |
-| Firewall | 1 | Fortinet FortiGate 120G | Pendiente |
-| Módulos ópticos / accesorios | Pendiente | Pendiente | Pendiente |
-| Instalación y configuración | 1 | — | Pendiente |
+| Concepto | Cantidad | Modelo | Precio unitario orientativo (IVA incl.) | Subtotal |
+| --- | ---: | --- | ---: | ---: |
+| Switch principal CPD | 1 | HPE Networking Instant On 1960 JL806A | 594,75 € | 594,75 € |
+| Switch acceso planta baja, 48 puertos PoE | 1 | HPE Networking Instant On 1960 JL809A | 1.193,42 € | 1.193,42 € |
+| Switch acceso planta 1, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | 905,69 € | 905,69 € |
+| Switch acceso planta 2, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | 905,69 € | 905,69 € |
+| Puntos de acceso Wi-Fi 6 | 4 | HPE Networking Instant On AP22 (R4W02A) | 120,00 € | 480,00 € |
+| Firewall + UTP 12 meses | 1 | Fortinet FortiGate 120G, FortiCare Premium + FortiGuard UTP | 6.190,38 € | 6.190,38 € |
+| Transceptores 10G SFP+ SR | 6 | HPE Networking Instant On R9D18A | 85,46 € | 512,76 € |
+| Latiguillos de fibra, organización y pequeño material | — | Pendiente | — | Pendiente |
+| Instalación, configuración y puesta en marcha | — | — | — | Pendiente |
+
+**Subtotal de equipamiento valorado: 10.782,69 € IVA incluido.**
+
+**Margen restante sobre la partida de 15.000 €: 4.217,31 €**, destinado a pequeño material, instalación, configuración, puesta en marcha y posibles variaciones de precio.
 
 **Límite presupuestario orientativo: 15.000 € IVA incluido.**
 
