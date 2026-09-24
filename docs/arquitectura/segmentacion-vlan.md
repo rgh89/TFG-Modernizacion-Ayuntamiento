@@ -1,0 +1,94 @@
+# Diseño de segmentación mediante VLAN
+
+## 1. Objetivo
+
+La arquitectura propuesta utilizará redes virtuales (VLAN) para separar lógicamente los puestos de trabajo, los recursos internos y los distintos tipos de acceso presentes en la infraestructura municipal.
+
+La segmentación combinará dos criterios:
+
+- Segmentación de los puestos de usuario según su planta o zona de trabajo.
+- Segmentación funcional para servidores, impresoras, gestión de infraestructura y redes inalámbricas.
+
+Las VLAN se transportarán entre los switches mediante enlaces troncales IEEE 802.1Q. El firewall será el elemento encargado de controlar las comunicaciones entre los distintos segmentos de acuerdo con una matriz de comunicaciones definida previamente.
+
+## 2. VLAN definidas
+
+| VLAN ID | Nombre | Finalidad |
+| ---: | --- | --- |
+| 10 | PLANTA_BAJA | Registro, Tributos/Recaudación y atención al ciudadano |
+| 20 | PLANTA_1 | Secretaría/Alcaldía, Intervención/Tesorería y Recursos Humanos |
+| 30 | PLANTA_2 | Urbanismo e Informática |
+| 40 | POLICIA | Equipos de Policía Local |
+| 50 | SERVIDORES | Servidores y recursos internos |
+| 60 | IMPRESORAS | Impresoras conectadas a la red |
+| 70 | GESTION | Gestión de switches, puntos de acceso, firewall y demás infraestructura |
+| 80 | WIFI_CORP | Dispositivos conectados a la red Wi-Fi corporativa |
+| 90 | WIFI_INVITADOS | Visitantes y dispositivos no corporativos |
+
+## 3. Segmentación por plantas
+
+Los puestos de trabajo cableados se asignarán principalmente a una VLAN en función de su ubicación dentro del edificio.
+
+La VLAN PLANTA_BAJA agrupará los puestos de Registro, Tributos/Recaudación y atención al ciudadano. La VLAN PLANTA_1 incluirá Secretaría/Alcaldía, Intervención/Tesorería y Recursos Humanos. La VLAN PLANTA_2 contendrá los puestos de Urbanismo e Informática.
+
+Esta organización permite relacionar de forma sencilla la distribución física del edificio con la segmentación lógica, sin impedir que una VLAN pueda extenderse a más de un switch cuando sea necesario.
+
+Policía Local dispondrá de una VLAN independiente, aunque forme parte de la misma sede municipal, para representar las necesidades diferenciadas de este servicio.
+
+## 4. VLAN de servidores
+
+La VLAN SERVIDORES estará destinada a los servidores y recursos internos utilizados durante el proyecto.
+
+Los equipos de usuario no dispondrán de acceso general e indiscriminado a este segmento. Las comunicaciones permitidas desde las distintas VLAN se establecerán posteriormente en la matriz de comunicaciones.
+
+En el laboratorio se utilizará al menos un servidor representativo para comprobar los accesos autorizados y los bloqueos definidos.
+
+## 5. VLAN de impresoras
+
+Las impresoras de red se situarán en la VLAN IMPRESORAS.
+
+Esta separación evita que las impresoras formen parte directamente de las redes de usuarios y permite controlar desde qué segmentos pueden utilizarse. La matriz de comunicaciones determinará qué accesos se permiten hacia estos dispositivos.
+
+## 6. VLAN de gestión
+
+La VLAN GESTION estará reservada a la administración de la infraestructura de comunicaciones.
+
+En este segmento se situarán las interfaces de gestión de switches, puntos de acceso, firewall y otros elementos de red que resulte necesario representar.
+
+El acceso a esta VLAN estará restringido. Aunque los puestos del personal de Informática se encuentren físicamente en la planta segunda y pertenezcan a PLANTA_2, únicamente los equipos o comunicaciones administrativas expresamente autorizados podrán acceder a los elementos de GESTION.
+
+## 7. Redes inalámbricas
+
+Se establecerán dos segmentos inalámbricos diferenciados.
+
+### Wi-Fi corporativa
+
+La VLAN WIFI_CORP estará destinada a dispositivos corporativos autorizados. Podrá disponer de acceso a determinados recursos internos según las políticas establecidas en el firewall.
+
+### Wi-Fi de invitados
+
+La VLAN WIFI_INVITADOS estará destinada a visitantes y dispositivos no corporativos. Su finalidad será proporcionar acceso a Internet manteniendo el aislamiento respecto de los recursos internos del ayuntamiento.
+
+## 8. Distribución física y switching
+
+La infraestructura dispondrá de tres switches gestionables distribuidos entre las diferentes plantas y zonas del edificio.
+
+Los enlaces entre switches se configurarán como trunks IEEE 802.1Q y transportarán las VLAN necesarias. De este modo, la pertenencia de un dispositivo a una VLAN dependerá de la configuración lógica de su puerto o acceso y no exclusivamente del switch al que esté conectado.
+
+Como ejemplo, en la segunda planta podrán coexistir en un mismo switch puestos de Urbanismo e Informática pertenecientes a PLANTA_2, una impresora perteneciente a IMPRESORAS y un punto de acceso que transporte las redes WIFI_CORP y WIFI_INVITADOS.
+
+La asignación definitiva de VLAN a cada switch y puerto se documentará durante el diseño de la topología.
+
+## 9. Control de comunicaciones
+
+La segmentación mediante VLAN proporciona separación lógica, pero las comunicaciones entre los diferentes segmentos serán controladas por el firewall.
+
+Antes de configurar sus políticas se elaborará una matriz de comunicaciones permitidas y restringidas. Para cada flujo relevante se establecerán el segmento de origen, el segmento de destino y el comportamiento esperado.
+
+Esta matriz constituirá la referencia tanto para configurar las políticas del firewall como para diseñar posteriormente las pruebas experimentales del proyecto.
+
+## 10. Siguiente fase
+
+Una vez definida la segmentación lógica, el siguiente paso será establecer el esquema de direccionamiento IP de cada VLAN y sus correspondientes puertas de enlace.
+
+Posteriormente se definirá la matriz de comunicaciones antes de comenzar la configuración del laboratorio.
