@@ -8,7 +8,17 @@ El edificio se organiza en varias plantas y zonas de trabajo. Esta distribución
 
 El objetivo de definir este escenario no es reproducir de forma exacta una entidad local concreta, sino disponer de un entorno suficientemente realista sobre el que diseñar, implementar y validar una arquitectura de red segmentada en condiciones controladas.
 
-## 2. Infraestructura de partida
+## 2. Contexto de la actuación
+
+El Ayuntamiento ha previsto una partida presupuestaria destinada a la modernización de su infraestructura tecnológica, con el objetivo de renovar determinados elementos de comunicaciones y mejorar la organización, segmentación y control de la red interna.
+
+Esta actuación se plantea además como una primera fase dentro de un proceso más amplio de mejora de la seguridad de los sistemas municipales y de futura adecuación a los requisitos que resulten aplicables del Esquema Nacional de Seguridad (ENS). La reorganización de la infraestructura de red proporciona una base técnica sobre la que podrán abordarse posteriormente otras medidas organizativas y de seguridad.
+
+Dentro de esta primera fase se propone revisar la arquitectura de comunicaciones, establecer una segmentación lógica mediante VLAN, separar los accesos inalámbricos corporativos y de invitados e incorporar un firewall como punto central para controlar las comunicaciones entre los distintos segmentos.
+
+El presente TFG se limita al diseño, implementación y validación de esta fase de infraestructura de red. Por tanto, no pretende realizar ni acreditar una adecuación completa al ENS, ya que dicho proceso requeriría un análisis y unas actuaciones de alcance superior.
+
+## 3. Infraestructura de partida
 
 | Elemento | Cantidad aproximada |
 | --- | ---: |
@@ -25,7 +35,7 @@ La infraestructura contará con un switch principal situado en el CPD y tres swi
 
 El servidor representa los recursos internos que requieren acceso desde determinados equipos corporativos. Su función concreta no constituye el objeto principal de estudio del TFG, aunque se utilizará como recurso de red para comprobar las políticas de comunicación definidas posteriormente.
 
-## 3. Distribución física y organizativa
+## 4. Distribución física y organizativa
 
 ### Planta baja
 
@@ -83,7 +93,7 @@ La zona dispondrá de AP-04 y de una impresora propia. Esta distribución permit
 
 Esta distribución permite relacionar la organización física del edificio con la infraestructura de switching. La segmentación principal de los puestos de usuario seguirá la distribución por plantas, manteniendo segmentos específicos para aquellos elementos que, por su función, requieran un tratamiento diferenciado.
 
-## 4. Criterio de segmentación previsto
+## 5. Criterio de segmentación previsto
 
 La futura arquitectura combinará la distribución física por plantas con la separación funcional de determinados recursos.
 
@@ -95,7 +105,7 @@ La red de Gestión estará reservada a las interfaces y elementos utilizados par
 
 La definición definitiva de identificadores de VLAN, direccionamiento IP y comunicaciones permitidas se realizará en documentos específicos durante la fase de diseño.
 
-## 5. Situación inicial de la red
+## 6. Situación inicial de la red
 
 La situación de partida representa una infraestructura que ha crecido progresivamente y que dispone de una segmentación lógica limitada. Los distintos tipos de dispositivos comparten una red con escasa separación entre zonas de trabajo, recursos internos, impresoras, elementos de infraestructura y accesos inalámbricos.
 
@@ -103,7 +113,7 @@ Esta situación no implica que todos los dispositivos puedan necesariamente util
 
 El acceso inalámbrico presenta igualmente una separación insuficiente entre los dispositivos corporativos y los usuarios invitados. Esto dificulta aplicar políticas diferenciadas y garantizar que los dispositivos no corporativos dispongan únicamente de los accesos previstos.
 
-## 6. Limitaciones identificadas
+## 7. Limitaciones identificadas
 
 - Segmentación lógica insuficiente entre las diferentes zonas y tipos de dispositivos.
 - Ausencia de una separación específica para los elementos de gestión de la infraestructura.
@@ -114,7 +124,7 @@ El acceso inalámbrico presenta igualmente una separación insuficiente entre lo
 
 Estas limitaciones constituyen el punto de partida del proyecto y justifican el diseño de una nueva arquitectura de red.
 
-## 7. Alcance de la mejora
+## 8. Alcance de la mejora
 
 La propuesta se centrará en la infraestructura de comunicaciones. Se estudiará la segmentación lógica mediante VLAN, la utilización de enlaces troncales entre switches gestionables, el control de las comunicaciones mediante firewall y la separación entre los accesos inalámbricos corporativo y de invitados.
 
