@@ -71,13 +71,13 @@ La VLAN WIFI_INVITADOS estará destinada a visitantes y dispositivos no corporat
 
 ## 8. Distribución física y switching
 
-La infraestructura dispondrá de tres switches gestionables distribuidos entre las diferentes plantas y zonas del edificio.
+La infraestructura dispondrá de cuatro switches gestionables: un switch principal de distribución situado en el CPD y tres switches de acceso, uno por cada planta del edificio.
 
-Los enlaces entre switches se configurarán como trunks IEEE 802.1Q y transportarán las VLAN necesarias. De este modo, la pertenencia de un dispositivo a una VLAN dependerá de la configuración lógica de su puerto o acceso y no exclusivamente del switch al que esté conectado.
+Los enlaces entre el switch del CPD y los switches de acceso se configurarán como trunks IEEE 802.1Q y transportarán únicamente las VLAN necesarias en cada planta. De este modo, la pertenencia de un dispositivo a una VLAN dependerá de la configuración lógica de su puerto o acceso y no exclusivamente del switch al que esté conectado.
 
 Como ejemplo, en la segunda planta podrán coexistir en un mismo switch puestos de Urbanismo e Informática pertenecientes a PLANTA_2, una impresora perteneciente a IMPRESORAS y un punto de acceso que transporte las redes WIFI_CORP y WIFI_INVITADOS.
 
-La asignación definitiva de VLAN a cada switch y puerto se documentará durante el diseño de la topología.
+La asignación de VLAN a cada enlace troncal y a los principales tipos de puerto se documenta en `topologia-fisica.md`.
 
 ## 9. Control de comunicaciones
 
