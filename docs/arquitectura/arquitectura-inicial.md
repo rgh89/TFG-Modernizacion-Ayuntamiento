@@ -14,16 +14,16 @@ El objetivo de definir este escenario no es reproducir de forma exacta una entid
 | --- | ---: |
 | Empleados | 45 |
 | Sedes | 1 |
-| Switches gestionables | 3 |
+| Switches gestionables | 4 |
 | Puntos de acceso inalámbrico | 4 |
 | Impresoras de red | 5 |
 | Servidor | 1 |
 | Firewall | 1 |
 | Router/ONT del operador | 1 |
 
-Los puestos de trabajo, impresoras, servidor y puntos de acceso comparten la infraestructura de switching de la sede. Los tres switches proporcionan conectividad a las distintas plantas y zonas del edificio.
+La infraestructura contará con un switch principal situado en el CPD y tres switches de acceso, uno para cada planta del edificio. Los puestos de trabajo, impresoras y puntos de acceso se conectarán a los switches de acceso, mientras que el servidor se conectará al switch del CPD.
 
-El servidor representa los recursos internos que requieren acceso desde determinados equipos corporativos. Su función concreta no constituye el objeto de estudio del TFG, ya que se utilizará principalmente como recurso de red para comprobar las políticas de comunicación definidas posteriormente.
+El servidor representa los recursos internos que requieren acceso desde determinados equipos corporativos. Su función concreta no constituye el objeto principal de estudio del TFG, aunque se utilizará como recurso de red para comprobar las políticas de comunicación definidas posteriormente.
 
 ## 3. Distribución física y organizativa
 
@@ -34,6 +34,7 @@ Zona principalmente orientada a la atención al ciudadano:
 - Registro.
 - Tributos y Recaudación.
 - Puestos de atención al ciudadano.
+- Switch de acceso de planta baja.
 
 ### Planta primera
 
@@ -42,6 +43,7 @@ Zona destinada principalmente a gestión administrativa:
 - Secretaría y Alcaldía.
 - Intervención y Tesorería.
 - Recursos Humanos.
+- Switch de acceso de planta primera.
 
 ### Planta segunda
 
@@ -49,10 +51,23 @@ Zona destinada a servicios técnicos:
 
 - Urbanismo.
 - Informática.
+- Switch de acceso de planta segunda.
+- CPD principal.
+
+### CPD
+
+El CPD se ubicará en la planta segunda, próximo al área de Informática. En él se concentrarán los principales elementos de comunicaciones y servicios de la sede:
+
+- Router/ONT del operador.
+- Firewall FortiGate.
+- Switch principal de CPD.
+- Servidor o infraestructura que aloje los servicios internos representados en el proyecto.
+
+Desde el switch del CPD partirán los enlaces troncales hacia los tres switches de acceso de las plantas. El enlace entre el FortiGate y el switch del CPD transportará las VLAN necesarias para que el firewall actúe como puerta de enlace y punto de control de las comunicaciones entre segmentos.
 
 ### Zona de Policía Local
 
-La Policía Local se considera una zona diferenciada dentro de la misma sede municipal. Sus equipos pertenecerán a un segmento lógico independiente debido a las características particulares del servicio.
+La Policía Local se considera una zona diferenciada dentro de la misma sede municipal. Sus equipos pertenecerán a un segmento lógico independiente debido a las características particulares del servicio. Su conexión física al switch de acceso correspondiente se concretará durante el diseño detallado de la topología.
 
 Esta distribución permite relacionar la organización física del edificio con la infraestructura de switching. La segmentación principal de los puestos de usuario seguirá la distribución por plantas, manteniendo segmentos específicos para aquellos elementos que, por su función, requieran un tratamiento diferenciado.
 
