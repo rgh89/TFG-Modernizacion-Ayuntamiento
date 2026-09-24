@@ -6,15 +6,18 @@ La matriz de comunicaciones define los flujos que deben estar permitidos o bloqu
 
 El criterio general de diseño será denegar por defecto las comunicaciones entre VLAN y habilitar únicamente los flujos necesarios para la prestación de los servicios definidos. Esta matriz servirá posteriormente como referencia para configurar las políticas del FortiGate y para diseñar las pruebas de validación del laboratorio.
 
-## 2. Servidor representativo
+## 2. Servicios de infraestructura
 
-Se utilizará un servidor representativo dentro de la VLAN SERVIDORES:
+El Ayuntamiento dispone de un servidor físico en el CPD que se reutilizará como plataforma de virtualización. Sobre este equipo se representarán dos máquinas virtuales dentro de la VLAN 50 - SERVIDORES:
 
-| Equipo | VLAN | Dirección IP | Servicios previstos |
-| --- | --- | --- | --- |
-| SRV01 | 50 - SERVIDORES | 192.168.50.10 | DNS y SMB |
+| Equipo | Sistema | VLAN | Dirección IP | Servicios previstos |
+| --- | --- | --- | --- | --- |
+| SRV-DC01 | Windows Server | 50 - SERVIDORES | 192.168.50.10 | Active Directory Domain Services y DNS |
+| SRV-FS01 | Linux Server | 50 - SERVIDORES | 192.168.50.11 | SMB/Samba |
 
-Los segmentos corporativos podrán utilizar los servicios DNS y SMB de SRV01, pero no dispondrán de acceso general al resto de servicios del servidor. La administración del servidor quedará reservada a los equipos autorizados de Informática.
+Active Directory se considera un servicio corporativo auxiliar del escenario y no un objeto de evaluación específico del TFG. Su presencia permite representar de forma más realista las dependencias de los equipos corporativos y comprobar que la segmentación y las políticas del firewall mantienen los accesos necesarios.
+
+Los segmentos corporativos podrán utilizar los servicios necesarios de SRV-DC01 y SRV-FS01, mientras que la red de invitados no tendrá acceso a ellos. La administración de ambos servidores quedará reservada a los equipos autorizados de Informática.
 
 ## 3. Equipos autorizados de Informática
 
@@ -33,12 +36,12 @@ Estas direcciones podrán agruparse en el firewall mediante un objeto denominado
 
 | Origen | Destino | Servicio | Política |
 | --- | --- | --- | --- |
-| PLANTA_BAJA | SRV01 | DNS + SMB | PERMITIR |
-| PLANTA_1 | SRV01 | DNS + SMB | PERMITIR |
-| PLANTA_2 | SRV01 | DNS + SMB | PERMITIR |
-| POLICIA | SRV01 | DNS + SMB | PERMITIR |
-| WIFI_CORP | SRV01 | DNS + SMB | PERMITIR |
-| WIFI_INVITADOS | SRV01 | Cualquier servicio | BLOQUEAR |
+| PLANTA_BAJA | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
+| PLANTA_1 | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
+| PLANTA_2 | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
+| POLICIA | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
+| WIFI_CORP | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
+| WIFI_INVITADOS | SRV-DC01 / SRV-FS01 | Cualquier servicio | BLOQUEAR |
 | PLANTA_BAJA | IMPRESORAS | Protocolos de impresión | PERMITIR |
 | PLANTA_1 | IMPRESORAS | Protocolos de impresión | PERMITIR |
 | PLANTA_2 | IMPRESORAS | Protocolos de impresión | PERMITIR |
@@ -94,9 +97,9 @@ El acceso a estos elementos quedará reservado a INFORMATICA_ADMIN mediante los 
 
 ## 7. Redes inalámbricas
 
-La red WIFI_CORP podrá acceder a Internet, utilizar DNS y SMB en SRV01 y acceder a los servicios de impresión autorizados. No podrá administrar la infraestructura ni iniciar comunicaciones directas contra los puestos de las VLAN cableadas.
+La red WIFI_CORP podrá acceder a Internet, utilizar DNS en SRV-DC01 y SMB en SRV-FS01 y acceder a los servicios de impresión autorizados. No podrá administrar la infraestructura ni iniciar comunicaciones directas contra los puestos de las VLAN cableadas.
 
-La red WIFI_INVITADOS dispondrá únicamente de los servicios necesarios para el acceso a Internet. No podrá acceder a SRV01, impresoras, interfaces de gestión ni al resto de redes internas.
+La red WIFI_INVITADOS dispondrá únicamente de los servicios necesarios para el acceso a Internet. No podrá acceder a SRV-DC01, SRV-FS01, impresoras, interfaces de gestión ni al resto de redes internas.
 
 El servicio DHCP se utilizará en las redes WIFI_CORP y WIFI_INVITADOS. Los detalles de los rangos dinámicos se definirán durante la implementación.
 
