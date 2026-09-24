@@ -38,9 +38,9 @@ El CPD se encuentra en la planta segunda, próximo al área de Informática. En 
 
 Los switches de acceso dispondrán de capacidad PoE para alimentar directamente los nuevos puntos de acceso inalámbricos. Los AP existentes, con capacidades de configuración limitadas, serán sustituidos por equipos gestionables capaces de asociar los SSID corporativo y de invitados a sus VLAN correspondientes. SW-PB se dimensiona con 48 puertos debido a que concentra el mayor número de puestos y dispositivos de la sede, incluyendo la zona de Policía Local.
 
-Los enlaces verticales entre el CPD y los armarios de planta se consideran parte de la infraestructura física existente. Siempre que los tendidos existentes sean compatibles con la solución, se reutilizarán y se equiparán con los módulos SFP/SFP+ necesarios para los nuevos switches. En el diseño se representarán como enlaces de fibra óptica entre SW-CPD y los switches de acceso.
+Los enlaces entre el CPD y los armarios de planta reutilizarán el cableado estructurado **Cat 6** existente. Los trunks IEEE 802.1Q entre SW-CPD y los switches de acceso se establecerán sobre estos enlaces Ethernet de cobre. No se contempla la instalación de fibra óptica ni la adquisición de transceptores SFP/SFP+ dentro del alcance del proyecto.
 
-En el laboratorio virtual estos enlaces se reproducirán funcionalmente como trunks IEEE 802.1Q, sin que sea necesario simular el medio físico.
+En el laboratorio virtual estos enlaces se reproducirán funcionalmente como trunks IEEE 802.1Q.
 
 ## 4. Distribución por switches
 
