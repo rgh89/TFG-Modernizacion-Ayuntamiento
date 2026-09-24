@@ -27,13 +27,16 @@ El presente TFG se limita al diseño, implementación y validación de esta fase
 | Switches gestionables | 4 |
 | Puntos de acceso inalámbrico | 4 |
 | Impresoras de red | 5 |
-| Servidor | 1 |
+| Servidor físico | 1 |
+| Máquinas virtuales de servidor | 2 |
 | Firewall | 1 |
 | Router/ONT del operador | 1 |
 
 La infraestructura contará con un switch principal situado en el CPD y tres switches de acceso, uno para cada planta del edificio. Los puestos de trabajo, impresoras y puntos de acceso se conectarán a los switches de acceso, mientras que el servidor se conectará al switch del CPD.
 
-El servidor representa los recursos internos que requieren acceso desde determinados equipos corporativos. Su función concreta no constituye el objeto principal de estudio del TFG, aunque se utilizará como recurso de red para comprobar las políticas de comunicación definidas posteriormente.
+El Ayuntamiento dispone de un servidor físico ubicado en el CPD, de características similares a un HPE ProLiant, que se reutilizará como plataforma de virtualización. Sobre este equipo se representarán dos máquinas virtuales de servidor: un servidor Windows con Active Directory Domain Services y DNS, y un servidor Linux destinado al servicio de archivos mediante SMB/Samba.
+
+Estos servicios proporcionarán recursos corporativos reales sobre los que validar las políticas de comunicación. No obstante, la implantación y evaluación detallada de Active Directory no constituye el objeto principal del TFG; se utilizará como servicio auxiliar para disponer de un entorno corporativo representativo.
 
 ## 4. Distribución física y organizativa
 
@@ -81,7 +84,9 @@ El CPD se ubicará en la planta segunda, próximo al área de Informática. En �
 - Router/ONT del operador.
 - Firewall FortiGate.
 - Switch principal de CPD.
-- Servidor o infraestructura que aloje los servicios internos representados en el proyecto.
+- Servidor físico reutilizado como host de virtualización.
+- Máquina virtual Windows Server con Active Directory Domain Services y DNS.
+- Máquina virtual Linux con servicio de archivos SMB/Samba.
 
 Desde el switch del CPD partirán los enlaces troncales hacia los tres switches de acceso de las plantas. El enlace entre el FortiGate y el switch del CPD transportará las VLAN necesarias para que el firewall actúe como puerta de enlace y punto de control de las comunicaciones entre segmentos.
 
