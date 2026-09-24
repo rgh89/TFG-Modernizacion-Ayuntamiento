@@ -31,15 +31,15 @@ La reutilización de estos elementos permite concentrar la inversión en la reno
 
 ## 4. Estado del presupuesto
 
-En esta fase no se asignan todavía precios ni modelos concretos. El presupuesto detallado se completará después de seleccionar los equipos que satisfagan los requisitos técnicos del diseño.
+En esta fase se han seleccionado los modelos de switching y de acceso inalámbrico. Los precios se incorporarán posteriormente utilizando referencias de mercado fechadas. El modelo de firewall y los accesorios ópticos permanecen pendientes de selección.
 
 | Concepto | Cantidad | Modelo | Importe |
 | --- | ---: | --- | ---: |
-| Switch principal CPD | 1 | Pendiente | Pendiente |
-| Switch acceso planta baja, 48 puertos PoE | 1 | Pendiente | Pendiente |
-| Switch acceso planta 1, 24 puertos PoE | 1 | Pendiente | Pendiente |
-| Switch acceso planta 2, 24 puertos PoE | 1 | Pendiente | Pendiente |
-| Puntos de acceso gestionables | 4 | Pendiente | Pendiente |
+| Switch principal CPD | 1 | HPE Networking Instant On 1960 JL806A | Pendiente |
+| Switch acceso planta baja, 48 puertos PoE | 1 | HPE Networking Instant On 1960 JL809A | Pendiente |
+| Switch acceso planta 1, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | Pendiente |
+| Switch acceso planta 2, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | Pendiente |
+| Puntos de acceso gestionables | 4 | HPE Networking Instant On AP22 | Pendiente |
 | Firewall | 1 | Pendiente | Pendiente |
 | Módulos ópticos / accesorios | Pendiente | Pendiente | Pendiente |
 | Instalación y configuración | 1 | — | Pendiente |
