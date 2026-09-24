@@ -41,7 +41,7 @@ La VLAN SERVIDORES estará destinada a los servidores y recursos internos utiliz
 
 Los equipos de usuario no dispondrán de acceso general e indiscriminado a este segmento. Las comunicaciones permitidas desde las distintas VLAN se establecerán posteriormente en la matriz de comunicaciones.
 
-En el laboratorio se utilizará al menos un servidor representativo para comprobar los accesos autorizados y los bloqueos definidos.
+En el laboratorio se reproducirán dos servicios preexistentes: SRV-DC01 (Active Directory y DNS) y SRV-FS01 (SMB/Samba), ambos en la VLAN 50. Se utilizarán como recursos representativos para comprobar los accesos autorizados y los bloqueos definidos.
 
 ## 5. VLAN de impresoras
 
@@ -87,8 +87,6 @@ Antes de configurar sus políticas se elaborará una matriz de comunicaciones pe
 
 Esta matriz constituirá la referencia tanto para configurar las políticas del firewall como para diseñar posteriormente las pruebas experimentales del proyecto.
 
-## 10. Siguiente fase
+## 10. Relación con el resto del diseño
 
-Una vez definida la segmentación lógica, el siguiente paso será establecer el esquema de direccionamiento IP de cada VLAN y sus correspondientes puertas de enlace.
-
-Posteriormente se definirá la matriz de comunicaciones antes de comenzar la configuración del laboratorio.
+El esquema de direccionamiento se documenta en `direccionamiento-ip.md`, la matriz de flujos permitidos y bloqueados en `matriz-comunicaciones.md` y la distribución física, trunks y puertos en `topologia-fisica.md`. Estos documentos constituyen conjuntamente la referencia para la implementación del laboratorio.
