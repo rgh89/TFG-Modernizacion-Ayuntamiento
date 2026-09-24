@@ -2,101 +2,94 @@
 
 ## 1. Objetivo
 
-La arquitectura propuesta tiene como objetivo modernizar la infraestructura
-tecnológica del escenario municipal mediante la segmentación de la red,
-la centralización de usuarios y equipos y la incorporación de servicios
-centralizados.
+La arquitectura propuesta moderniza la red de una sede municipal de aproximadamente 45 empleados mediante la sustitución de la electrónica activa existente, la segmentación lógica y el control centralizado de las comunicaciones entre segmentos.
 
-La solución se diseña teniendo en cuenta tanto una posible implantación real
-como su reproducción parcial en un entorno de laboratorio virtualizado.
+El diseño se reproducirá de forma representativa en un laboratorio virtualizado para comprobar que los flujos autorizados funcionan y que los no autorizados permanecen bloqueados.
 
-## 2. Sedes
+## 2. Alcance
 
-La infraestructura estará formada por dos ubicaciones principales:
+La actuación se limita a una única sede municipal. Se reutilizan el cableado estructurado Cat 6, los armarios de comunicaciones, el servidor físico y los servicios corporativos existentes.
 
-### Sede 1 - Casa Consistorial
+Se sustituyen los switches actuales y los cuatro puntos de acceso inalámbrico. Se incorpora un FortiGate como gateway de las VLAN y punto central de aplicación de políticas.
 
-Concentrará los principales servicios administrativos y tecnológicos del
-Ayuntamiento.
-
-Entre los servicios y departamentos representados se encontrarán:
-
-- Secretaría.
-- Registro.
-- Intervención.
-- Otros servicios administrativos.
-- Infraestructura de servidores.
-
-### Sede 2 - Servicios de emergencia
-
-Representará una ubicación independiente destinada a servicios municipales
-como Policía Local.
-
-Esta sede deberá disponer de conectividad con los recursos corporativos
-autorizados de la sede principal.
+No forman parte del alcance la implantación o migración completa de Active Directory, GPO, VPN, copias de seguridad, almacenamiento, interconexión multisede ni una adecuación completa al ENS.
 
 ## 3. Componentes principales
 
-La arquitectura propuesta estará formada por:
+- Fortinet FortiGate 120G.
+- Un switch HPE Networking Instant On 1960 JL806A en el CPD.
+- Un switch Instant On 1960 JL809A de 48 puertos PoE en planta baja.
+- Dos switches Instant On 1960 JL807A de 24 puertos PoE en plantas 1 y 2.
+- Cuatro puntos de acceso HPE Networking Instant On AP22.
+- Servidor físico existente reutilizado como host de virtualización.
+- SRV-DC01, Windows Server, con AD DS y DNS preexistentes.
+- SRV-FS01, Linux, con servicio SMB/Samba preexistente.
+- Cinco impresoras de red.
+- Router/ONT del operador.
 
-- Firewall perimetral.
-- Redes segmentadas mediante VLAN.
-- Servidor de Active Directory.
-- Servicio DNS.
-- Servicio DHCP.
-- Almacenamiento compartido.
-- Sistema de copias de seguridad.
-- Equipos cliente integrados en el dominio.
-- Acceso remoto mediante VPN.
+## 4. Topología
 
-## 4. Segmentación de red
+El CPD se encuentra en la planta segunda. En él se sitúan el router/ONT, el FortiGate, SW-CPD y el servidor físico.
 
-La infraestructura se dividirá en diferentes redes lógicas mediante VLAN.
+Desde SW-CPD parten tres enlaces Ethernet sobre cableado Cat 6 existente hacia SW-PB, SW-P1 y SW-P2. Estos enlaces se configuran como trunks IEEE 802.1Q y transportan únicamente las VLAN necesarias en cada planta.
 
-La segmentación permitirá separar los principales grupos de usuarios,
-servidores y servicios y establecer políticas de comunicación específicas
-entre ellos mediante el firewall.
+El FortiGate se conecta a SW-CPD mediante un trunk 802.1Q y dispone de una interfaz lógica para cada VLAN. Las direcciones `.1` de cada subred actúan como gateway.
 
-La definición definitiva de las VLAN y del direccionamiento IP se documentará
-en un documento específico.
+## 5. Segmentación
 
-## 5. Gestión centralizada
+Se definen nueve VLAN:
 
-Active Directory se utilizará para centralizar la administración de usuarios
-y equipos.
+| VLAN | Nombre | Finalidad |
+| ---: | --- | --- |
+| 10 | PLANTA_BAJA | Registro, Tributos/Recaudación y atención al ciudadano |
+| 20 | PLANTA_1 | Secretaría/Alcaldía, Intervención/Tesorería y RRHH |
+| 30 | PLANTA_2 | Urbanismo e Informática |
+| 40 | POLICIA | Policía Local |
+| 50 | SERVIDORES | Servicios internos |
+| 60 | IMPRESORAS | Impresoras de red |
+| 70 | GESTION | Administración de infraestructura |
+| 80 | WIFI_CORP | Wi-Fi corporativa |
+| 90 | WIFI_INVITADOS | Wi-Fi de invitados |
 
-Se definirán unidades organizativas, usuarios, grupos y políticas de grupo
-representativas de la estructura municipal.
+La VLAN 30 contiene tanto Urbanismo como Informática. Los privilegios administrativos se conceden exclusivamente a PC-IT-01 (`192.168.30.10`) y PC-IT-02 (`192.168.30.11`) mediante el objeto `INFORMATICA_ADMIN` del firewall.
 
-Los servicios DNS y DHCP se integrarán en la infraestructura para proporcionar
-resolución de nombres y configuración automática de red.
+## 6. Servicios corporativos
 
-## 6. Comunicaciones y acceso remoto
+Los servicios de Active Directory, DNS y archivos ya existen antes de la modernización. En el laboratorio se reproducen mediante:
 
-El firewall será el elemento encargado de controlar las comunicaciones entre
-los diferentes segmentos de red.
+- SRV-DC01: `192.168.50.10`, AD DS y DNS.
+- SRV-FS01: `192.168.50.11`, SMB/Samba.
 
-Las políticas se definirán siguiendo el principio de permitir únicamente las
-comunicaciones necesarias entre los distintos segmentos.
+Su finalidad dentro del TFG es servir como recursos representativos para comprobar el funcionamiento de la segmentación y de las políticas del firewall. No se evalúa su implantación ni administración detallada.
 
-También se configurará un mecanismo de acceso remoto mediante VPN para permitir
-que usuarios autorizados puedan acceder a determinados recursos internos.
+## 7. Red inalámbrica
 
-## 7. Almacenamiento y copias de seguridad
+Los cuatro AP22 proporcionan dos redes diferenciadas:
 
-Se dispondrá de almacenamiento compartido para centralizar determinados
-documentos y recursos.
+- WIFI_CORP, asociada a VLAN 80.
+- WIFI_INVITADOS, asociada a VLAN 90.
 
-Los permisos de acceso se asignarán en función de los usuarios o grupos
-definidos en Active Directory.
+Las interfaces de gestión de los AP pertenecen a VLAN 70. WIFI_CORP puede acceder a los recursos internos expresamente autorizados; WIFI_INVITADOS dispone únicamente de acceso a Internet y permanece aislada de las redes internas.
 
-También se implementará un mecanismo básico de copia de seguridad y se
-realizará al menos una prueba de recuperación de información.
+El FortiGate proporciona DHCP únicamente a VLAN 80 y VLAN 90.
 
-## 8. Entorno de laboratorio
+## 8. Control de comunicaciones
 
-La arquitectura será reproducida parcialmente mediante virtualización.
+La política general es de denegación por defecto entre VLAN. El FortiGate permite únicamente los flujos definidos previamente en la matriz de comunicaciones.
 
-El laboratorio incluirá únicamente los componentes necesarios para validar
-las preguntas de investigación y las hipótesis definidas en el TFG, sin
-pretender reproducir a escala completa la infraestructura de un ayuntamiento.
+Entre los casos principales se encuentran:
+
+- acceso corporativo a DNS y SMB;
+- acceso de usuarios a impresión sin acceso a la administración de las impresoras;
+- administración de infraestructura e impresoras únicamente desde `INFORMATICA_ADMIN`;
+- bloqueo del tráfico directo entre VLAN de usuarios salvo excepciones expresas;
+- aislamiento de WIFI_INVITADOS respecto de todas las redes internas;
+- salida a Internet de los segmentos autorizados.
+
+## 9. Laboratorio y validación
+
+El laboratorio no reproducirá los 45 puestos completos. Se utilizarán clientes representativos de las VLAN necesarias, junto con FortiGate, switching virtual o equivalente y los dos servidores auxiliares.
+
+La validación se basará en una matriz de comunicaciones definida antes de las pruebas. Para cada caso se registrarán origen, destino, comportamiento esperado, resultado observado, cumplimiento y evidencia.
+
+La arquitectura se considerará correctamente implementada cuando los flujos definidos como permitidos funcionen y los definidos como restringidos permanezcan bloqueados en las pruebas realizadas.
