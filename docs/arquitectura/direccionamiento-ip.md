@@ -36,9 +36,68 @@ Aunque una subred /24 proporciona hasta 254 direcciones utilizables y el número
 
 La utilización de subredes /24 también permite mantener una correspondencia directa entre VLAN y direccionamiento, simplificando la configuración del laboratorio y la identificación de cada segmento durante las pruebas.
 
-Las direcciones concretas de los equipos se asignarán de acuerdo con su función. Los elementos que requieran una dirección estable, como servidores, impresoras o interfaces de gestión, utilizarán direcciones previamente definidas o reservadas. Los equipos de usuario y clientes inalámbricos podrán utilizar rangos dinámicos cuando resulte necesario para la implementación del laboratorio.
+Las direcciones concretas de los equipos se asignarán de acuerdo con su función. En el escenario propuesto se mantendrá direccionamiento fijo para los puestos cableados y para los elementos de infraestructura. El servicio DHCP se utilizará únicamente en las VLAN WIFI_CORP y WIFI_INVITADOS, donde la movilidad y variabilidad de los clientes hace recomendable la asignación dinámica.
 
-## 5. Direccionamiento del laboratorio
+Los servidores, impresoras, switches y puntos de acceso dispondrán de direcciones estables. También se reservarán direcciones concretas para los equipos de Informática desde los que se permitirá la administración de la infraestructura.
+
+
+## 5. Asignaciones fijas de infraestructura
+
+### Servidores
+
+| Equipo | Dirección IP | VLAN | Función |
+| --- | --- | ---: | --- |
+| SRV-DC01 | 192.168.50.10 | 50 | Active Directory y DNS |
+| SRV-FS01 | 192.168.50.11 | 50 | Servicio de ficheros SMB/Samba |
+
+### Gestión de red
+
+| Equipo | Dirección IP | VLAN |
+| --- | --- | ---: |
+| SW-CPD | 192.168.70.10 | 70 |
+| SW-PB | 192.168.70.11 | 70 |
+| SW-P1 | 192.168.70.12 | 70 |
+| SW-P2 | 192.168.70.13 | 70 |
+| AP-01 | 192.168.70.20 | 70 |
+| AP-02 | 192.168.70.21 | 70 |
+| AP-03 | 192.168.70.22 | 70 |
+| AP-04 | 192.168.70.23 | 70 |
+
+### Equipos de Informática
+
+Dentro de la VLAN PLANTA_2 se reservarán las siguientes direcciones para los puestos autorizados a realizar tareas de administración:
+
+| Equipo | Dirección IP | VLAN |
+| --- | --- | ---: |
+| PC-IT-01 | 192.168.30.10 | 30 |
+| PC-IT-02 | 192.168.30.11 | 30 |
+
+Estas direcciones podrán agruparse en el firewall dentro de un objeto o grupo denominado `INFORMATICA_ADMIN`. Las políticas de administración utilizarán estos orígenes específicos, evitando conceder acceso a la VLAN GESTION al resto de equipos de la planta 2.
+
+### Impresoras
+
+Las cinco impresoras utilizarán direccionamiento fijo dentro de la VLAN 60:
+
+| Equipo | Dirección IP |
+| --- | --- |
+| PRN-PB-01 | 192.168.60.10 |
+| PRN-REG-01 | 192.168.60.11 |
+| PRN-POL-01 | 192.168.60.12 |
+| PRN-P1-01 | 192.168.60.13 |
+| PRN-P2-01 | 192.168.60.14 |
+
+## 6. DHCP
+
+El firewall proporcionará DHCP únicamente a las redes inalámbricas:
+
+| VLAN | Red | Rango DHCP propuesto |
+| ---: | --- | --- |
+| 80 - WIFI_CORP | 192.168.80.0/24 | 192.168.80.50 - 192.168.80.200 |
+| 90 - WIFI_INVITADOS | 192.168.90.0/24 | 192.168.90.50 - 192.168.90.250 |
+
+Las VLAN cableadas no dispondrán de un ámbito DHCP dentro del alcance del proyecto. Esta decisión simplifica el escenario y permite mantener identificados los equipos utilizados en las pruebas.
+
+## 7. Direccionamiento del laboratorio
 
 El laboratorio no reproducirá los aproximadamente 45 puestos del escenario completo. Se desplegarán únicamente los clientes representativos necesarios para validar las comunicaciones entre las diferentes VLAN.
 
@@ -46,7 +105,7 @@ Cada equipo de prueba utilizará una dirección perteneciente a la subred corres
 
 Las direcciones concretas utilizadas por los equipos virtuales se documentarán durante la implementación para garantizar la reproducibilidad de las pruebas.
 
-## 6. Consideraciones
+## 8. Consideraciones
 
 Las redes utilizadas pertenecen al espacio de direcciones IPv4 privadas y están destinadas exclusivamente a la infraestructura interna del escenario.
 
