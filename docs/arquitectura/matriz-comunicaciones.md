@@ -30,7 +30,7 @@ Se reservarán direcciones concretas para los equipos técnicos, por ejemplo:
 | PC-IT-01 | 192.168.30.10 |
 | PC-IT-02 | 192.168.30.11 |
 
-Estas direcciones podrán agruparse en el firewall mediante un objeto denominado INFORMATICA_ADMIN. La asignación definitiva se confirmará durante la implementación.
+Estas direcciones se agruparán en el firewall mediante un objeto denominado `INFORMATICA_ADMIN`. La asignación queda fijada en el plan de direccionamiento del proyecto.
 
 ## 4. Matriz de comunicaciones
 
@@ -41,6 +41,8 @@ Estas direcciones podrán agruparse en el firewall mediante un objeto denominado
 | PLANTA_2 | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
 | POLICIA | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
 | WIFI_CORP | SRV-DC01 / SRV-FS01 | DNS + SMB | PERMITIR |
+| INFORMATICA_ADMIN | SRV-DC01 / SRV-FS01 | RDP/SSH + administración necesaria | PERMITIR |
+| Resto de usuarios | SRV-DC01 / SRV-FS01 | Servicios administrativos | BLOQUEAR |
 | WIFI_INVITADOS | SRV-DC01 / SRV-FS01 | Cualquier servicio | BLOQUEAR |
 | PLANTA_BAJA | IMPRESORAS | Protocolos de impresión | PERMITIR |
 | PLANTA_1 | IMPRESORAS | Protocolos de impresión | PERMITIR |
@@ -72,7 +74,7 @@ Los usuarios corporativos podrán utilizar los protocolos necesarios para imprim
 
 Los equipos incluidos en INFORMATICA_ADMIN podrán acceder además mediante HTTP/HTTPS para realizar tareas de configuración y mantenimiento.
 
-Los protocolos concretos de impresión, como RAW/JetDirect, IPP o LPR, se determinarán durante la implementación en función de los dispositivos representados en el laboratorio.
+Para la validación se utilizará como referencia **RAW/JetDirect (TCP 9100)** como protocolo de impresión. Si el dispositivo representado en el laboratorio requiere IPP o LPR, se documentará expresamente la adaptación. Las interfaces HTTP/HTTPS de las impresoras permanecerán restringidas a `INFORMATICA_ADMIN`.
 
 ## 6. Red de gestión
 
@@ -91,7 +93,7 @@ Se prevé inicialmente el siguiente direccionamiento:
 | AP-03 | 192.168.70.22 |
 | AP-04 | 192.168.70.23 |
 
-La dirección o interfaz utilizada para administrar el FortiGate se concretará durante el diseño de la topología y la implementación del laboratorio.
+El FortiGate utilizará `192.168.70.1` como interfaz/gateway de la VLAN 70 - GESTION, además de las direcciones `.1` correspondientes al resto de VLAN. Su administración desde la red interna quedará limitada a `INFORMATICA_ADMIN`.
 
 El acceso a estos elementos quedará reservado a INFORMATICA_ADMIN mediante los servicios administrativos que resulten necesarios.
 
@@ -101,10 +103,46 @@ La red WIFI_CORP podrá acceder a Internet, utilizar DNS en SRV-DC01 y SMB en SR
 
 La red WIFI_INVITADOS dispondrá únicamente de los servicios necesarios para el acceso a Internet. No podrá acceder a SRV-DC01, SRV-FS01, impresoras, interfaces de gestión ni al resto de redes internas.
 
-El servicio DHCP se utilizará en las redes WIFI_CORP y WIFI_INVITADOS. Los detalles de los rangos dinámicos se definirán durante la implementación.
+El servicio DHCP se utilizará exclusivamente en WIFI_CORP (`192.168.80.50-192.168.80.200`) y WIFI_INVITADOS (`192.168.90.50-192.168.90.250`).
 
 ## 8. Criterio para la implementación
 
 Las reglas descritas en este documento se trasladarán posteriormente a políticas de firewall. Las políticas específicas de permiso se situarán antes de las reglas generales de denegación para garantizar que únicamente se habiliten los flujos expresamente definidos.
 
 La matriz se utilizará también para preparar pruebas positivas y negativas. De esta forma se comprobará no solo que los servicios autorizados funcionan, sino también que los accesos no autorizados permanecen bloqueados.
+
+
+## 9. Orden lógico de las políticas del FortiGate
+
+La matriz se trasladará al firewall siguiendo un orden de reglas específicas a generales:
+
+1. Permitir `INFORMATICA_ADMIN` hacia la VLAN GESTION mediante HTTPS, SSH e ICMP.
+2. Permitir `INFORMATICA_ADMIN` hacia la administración de impresoras mediante HTTP/HTTPS.
+3. Permitir la administración necesaria de SRV-DC01 y SRV-FS01 desde `INFORMATICA_ADMIN`.
+4. Permitir DNS hacia SRV-DC01 desde las redes corporativas autorizadas.
+5. Permitir SMB hacia SRV-FS01 desde las redes corporativas autorizadas.
+6. Permitir impresión TCP 9100 hacia la VLAN IMPRESORAS desde las redes corporativas autorizadas.
+7. Permitir salida a Internet desde las redes corporativas.
+8. Permitir salida a Internet desde WIFI_INVITADOS.
+9. Bloquear WIFI_INVITADOS hacia todas las redes internas.
+10. Bloquear el acceso no autorizado a GESTION, administración de impresoras y servicios administrativos de servidores.
+11. Bloquear el tráfico directo entre las VLAN de usuarios salvo los flujos expresamente autorizados.
+
+Este orden es una referencia de diseño. Durante la implementación se adaptará a la sintaxis y al modelo de evaluación de políticas de FortiOS, conservando el principio de **mínimo privilegio y denegación por defecto**.
+
+## 10. Relación con las pruebas
+
+La matriz permitirá construir pruebas positivas y negativas equivalentes. Entre las comprobaciones mínimas se incluirán:
+
+- acceso DNS y SMB autorizado desde una VLAN corporativa;
+- bloqueo de esos servicios desde WIFI_INVITADOS;
+- impresión autorizada mediante TCP 9100;
+- bloqueo de HTTP/HTTPS de una impresora desde un usuario normal;
+- acceso HTTP/HTTPS de una impresora desde PC-IT-01 o PC-IT-02;
+- acceso de Informática a VLAN GESTION;
+- bloqueo de Urbanismo a VLAN GESTION aun compartiendo VLAN 30 con Informática;
+- acceso a Internet desde WIFI_CORP y WIFI_INVITADOS;
+- bloqueo de WIFI_INVITADOS hacia cualquier red interna;
+- bloqueo de comunicación directa entre dos VLAN de usuarios.
+
+Cada prueba conservará evidencia del resultado observado para compararlo con el comportamiento esperado definido antes de la implementación.
