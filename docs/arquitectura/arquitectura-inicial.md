@@ -16,7 +16,7 @@ Esta actuación se plantea además como una primera fase dentro de un proceso m�
 
 Dentro de esta primera fase se propone revisar la arquitectura de comunicaciones, sustituir los switches existentes y los puntos de acceso inalámbrico, establecer una segmentación lógica mediante VLAN y separar los accesos inalámbricos corporativos y de invitados e incorporar un firewall como punto central para controlar las comunicaciones entre los distintos segmentos.
 
-La sede dispone previamente de cableado estructurado hacia los puestos de trabajo, impresoras, ubicaciones de los puntos de acceso y armarios de comunicaciones de las distintas plantas. La actuación no contempla un recableado integral del edificio, sino la reutilización de esta infraestructura física y de los tendidos existentes siempre que resulten adecuados.
+La sede dispone previamente de cableado estructurado **Cat 6** hacia los puestos de trabajo, impresoras, ubicaciones de los puntos de acceso y armarios de comunicaciones de las distintas plantas. La actuación no contempla un recableado integral del edificio, sino la reutilización de esta infraestructura física y de los enlaces de cobre existentes entre plantas.
 
 El presente TFG se limita al diseño, implementación y validación de esta fase de infraestructura de red. Por tanto, no pretende realizar ni acreditar una adecuación completa al ENS, ya que dicho proceso requeriría un análisis y unas actuaciones de alcance superior.
 
