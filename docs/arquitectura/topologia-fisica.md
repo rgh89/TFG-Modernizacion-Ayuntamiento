@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Este documento define la distribución física de los principales elementos de red y las VLAN que deberán transportarse por los enlaces troncales de la arquitectura propuesta.
+Este documento define la distribución física de los principales elementos de red y las VLAN que deberán transportarse por los enlaces troncales de la arquitectura propuesta. La solución parte de una sede que ya dispone de cableado estructurado y armarios de comunicaciones, por lo que la actuación se centra en la sustitución de la electrónica de switching y en la reorganización lógica de la red, no en un recableado integral del edificio.
 
 El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno por planta. El FortiGate actuará como puerta de enlace de las VLAN y como punto central de control de las comunicaciones entre segmentos.
 
@@ -38,7 +38,9 @@ El CPD se encuentra en la planta segunda, próximo al área de Informática. En 
 
 Los switches de acceso dispondrán de capacidad PoE para alimentar directamente los puntos de acceso inalámbricos. SW-PB se dimensiona con 48 puertos debido a que concentra el mayor número de puestos y dispositivos de la sede, incluyendo la zona de Policía Local.
 
-Los enlaces verticales entre SW-CPD y los switches de acceso se plantearán mediante interfaces SFP/SFP+ y fibra óptica. En el laboratorio virtual estos enlaces se reproducirán funcionalmente como trunks IEEE 802.1Q, sin que sea necesario simular el medio físico.
+Los enlaces verticales entre el CPD y los armarios de planta se consideran parte de la infraestructura física existente. Siempre que los tendidos existentes sean compatibles con la solución, se reutilizarán y se equiparán con los módulos SFP/SFP+ necesarios para los nuevos switches. En el diseño se representarán como enlaces de fibra óptica entre SW-CPD y los switches de acceso.
+
+En el laboratorio virtual estos enlaces se reproducirán funcionalmente como trunks IEEE 802.1Q, sin que sea necesario simular el medio físico.
 
 ## 4. Distribución por switches
 
