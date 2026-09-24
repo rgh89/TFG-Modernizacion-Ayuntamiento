@@ -120,18 +120,55 @@ Los equipos de Informática continuarán perteneciendo a VLAN 30 - PLANTA_2. Sus
 
 Como criterio general, los últimos puertos de los switches se reservarán para infraestructura. Los enlaces troncales o uplinks ocuparán los últimos puertos o interfaces SFP/SFP+ disponibles, mientras que los puertos inmediatamente anteriores se destinarán preferentemente a puntos de acceso e impresoras. Los primeros puertos quedarán destinados principalmente a puestos de usuario.
 
-En SW-PB, por ser el switch con mayor densidad de dispositivos, se toma como referencia inicial la siguiente distribución:
+La asignación de puertos se define como referencia de implantación. Los puertos no utilizados quedan disponibles para ampliaciones y la numeración podrá adaptarse si el cableado real del edificio lo requiere, manteniendo siempre la misma asignación lógica de VLAN.
 
-| Puertos / interfaces | Uso previsto |
-| --- | --- |
-| 1-40 | Puestos de usuario de planta baja y Policía Local |
-| 41-43 | Impresoras |
-| 44-45 | AP-01 y AP-04 |
-| 46 | Reserva |
-| 47-48 | Reserva para infraestructura / expansión |
-| SFP/SFP+ | Uplink troncal hacia SW-CPD |
+### SW-CPD — JL806A
 
-La asignación exacta de puertos de usuario podrá ajustarse durante la implementación en función del número de equipos representados. En SW-P1 y SW-P2 se seguirá el mismo criterio de ordenación, reservando las interfaces finales para infraestructura y manteniendo capacidad libre para futuras ampliaciones.
+| Puerto | Uso | VLAN / modo |
+| ---: | --- | --- |
+| 1 | Host físico de virtualización | VLAN 50 / acceso |
+| 2-19 | Reserva CPD | — |
+| 20 | FortiGate 120G | Trunk: 10,20,30,40,50,60,70,80,90 |
+| 21 | SW-PB | Trunk: 10,40,60,70,80,90 |
+| 22 | SW-P1 | Trunk: 20,60,70,80,90 |
+| 23 | SW-P2 | Trunk: 30,60,70,80,90 |
+| 24 | Reserva | — |
+
+### SW-PB — JL809A
+
+| Puertos | Uso | VLAN / modo |
+| --- | --- | --- |
+| 1-30 | Puestos de Registro, Tributos y atención al ciudadano | VLAN 10 / acceso |
+| 31-40 | Puestos de Policía Local | VLAN 40 / acceso |
+| 41 | PRN-PB-01 | VLAN 60 / acceso |
+| 42 | PRN-REG-01 | VLAN 60 / acceso |
+| 43 | PRN-POL-01 | VLAN 60 / acceso |
+| 44 | AP-01 | Gestión 70 + SSID 80/90 |
+| 45 | AP-04 Policía | Gestión 70 + SSID 80/90 |
+| 46-47 | Reserva | — |
+| 48 | Uplink a SW-CPD | Trunk: 10,40,60,70,80,90 |
+
+### SW-P1 — JL807A
+
+| Puertos | Uso | VLAN / modo |
+| --- | --- | --- |
+| 1-20 | Puestos de Secretaría/Alcaldía, Intervención/Tesorería y RRHH | VLAN 20 / acceso |
+| 21 | PRN-P1-01 | VLAN 60 / acceso |
+| 22 | AP-02 | Gestión 70 + SSID 80/90 |
+| 23 | Reserva | — |
+| 24 | Uplink a SW-CPD | Trunk: 20,60,70,80,90 |
+
+### SW-P2 — JL807A
+
+| Puertos | Uso | VLAN / modo |
+| --- | --- | --- |
+| 1-20 | Puestos de Urbanismo e Informática | VLAN 30 / acceso |
+| 21 | PRN-P2-01 | VLAN 60 / acceso |
+| 22 | AP-03 | Gestión 70 + SSID 80/90 |
+| 23 | Reserva | — |
+| 24 | Uplink a SW-CPD | Trunk: 30,60,70,80,90 |
+
+En la instalación real no es necesario ocupar todos los puertos reservados para usuarios. La tabla establece la función y VLAN de cada grupo de interfaces y deja capacidad disponible para altas futuras.
 
 ## 9. Criterio de diseño
 
