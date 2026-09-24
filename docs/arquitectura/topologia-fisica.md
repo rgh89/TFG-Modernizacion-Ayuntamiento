@@ -27,7 +27,20 @@ El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno 
 
 El CPD se encuentra en la planta segunda, próximo al área de Informática. En él se ubican el router/ONT, el FortiGate, SW-CPD y el servidor físico utilizado para alojar los servicios virtualizados.
 
-## 3. Distribución por switches
+## 3. Dimensionamiento de los switches
+
+| Switch | Ubicación | Capacidad propuesta | Función principal |
+| --- | --- | --- | --- |
+| SW-CPD | CPD - Planta 2 | 24 puertos | Distribución, servidores y enlaces troncales |
+| SW-PB | Planta baja | 48 puertos PoE | Puestos de planta baja y Policía, tres impresoras y dos AP |
+| SW-P1 | Planta 1 | 24 puertos PoE | Puestos de planta, una impresora y un AP |
+| SW-P2 | Planta 2 | 24 puertos PoE | Urbanismo, Informática, una impresora y un AP |
+
+Los switches de acceso dispondrán de capacidad PoE para alimentar directamente los puntos de acceso inalámbricos. SW-PB se dimensiona con 48 puertos debido a que concentra el mayor número de puestos y dispositivos de la sede, incluyendo la zona de Policía Local.
+
+Los enlaces verticales entre SW-CPD y los switches de acceso se plantearán mediante interfaces SFP/SFP+ y fibra óptica. En el laboratorio virtual estos enlaces se reproducirán funcionalmente como trunks IEEE 802.1Q, sin que sea necesario simular el medio físico.
+
+## 4. Distribución por switches
 
 ### SW-CPD
 
@@ -63,7 +76,7 @@ Da servicio a:
 - Impresora general: VLAN 60 - IMPRESORAS.
 - AP-03.
 
-## 4. VLAN permitidas en los trunks
+## 5. VLAN permitidas en los trunks
 
 No se transportarán todas las VLAN por todos los enlaces de acceso. Cada trunk transportará únicamente las VLAN necesarias en el switch de destino.
 
@@ -76,7 +89,7 @@ No se transportarán todas las VLAN por todos los enlaces de acceso. Cada trunk 
 
 La VLAN 50 - SERVIDORES permanece en el entorno del CPD y no necesita transportarse hacia los switches de acceso mientras no exista ningún servidor conectado físicamente a ellos.
 
-## 5. Conexión de los puntos de acceso
+## 6. Conexión de los puntos de acceso
 
 Los puntos de acceso deberán permitir transportar más de una VLAN. Su interfaz de gestión pertenecerá a VLAN 70 - GESTION y los SSID se asociarán a:
 
@@ -85,7 +98,7 @@ Los puntos de acceso deberán permitir transportar más de una VLAN. Su interfaz
 
 Por tanto, los puertos de switch utilizados por los AP deberán configurarse para transportar estas VLAN de acuerdo con las capacidades y sintaxis del equipamiento utilizado.
 
-## 6. Puertos de acceso
+## 7. Puertos de acceso
 
 Los puestos cableados y las impresoras utilizarán puertos de acceso asociados a una única VLAN.
 
@@ -101,7 +114,24 @@ Los puestos cableados y las impresoras utilizarán puertos de acceso asociados a
 
 Los equipos de Informática continuarán perteneciendo a VLAN 30 - PLANTA_2. Sus privilegios de administración se establecerán mediante políticas específicas del FortiGate basadas en sus direcciones IP y no mediante una VLAN adicional.
 
-## 7. Criterio de diseño
+## 8. Criterio de organización de puertos
+
+Como criterio general, los últimos puertos de los switches se reservarán para infraestructura. Los enlaces troncales o uplinks ocuparán los últimos puertos o interfaces SFP/SFP+ disponibles, mientras que los puertos inmediatamente anteriores se destinarán preferentemente a puntos de acceso e impresoras. Los primeros puertos quedarán destinados principalmente a puestos de usuario.
+
+En SW-PB, por ser el switch con mayor densidad de dispositivos, se toma como referencia inicial la siguiente distribución:
+
+| Puertos / interfaces | Uso previsto |
+| --- | --- |
+| 1-40 | Puestos de usuario de planta baja y Policía Local |
+| 41-43 | Impresoras |
+| 44-45 | AP-01 y AP-04 |
+| 46 | Reserva |
+| 47-48 | Reserva para infraestructura / expansión |
+| SFP/SFP+ | Uplink troncal hacia SW-CPD |
+
+La asignación exacta de puertos de usuario podrá ajustarse durante la implementación en función del número de equipos representados. En SW-P1 y SW-P2 se seguirá el mismo criterio de ordenación, reservando las interfaces finales para infraestructura y manteniendo capacidad libre para futuras ampliaciones.
+
+## 9. Criterio de diseño
 
 La topología diferencia la distribución física de la segmentación lógica. Por ejemplo, SW-PB conecta simultáneamente puestos de planta baja, Policía, impresoras y puntos de acceso, pero cada tipo de dispositivo pertenece a la VLAN correspondiente.
 
