@@ -1,11 +1,14 @@
 # Arquitectura
 
-Esta carpeta contiene la documentación relacionada con el diseño de la arquitectura tecnológica propuesta para el entorno municipal.
+Esta carpeta contiene la documentación del diseño de red propuesto para el entorno municipal.
 
-Se incluirán progresivamente:
+## Documentos
 
-- Arquitectura lógica de la red.
-- Distribución de los principales servicios.
-- Relación entre sedes y sistemas.
-- Diagramas de la solución propuesta.
-- Decisiones de diseño adoptadas durante el proyecto.
+- `arquitectura-inicial.md`: escenario de partida, infraestructura existente y alcance de la modernización.
+- `arquitectura-propuesta.md`: visión consolidada de la solución.
+- `segmentacion-vlan.md`: definición y finalidad de las nueve VLAN.
+- `direccionamiento-ip.md`: subredes, gateways, direcciones fijas y DHCP.
+- `matriz-comunicaciones.md`: comunicaciones permitidas y bloqueadas y referencia para las políticas del FortiGate.
+- `topologia-fisica.md`: distribución de switches, AP, puertos y enlaces troncales.
+
+La solución se limita a una única sede. El firewall centraliza el routing inter-VLAN y el control de comunicaciones. Los servicios corporativos preexistentes se reproducen únicamente con el nivel necesario para validar la nueva arquitectura.
