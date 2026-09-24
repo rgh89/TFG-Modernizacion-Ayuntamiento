@@ -13,7 +13,6 @@ La partida podrá contemplar, entre otros, los siguientes conceptos:
 - Sustitución de los switches existentes por cuatro switches gestionables.
 - Sustitución de los cuatro puntos de acceso inalámbrico existentes por nuevos AP gestionables.
 - Incorporación o renovación del firewall perimetral.
-- Módulos SFP/SFP+ y elementos necesarios para los enlaces entre el CPD y los switches de acceso.
 - Latiguillos y pequeño material auxiliar necesario para la reorganización de la infraestructura.
 - Trabajos de instalación, configuración, puesta en marcha y validación, cuando proceda.
 
@@ -23,7 +22,7 @@ No se contempla inicialmente la sustitución integral de los siguientes elemento
 
 - Cableado estructurado existente hacia los puestos y dispositivos.
 - Armarios de comunicaciones existentes.
-- Tendidos entre plantas, siempre que sean compatibles con la nueva electrónica.
+- Cableado estructurado Cat 6 existente, incluidos los enlaces entre el CPD y los armarios de planta.
 - Servidor físico ubicado en el CPD.
 - Servicios corporativos existentes de Active Directory, DNS y almacenamiento compartido.
 
@@ -41,13 +40,12 @@ Se han seleccionado los principales equipos y se incorporan precios orientativos
 | Switch acceso planta 2, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | 905,69 € | 905,69 € |
 | Puntos de acceso Wi-Fi 6 | 4 | HPE Networking Instant On AP22 (R4W02A) | 120,00 € | 480,00 € |
 | Firewall + UTP 12 meses | 1 | Fortinet FortiGate 120G, FortiCare Premium + FortiGuard UTP | 6.190,38 € | 6.190,38 € |
-| Transceptores 10G SFP+ SR | 6 | HPE Networking Instant On R9D18A | 85,46 € | 512,76 € |
 | Latiguillos de fibra, organización y pequeño material | — | Pendiente | — | Pendiente |
 | Instalación, configuración y puesta en marcha | — | — | — | Pendiente |
 
-**Subtotal de equipamiento valorado: 10.782,69 € IVA incluido.**
+**Subtotal de equipamiento valorado: 10.269,93 € IVA incluido.**
 
-**Margen restante sobre la partida de 15.000 €: 4.217,31 €**, destinado a pequeño material, instalación, configuración, puesta en marcha y posibles variaciones de precio.
+**Margen restante sobre la partida de 15.000 €: 4.730,07 €**, destinado a pequeño material, instalación, configuración, puesta en marcha y posibles variaciones de precio.
 
 **Límite presupuestario orientativo: 15.000 € IVA incluido.**
 
