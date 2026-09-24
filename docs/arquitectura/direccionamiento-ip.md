@@ -111,4 +111,4 @@ Las redes utilizadas pertenecen al espacio de direcciones IPv4 privadas y están
 
 El acceso a Internet se realizará a través del firewall y del equipo del operador. La traducción de direcciones necesaria para la salida a Internet se configurará en la fase de implementación.
 
-La definición de estas subredes constituye la base para la siguiente fase del diseño: la elaboración de la matriz de comunicaciones permitidas y restringidas entre VLAN.
+Este plan de direccionamiento, junto con la matriz de comunicaciones y la topología física, constituye la referencia para configurar el laboratorio y documentar las pruebas.
