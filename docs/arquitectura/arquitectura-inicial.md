@@ -14,7 +14,9 @@ El Ayuntamiento ha previsto una partida presupuestaria destinada a la modernizac
 
 Esta actuación se plantea además como una primera fase dentro de un proceso más amplio de mejora de la seguridad de los sistemas municipales y de futura adecuación a los requisitos que resulten aplicables del Esquema Nacional de Seguridad (ENS). La reorganización de la infraestructura de red proporciona una base técnica sobre la que podrán abordarse posteriormente otras medidas organizativas y de seguridad.
 
-Dentro de esta primera fase se propone revisar la arquitectura de comunicaciones, establecer una segmentación lógica mediante VLAN, separar los accesos inalámbricos corporativos y de invitados e incorporar un firewall como punto central para controlar las comunicaciones entre los distintos segmentos.
+Dentro de esta primera fase se propone revisar la arquitectura de comunicaciones, sustituir la electrónica de switching existente, establecer una segmentación lógica mediante VLAN, separar los accesos inalámbricos corporativos y de invitados e incorporar un firewall como punto central para controlar las comunicaciones entre los distintos segmentos.
+
+La sede dispone previamente de cableado estructurado hacia los puestos de trabajo, impresoras, ubicaciones de los puntos de acceso y armarios de comunicaciones de las distintas plantas. La actuación no contempla un recableado integral del edificio, sino la reutilización de esta infraestructura física y de los tendidos existentes siempre que resulten adecuados.
 
 El presente TFG se limita al diseño, implementación y validación de esta fase de infraestructura de red. Por tanto, no pretende realizar ni acreditar una adecuación completa al ENS, ya que dicho proceso requeriría un análisis y unas actuaciones de alcance superior.
 
@@ -32,7 +34,7 @@ El presente TFG se limita al diseño, implementación y validación de esta fase
 | Firewall | 1 |
 | Router/ONT del operador | 1 |
 
-La infraestructura contará con un switch principal situado en el CPD y tres switches de acceso, uno para cada planta del edificio. Los puestos de trabajo, impresoras y puntos de acceso se conectarán a los switches de acceso, mientras que el servidor se conectará al switch del CPD.
+Como parte de la modernización se sustituirán los switches actuales por nueva electrónica gestionable. La arquitectura propuesta contará con un switch principal situado en el CPD y tres switches de acceso, uno para cada planta del edificio. Los puestos de trabajo, impresoras y puntos de acceso reutilizarán, con carácter general, el cableado estructurado existente y se conectarán a los nuevos switches de acceso, mientras que el servidor se conectará al switch del CPD.
 
 El Ayuntamiento dispone previamente de servicios corporativos de Active Directory, DNS y almacenamiento compartido para dar servicio a los puestos de trabajo municipales. Estos servicios forman parte de la infraestructura existente antes de iniciar el proyecto de modernización de la red.
 
