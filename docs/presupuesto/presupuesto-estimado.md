@@ -31,7 +31,7 @@ La reutilización de estos elementos permite concentrar la inversión en la reno
 
 ## 4. Estado del presupuesto
 
-En esta fase se han seleccionado los modelos de switching y de acceso inalámbrico. Los precios se incorporarán posteriormente utilizando referencias de mercado fechadas. El modelo de firewall y los accesorios ópticos permanecen pendientes de selección.
+En esta fase se han seleccionado los modelos de switching y de acceso inalámbrico. Los precios se incorporarán posteriormente utilizando referencias de mercado fechadas. El modelo de firewall queda seleccionado como Fortinet FortiGate 120G. Los accesorios ópticos y los precios de referencia permanecen pendientes de completar.
 
 | Concepto | Cantidad | Modelo | Importe |
 | --- | ---: | --- | ---: |
@@ -40,7 +40,7 @@ En esta fase se han seleccionado los modelos de switching y de acceso inalámbri
 | Switch acceso planta 1, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | Pendiente |
 | Switch acceso planta 2, 24 puertos PoE | 1 | HPE Networking Instant On 1960 JL807A | Pendiente |
 | Puntos de acceso gestionables | 4 | HPE Networking Instant On AP22 | Pendiente |
-| Firewall | 1 | Pendiente | Pendiente |
+| Firewall | 1 | Fortinet FortiGate 120G | Pendiente |
 | Módulos ópticos / accesorios | Pendiente | Pendiente | Pendiente |
 | Instalación y configuración | 1 | — | Pendiente |
 
