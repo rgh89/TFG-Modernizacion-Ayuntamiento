@@ -165,3 +165,12 @@ Se seleccionan **cuatro HPE Networking Instant On AP22**, puntos de acceso inter
 Los AP se alimentarán mediante PoE desde los switches de acceso. Se configurarán, como mínimo, una red inalámbrica corporativa asociada a la VLAN 80 y una red de invitados asociada a la VLAN 90. La administración de la infraestructura se mantendrá separada mediante la VLAN 70.
 
 La elección de una misma familia para switching y Wi-Fi simplifica la administración de la infraestructura sin trasladar al switching la función de control entre VLAN, que permanecerá centralizada en el firewall.
+
+
+### Firewall
+
+Como elemento central de seguridad y encaminamiento entre VLAN se selecciona un **Fortinet FortiGate 120G**. El equipo actuará como gateway de las redes definidas, realizará el routing inter-VLAN y aplicará las políticas de comunicación establecidas en la matriz del proyecto.
+
+La elección del 120G proporciona capacidad superior a las necesidades inmediatas de la sede, pero permite mantener margen para el crecimiento de la infraestructura y para futuras actuaciones de seguridad. En el alcance actual se utilizarán únicamente las funciones necesarias para la segmentación, control de acceso, salida a Internet, servicios DHCP previstos y registro de eventos requerido para la validación del proyecto.
+
+El firewall se conectará mediante un enlace troncal al SW-CPD, transportando las VLAN 10, 20, 30, 40, 50, 60, 70, 80 y 90.
