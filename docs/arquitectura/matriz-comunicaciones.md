@@ -8,14 +8,14 @@ El criterio general de diseño será denegar por defecto las comunicaciones entr
 
 ## 2. Servicios de infraestructura
 
-El Ayuntamiento dispone de un servidor físico en el CPD que se reutilizará como plataforma de virtualización. Sobre este equipo se representarán dos máquinas virtuales dentro de la VLAN 50 - SERVIDORES:
+El escenario parte de la existencia previa de servicios corporativos de Active Directory, DNS y almacenamiento compartido. Para reproducir estos servicios en el laboratorio, el servidor físico del CPD se reutilizará como plataforma de virtualización y alojará dos máquinas virtuales dentro de la VLAN 50 - SERVIDORES:
 
 | Equipo | Sistema | VLAN | Dirección IP | Servicios previstos |
 | --- | --- | --- | --- | --- |
 | SRV-DC01 | Windows Server | 50 - SERVIDORES | 192.168.50.10 | Active Directory Domain Services y DNS |
 | SRV-FS01 | Linux Server | 50 - SERVIDORES | 192.168.50.11 | SMB/Samba |
 
-Active Directory se considera un servicio corporativo auxiliar del escenario y no un objeto de evaluación específico del TFG. Su presencia permite representar de forma más realista las dependencias de los equipos corporativos y comprobar que la segmentación y las políticas del firewall mantienen los accesos necesarios.
+Active Directory, DNS y el servicio de archivos se consideran servicios preexistentes del Ayuntamiento. En el laboratorio se reproducirán únicamente con la configuración necesaria para validar que la nueva segmentación y las políticas del firewall mantienen los accesos corporativos requeridos. Su implantación, migración y administración detallada no constituyen objetos de evaluación específicos del TFG.
 
 Los segmentos corporativos podrán utilizar los servicios necesarios de SRV-DC01 y SRV-FS01, mientras que la red de invitados no tendrá acceso a ellos. La administración de ambos servidores quedará reservada a los equipos autorizados de Informática.
 
