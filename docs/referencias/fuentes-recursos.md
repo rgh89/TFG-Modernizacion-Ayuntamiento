@@ -11,33 +11,38 @@ Este documento reúne las fuentes oficiales utilizadas durante la preparación, 
 | F-01 | VMware Workstation Pro | Broadcom / VMware | Plataforma de virtualización utilizada para construir el laboratorio. | https://support.broadcom.com/ |
 | F-02 | Cisco Packet Tracer | Cisco Networking Academy | Herramienta auxiliar para representación y pruebas sencillas de topologías de red. | https://www.netacad.com/ |
 | F-03 | AOS-CX Switch Simulator | HPE Networking | Simulación del switching gestionable y validación de VLAN y enlaces 802.1Q. | https://networkingsupport.hpe.com/ |
-| F-04 | FortiGate / FortiOS | Fortinet | Firewall virtual del laboratorio para interfaces VLAN, control inter-VLAN, NAT, DHCP y políticas. | https://support.fortinet.com/ |
-| F-05 | Fortinet Product Downloads | Fortinet | Información y acceso a productos y versiones de evaluación cuando corresponda. | https://www.fortinet.com/support/product-downloads |
+| F-04 | OPNsense Community Edition | Deciso / OPNsense | Firewall virtual del laboratorio para interfaces VLAN, routing inter-VLAN, NAT, DHCP, políticas y logging. | https://opnsense.org/ |
+| F-05 | OPNsense Download | Deciso / OPNsense | Descarga oficial de la imagen de instalación utilizada en el laboratorio. Para VMware se empleará arquitectura amd64 e imagen DVD/ISO. | https://opnsense.org/download/ |
 | F-06 | Windows | Microsoft | Sistema operativo de clientes y Windows Server para servicios auxiliares del laboratorio. | https://www.microsoft.com/ |
 | F-07 | Debian | Debian Project | Servidor Linux utilizado para servicios auxiliares, principalmente SMB/Samba. | https://www.debian.org/ |
 | F-08 | Wireshark | Wireshark Foundation | Captura y análisis de tráfico para obtener evidencias técnicas cuando sea necesario. | https://www.wireshark.org/ |
+| F-09 | FortiGate / FortiOS | Fortinet | Plataforma inicialmente evaluada para el firewall virtual. Se conserva como antecedente de la decisión de diseño, pero no será la plataforma principal del laboratorio. | https://docs.fortinet.com/ |
 
 ## Documentación técnica HPE / AOS-CX
 
 | ID | Documento / recurso | Uso previsto |
 |---|---|---|
-| F-09 | HPE Networking Support | Portal de soporte y documentación oficial de switching. |
-| F-10 | AOS-CX 10.18 Documentation / CLI Reference | Consulta de comandos de VLAN, puertos access, trunks y verificación de configuración. |
-| F-11 | AOS-CX 10.18 OVA Release Notes | Identificación de capacidades y limitaciones del simulador utilizado en el laboratorio. |
+| F-10 | HPE Networking Support | Portal de soporte y documentación oficial de switching. |
+| F-11 | AOS-CX 10.18 Documentation / CLI Reference | Consulta de comandos de VLAN, puertos access, trunks y verificación de configuración. |
+| F-12 | AOS-CX 10.18 OVA Release Notes | Identificación de capacidades y limitaciones del simulador utilizado en el laboratorio. |
 
 Fuentes:
 - https://www.hpe.com/es/es/support/networking.html
 - https://support.hpe.com/
 - https://networkingsupport.hpe.com/
 
-## Documentación técnica Fortinet
+## Documentación técnica OPNsense
 
-Se incorporarán progresivamente los documentos oficiales realmente utilizados para configurar FortiOS 7.6 en el laboratorio: administración de interfaces, VLAN, políticas de firewall, DHCP, NAT, routing y logging.
+OPNsense sustituye a FortiGate-VM como plataforma principal del firewall virtual del laboratorio. Se utilizará para reproducir las interfaces VLAN, el routing inter-VLAN, las reglas derivadas de la matriz de comunicaciones, NAT, DHCP de las redes inalámbricas y logging.
 
 Fuentes principales:
-- https://docs.fortinet.com/
-- https://support.fortinet.com/
-- https://www.fortinet.com/support/product-downloads
+- https://opnsense.org/
+- https://opnsense.org/download/
+- https://docs.opnsense.org/
+
+## Antecedente FortiGate-VM
+
+Durante la fase inicial se desplegó FortiGate-VM con FortiOS 7.6.7. La licencia de evaluación disponible introducía restricciones que condicionaban la reproducción completa de la matriz de políticas del proyecto. Por este motivo se decidió mantener FortiGate como antecedente técnico y continuar la validación funcional con OPNsense. La incidencia y la decisión deberán documentarse sin ocultar el cambio de plataforma.
 
 ## Criterio para incorporar nuevas fuentes
 
@@ -56,3 +61,4 @@ Este archivo funciona como registro de trabajo. Antes de entregar la memoria se 
 ## Historial
 
 - **24/09/2026:** creación del registro a partir de las fuentes utilizadas durante la preparación inicial del laboratorio.
+- **27/09/2026:** incorporación de OPNsense como firewall principal del laboratorio y conservación de FortiGate-VM como antecedente de la decisión de diseño.
