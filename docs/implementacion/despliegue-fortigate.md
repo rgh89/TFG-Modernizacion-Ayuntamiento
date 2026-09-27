@@ -1,27 +1,29 @@
-# Despliegue de FortiGate
+# FortiGate-VM — despliegue inicial y cambio de plataforma
 
 ## Estado
 
-**Preparación inicial.**
+**Despliegue discontinuado como firewall principal del laboratorio.**
 
-Se ha importado FortiGate-VM con FortiOS 7.6.7 en VMware Workstation.
+Se importó FortiGate-VM con FortiOS 7.6.7 en VMware Workstation y se verificaron el arranque, la conectividad WAN y el enlace virtual previsto hacia SW-CPD.
 
-## Conectividad prevista
+## Motivo del cambio
 
-- `port1`: WAN mediante VMnet8 (NAT).
-- `port2`: enlace hacia SW-CPD mediante `TFG-TRUNK`.
-- Las VLAN de la arquitectura se transportarán etiquetadas sobre el enlace troncal.
+La licencia de evaluación disponible imponía restricciones que condicionaban la reproducción completa de la matriz de comunicaciones del TFG. En lugar de reducir el número de reglas o ejecutar escenarios artificialmente fragmentados para adaptarse a la licencia, se decidió utilizar OPNsense Community Edition como firewall principal del laboratorio.
 
-## Fases previstas
+Esta decisión no invalida el trabajo realizado: se conserva como antecedente de selección tecnológica e incidencia real de laboratorio.
 
-1. Comprobar interfaces y acceso administrativo.
-2. Establecer el enlace con SW-CPD.
-3. Crear inicialmente las interfaces VLAN 10 y 50.
-4. Verificar routing y conectividad básica.
-5. Incorporar el resto de VLAN.
-6. Configurar DHCP para WIFI_CORP y WIFI_INVITADOS.
-7. Aplicar la matriz de políticas inter-VLAN.
-8. Configurar NAT para acceso a Internet.
-9. Obtener evidencias y registros de comunicaciones permitidas y bloqueadas.
+## Elementos que se mantienen
 
-Las configuraciones publicadas en GitHub serán sanitizadas y no contendrán contraseñas, claves, licencias ni secretos.
+El cambio de plataforma no modifica:
+- las nueve VLAN;
+- el direccionamiento IP;
+- el trunk 802.1Q hacia SW-CPD;
+- la política de denegación inter-VLAN por defecto;
+- la matriz de comunicaciones;
+- DHCP para WIFI_CORP y WIFI_INVITADOS;
+- NAT y salida a Internet;
+- el plan de pruebas P01-P19.
+
+## Trazabilidad
+
+Las evidencias de FortiGate-VM obtenidas antes del cambio se conservarán como parte del proceso de diseño y resolución de incidencias. No se presentará FortiGate como plataforma utilizada para los resultados finales si las pruebas se ejecutan sobre OPNsense.
