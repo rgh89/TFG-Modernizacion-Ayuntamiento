@@ -10,13 +10,13 @@ El diseño se reproducirá de forma representativa en un laboratorio virtualizad
 
 La actuación se limita a una única sede municipal. Se reutilizan el cableado estructurado Cat 6, los armarios de comunicaciones, el servidor físico y los servicios corporativos existentes.
 
-Se sustituyen los switches actuales y los cuatro puntos de acceso inalámbrico. Se incorpora un FortiGate como gateway de las VLAN y punto central de aplicación de políticas.
+Se sustituyen los switches actuales y los cuatro puntos de acceso inalámbrico. Se incorpora un firewall OPNsense como gateway de las VLAN y punto central de aplicación de reglas, alojado en un servidor/appliance x86 dedicado.
 
 No forman parte del alcance la implantación o migración completa de Active Directory, GPO, VPN, copias de seguridad, almacenamiento, interconexión multisede ni una adecuación completa al ENS.
 
 ## 3. Componentes principales
 
-- Fortinet FortiGate 120G.
+- Firewall OPNsense sobre servidor/appliance x86 dedicado, pendiente de dimensionamiento final.
 - Un switch HPE Networking Instant On 1960 JL806A en el CPD.
 - Un switch Instant On 1960 JL809A de 48 puertos PoE en planta baja.
 - Dos switches Instant On 1960 JL807A de 24 puertos PoE en plantas 1 y 2.
@@ -29,11 +29,11 @@ No forman parte del alcance la implantación o migración completa de Active Dir
 
 ## 4. Topología
 
-El CPD se encuentra en la planta segunda. En él se sitúan el router/ONT, el FortiGate, SW-CPD y el servidor físico.
+El CPD se encuentra en la planta segunda. En él se sitúan los equipos de los operadores, el firewall OPNsense sobre plataforma dedicada, SW-CPD y el servidor físico corporativo reutilizado para servicios virtualizados.
 
 Desde SW-CPD parten tres enlaces Ethernet sobre cableado Cat 6 existente hacia SW-PB, SW-P1 y SW-P2. Estos enlaces se configuran como trunks IEEE 802.1Q y transportan únicamente las VLAN necesarias en cada planta.
 
-El FortiGate se conecta a SW-CPD mediante un trunk 802.1Q y dispone de una interfaz lógica para cada VLAN. Las direcciones `.1` de cada subred actúan como gateway.
+El OPNsense se conecta a SW-CPD mediante un trunk 802.1Q y dispone de una interfaz lógica para cada VLAN. Las direcciones `.1` de cada subred actúan como gateway.
 
 ## 5. Segmentación
 
@@ -71,11 +71,11 @@ Los cuatro AP22 proporcionan dos redes diferenciadas:
 
 Las interfaces de gestión de los AP pertenecen a VLAN 70. WIFI_CORP puede acceder a los recursos internos expresamente autorizados; WIFI_INVITADOS dispone únicamente de acceso a Internet y permanece aislada de las redes internas.
 
-El FortiGate proporciona DHCP únicamente a VLAN 80 y VLAN 90.
+El OPNsense proporciona DHCP únicamente a VLAN 80 y VLAN 90.
 
 ## 8. Control de comunicaciones
 
-La política general es de denegación por defecto entre VLAN. El FortiGate permite únicamente los flujos definidos previamente en la matriz de comunicaciones.
+La política general es de denegación por defecto entre VLAN. El OPNsense permite únicamente los flujos definidos previamente en la matriz de comunicaciones.
 
 Entre los casos principales se encuentran:
 
@@ -88,8 +88,13 @@ Entre los casos principales se encuentran:
 
 ## 9. Laboratorio y validación
 
-El laboratorio no reproducirá los 45 puestos completos. Se utilizarán clientes representativos de las VLAN necesarias, junto con FortiGate, switching virtual o equivalente y los dos servidores auxiliares.
+El laboratorio no reproducirá los 45 puestos completos. Se utilizarán clientes representativos de las VLAN necesarias, junto con OPNsense, switching virtual o equivalente y los dos servidores auxiliares.
 
 La validación se basará en una matriz de comunicaciones definida antes de las pruebas. Para cada caso se registrarán origen, destino, comportamiento esperado, resultado observado, cumplimiento y evidencia.
 
 La arquitectura se considerará correctamente implementada cuando los flujos definidos como permitidos funcionen y los definidos como restringidos permanezcan bloqueados en las pruebas realizadas.
+
+
+## 10. Evolución futura de ciberseguridad
+
+La arquitectura deja preparada una base sobre la que, en un proyecto posterior de Ciberseguridad, podrán incorporarse herramientas específicas de monitorización, detección, análisis de vulnerabilidades y centralización de eventos. Esa ampliación se mantiene expresamente fuera del alcance de este TFG. Las futuras reglas o integraciones de seguridad se diseñarán sobre OPNsense sin alterar los objetivos actuales de segmentación y validación.
