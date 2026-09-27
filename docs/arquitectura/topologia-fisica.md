@@ -4,7 +4,7 @@
 
 Este documento define la distribución física de los principales elementos de red y las VLAN que deberán transportarse por los enlaces troncales de la arquitectura propuesta. La solución parte de una sede que ya dispone de cableado estructurado y armarios de comunicaciones, por lo que la actuación se centra en la sustitución de los switches y puntos de acceso existentes y en la reorganización lógica de la red, no en un recableado integral del edificio.
 
-El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno por planta. El FortiGate actuará como puerta de enlace de las VLAN y como punto central de control de las comunicaciones entre segmentos.
+El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno por planta. El firewall OPNsense, alojado en un servidor/appliance x86 dedicado, actuará como puerta de enlace de las VLAN y como punto central de control de las comunicaciones entre segmentos.
 
 ## 2. Topología general
 
@@ -13,7 +13,7 @@ El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno 
                             |
                        Router / ONT
                             |
-                        FORTIGATE
+                        OPNSENSE
                             |
                        trunk 802.1Q
                             |
@@ -25,7 +25,7 @@ El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno 
              Planta baja   Planta 1    Planta 2
 ```
 
-El CPD se encuentra en la planta segunda, próximo al área de Informática. En él se ubican el router/ONT, el FortiGate, SW-CPD y el servidor físico utilizado para alojar los servicios virtualizados.
+El CPD se encuentra en la planta segunda, próximo al área de Informática. En él se ubican los routers/ONT de los operadores, la plataforma dedicada que ejecuta OPNsense, SW-CPD y el servidor físico corporativo utilizado para alojar los servicios virtualizados.
 
 ## 3. Dimensionamiento de los switches
 
@@ -49,7 +49,7 @@ En el laboratorio virtual estos enlaces se reproducirán funcionalmente como tru
 Switch principal de distribución situado en el CPD.
 
 Conexiones principales:
-- FortiGate mediante trunk 802.1Q.
+- OPNsense mediante trunk 802.1Q.
 - SW-PB mediante trunk 802.1Q.
 - SW-P1 mediante trunk 802.1Q.
 - SW-P2 mediante trunk 802.1Q.
@@ -84,7 +84,7 @@ No se transportarán todas las VLAN por todos los enlaces de acceso. Cada trunk 
 
 | Enlace | VLAN transportadas |
 | --- | --- |
-| FortiGate ↔ SW-CPD | 10, 20, 30, 40, 50, 60, 70, 80, 90 |
+| OPNsense ↔ SW-CPD | 10, 20, 30, 40, 50, 60, 70, 80, 90 |
 | SW-CPD ↔ SW-PB | 10, 40, 60, 70, 80, 90 |
 | SW-CPD ↔ SW-P1 | 20, 60, 70, 80, 90 |
 | SW-CPD ↔ SW-P2 | 30, 60, 70, 80, 90 |
@@ -114,7 +114,7 @@ Los puestos cableados y las impresoras utilizarán puertos de acceso asociados a
 | Impresoras | 60 |
 | Gestión de infraestructura | 70 |
 
-Los equipos de Informática continuarán perteneciendo a VLAN 30 - PLANTA_2. Sus privilegios de administración se establecerán mediante políticas específicas del FortiGate basadas en sus direcciones IP y no mediante una VLAN adicional.
+Los equipos de Informática continuarán perteneciendo a VLAN 30 - PLANTA_2. Sus privilegios de administración se establecerán mediante políticas específicas del OPNsense basadas en sus direcciones IP y no mediante una VLAN adicional.
 
 ## 8. Criterio de organización de puertos
 
@@ -128,7 +128,7 @@ La asignación de puertos se define como referencia de implantación. Los puerto
 | ---: | --- | --- |
 | 1 | Host físico de virtualización | VLAN 50 / acceso |
 | 2-19 | Reserva CPD | — |
-| 20 | FortiGate 120G | Trunk: 10,20,30,40,50,60,70,80,90 |
+| 20 | Firewall OPNsense | Trunk: 10,20,30,40,50,60,70,80,90 |
 | 21 | SW-PB | Trunk: 10,40,60,70,80,90 |
 | 22 | SW-P1 | Trunk: 20,60,70,80,90 |
 | 23 | SW-P2 | Trunk: 30,60,70,80,90 |
@@ -174,7 +174,7 @@ En la instalación real no es necesario ocupar todos los puertos reservados para
 
 La topología diferencia la distribución física de la segmentación lógica. Por ejemplo, SW-PB conecta simultáneamente puestos de planta baja, Policía, impresoras y puntos de acceso, pero cada tipo de dispositivo pertenece a la VLAN correspondiente.
 
-Los enlaces troncales permiten extender estas VLAN hasta SW-CPD y el FortiGate. El firewall será el responsable de aplicar la matriz de comunicaciones definida para determinar qué tráfico puede pasar entre los diferentes segmentos.
+Los enlaces troncales permiten extender estas VLAN hasta SW-CPD y el OPNsense. El firewall será el responsable de aplicar la matriz de comunicaciones definida para determinar qué tráfico puede pasar entre los diferentes segmentos.
 
 Esta distribución será la referencia para la posterior implementación del laboratorio y para documentar las configuraciones de switching y firewall.
 
@@ -206,8 +206,8 @@ La elección de una misma familia para switching y Wi-Fi simplifica la administr
 
 ### Firewall
 
-Como elemento central de seguridad y encaminamiento entre VLAN se selecciona un **Fortinet FortiGate 120G**. El equipo actuará como gateway de las redes definidas, realizará el routing inter-VLAN y aplicará las políticas de comunicación establecidas en la matriz del proyecto.
+Como elemento central de seguridad y encaminamiento entre VLAN se selecciona **OPNsense**, ejecutado sobre un servidor/appliance x86 dedicado. El equipo actuará como gateway de las redes definidas, realizará el routing inter-VLAN y aplicará las reglas derivadas de la matriz de comunicaciones.
 
-La elección del 120G proporciona capacidad superior a las necesidades inmediatas de la sede, pero permite mantener margen para el crecimiento de la infraestructura y para futuras actuaciones de seguridad. En el alcance actual se utilizarán únicamente las funciones necesarias para la segmentación, control de acceso, salida a Internet, servicios DHCP previstos y registro de eventos requerido para la validación del proyecto.
+El modelo físico definitivo queda pendiente de dimensionamiento. La plataforma deberá disponer, como mínimo, de interfaces diferenciadas para WAN y LAN/trunk, capacidad suficiente para la sede y margen razonable para futuras funciones de seguridad.
 
 El firewall se conectará mediante un enlace troncal al SW-CPD, transportando las VLAN 10, 20, 30, 40, 50, 60, 70, 80 y 90.
