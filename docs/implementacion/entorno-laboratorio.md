@@ -25,15 +25,18 @@ La red VMnet8 se modificó desde un direccionamiento inicial 192.168.60.0/24 a 1
 
 ### FW-CPD
 - OPNsense Community Edition.
-- Adaptador 1: VMnet8, función WAN.
-- Adaptador 2: segmento `TFG-TRUNK`, enlace LAN/trunk hacia SW-CPD.
+- Adaptador VMware asociado a `em0`: VMnet8, función WAN.
+- Adaptador VMware asociado a `em1`: VMnet1, administración temporal del laboratorio.
+- Adaptador VMware asociado a `em2`: segmento `TFG-TRUNK`, interfaz padre del enlace 802.1Q hacia SW-CPD.
 - Recursos iniciales previstos para laboratorio: 2 vCPU, 4 GB RAM y 20 GB de disco, ajustables si las pruebas lo requieren.
 - La imagen se obtiene desde la descarga oficial de OPNsense, arquitectura amd64 y tipo DVD/ISO.
 
 ### SW-CPD
 - AOS-CX Switch Simulator.
-- Adaptador de gestión: VMnet1.
-- Adaptador de datos: `TFG-TRUNK`.
+- `1/1/1`: acceso PC-IT / VLAN30.
+- `1/1/2`: gestión temporal mediante VMnet1 / VLAN29.
+- `1/1/3`: trunk 802.1Q mediante `TFG-TRUNK` hacia OPNsense.
+- La correspondencia entre adaptadores VMware y puertos AOS-CX se verificó experimentalmente antes de configurar las VLAN.
 
 ### Servicios auxiliares
 - SRV-DC01: Windows Server, AD DS y DNS, 192.168.50.10.
@@ -49,3 +52,11 @@ Se desplegó inicialmente FortiGate-VM con FortiOS 7.6.7 y se comprobó conectiv
 La configuración se realizará de forma incremental. Primero se validará el enlace troncal y un número reducido de VLAN; posteriormente se incorporará el resto de segmentos, servicios y reglas de OPNsense.
 
 > La interfaz VMnet1 se utiliza para administración del simulador y no representa la VLAN 70 GESTION de la arquitectura municipal.
+
+## Estado de validación
+
+Se ha validado VLAN70 GESTION de extremo a extremo entre SW-CPD (`192.168.70.10`) y OPNsense (`192.168.70.1`). Una captura sobre `em2` confirmó tráfico IEEE 802.1Q con tag 70. Tras incorporar una regla ICMP de validación en la interfaz GESTION, la comunicación respondió correctamente.
+
+VLAN30 PLANTA_2 ya se encuentra creada en SW-CPD, con `1/1/1` como access y `1/1/3` como trunk. Su despliegue en OPNsense continúa como siguiente fase.
+
+La explicación detallada del funcionamiento de access/trunk, subinterfaces VLAN, filtrado stateful y metodología de diagnóstico se mantiene en `docs/implementacion/segmentacion-firewall-opnsense.md`.
