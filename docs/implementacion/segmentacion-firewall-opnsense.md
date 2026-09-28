@@ -188,3 +188,151 @@ La validación de VLAN70 sí resulta especialmente útil como ejemplo experiment
 - aplicación de permisos explícitos y verificables.
 
 Cuando se implemente la matriz definitiva, cada regla relevante se documentará indicando acción, interfaz, origen, destino, protocolo/puerto, justificación funcional y prueba P01-P19 asociada.
+
+
+## Explicación didáctica del recorrido de un paquete
+
+Uno de los objetivos complementarios de este TFG es utilizar la implementación práctica para profundizar en redes y comprender con mayor detalle qué ocurre con el tráfico en cada punto de la infraestructura. Por ello, además de demostrar que la solución funciona, se documenta el recorrido de los paquetes y la función de cada elemento.
+
+### 1. Del equipo final al switch
+
+Un equipo conectado a un puerto access transmite tráfico Ethernet ordinario sin necesidad de etiquetar la VLAN. Es el switch quien asocia ese puerto a una VLAN determinada.
+
+Por ejemplo, PC-IT se conecta a un puerto access de VLAN30. Desde el punto de vista del PC, utiliza simplemente su dirección IP, máscara, gateway y DNS. La pertenencia a VLAN30 la determina la configuración del puerto del switch.
+
+### 2. Del switch al trunk
+
+Cuando el tráfico debe atravesar el enlace entre SW-CPD y OPNsense, el switch necesita transportar varias VLAN por el mismo enlace. Para distinguirlas utiliza IEEE 802.1Q.
+
+Conceptualmente:
+
+```text
+Trama en puerto access
+[Ethernet][IP][Datos]
+
+        ↓ SW-CPD
+
+Trama por el trunk
+[Ethernet][802.1Q VLAN ID][IP][Datos]
+```
+
+De este modo, un único enlace puede transportar VLAN10, VLAN20, VLAN30, VLAN40, VLAN50, VLAN60, VLAN70, VLAN80 y VLAN90 manteniendo la separación lógica.
+
+### 3. Recepción en OPNsense
+
+La interfaz `em2` funciona como interfaz física padre del trunk. No representa por sí misma una red municipal concreta ni necesita una dirección IP para cada segmento.
+
+Sobre ella se crean interfaces VLAN. Por ejemplo:
+
+```text
+em2
+ ├── VLAN30 -> 192.168.30.1/24
+ ├── VLAN50 -> 192.168.50.1/24
+ ├── VLAN70 -> 192.168.70.1/24
+ └── ...
+```
+
+Cuando OPNsense recibe una trama con tag 70 sabe que pertenece a GESTION; cuando recibe una con tag 30, la entrega a la interfaz correspondiente a PLANTA_2.
+
+### 4. Llegar al firewall no equivale a estar autorizado
+
+La validación de VLAN70 permitió comprobar esta diferencia de forma práctica.
+
+Desde SW-CPD (`192.168.70.10`) se generó un ping hacia OPNsense (`192.168.70.1`). Inicialmente no se obtuvo respuesta.
+
+Para determinar el punto del recorrido en el que se encontraba el problema se capturó tráfico en la interfaz física:
+
+```text
+tcpdump -eni em2 vlan 70
+```
+
+La captura mostró tráfico IEEE 802.1Q con VLAN ID 70 y solicitudes ICMP desde `192.168.70.10` hacia `192.168.70.1`.
+
+Esto permitió concluir que el switch, el enlace trunk, VMware y el etiquetado 802.1Q estaban transportando correctamente el tráfico hasta OPNsense.
+
+El siguiente punto a comprobar era, por tanto, la política del firewall.
+
+### 5. Regla de firewall
+
+La interfaz GESTION no disponía inicialmente de una regla que autorizase ICMP hacia el propio firewall. OPNsense recibió los paquetes, pero su política de filtrado no los autorizaba.
+
+Se creó una regla de validación:
+
+```text
+Action:       Pass
+Interface:    GESTION
+Direction:    in
+Protocol:     ICMP
+Source:       GESTION net
+Destination: This Firewall
+```
+
+Después de aplicarla, OPNsense respondió al ping.
+
+La secuencia observada puede resumirse así:
+
+```text
+SW-CPD 192.168.70.10
+        |
+        | ICMP
+        v
+VLAN70 -> 802.1Q tag 70
+        |
+        v
+1/1/3 -> TFG-TRUNK -> em2
+        |
+        v
+Interfaz GESTION
+        |
+        v
+¿Existe una regla que permita el tráfico?
+        |
+       Sí
+        |
+        v
+192.168.70.1 responde
+```
+
+### 6. Firewall stateful
+
+OPNsense es un firewall con seguimiento de estado. Cuando una regla permite iniciar una comunicación, el firewall mantiene información sobre el estado de esa conexión y reconoce el tráfico de respuesta asociado. Esto evita interpretar cada paquete de ida y vuelta como una comunicación completamente independiente.
+
+Las reglas definitivas se diseñarán de acuerdo con la matriz de comunicaciones y con el principio de mínimo privilegio.
+
+### 7. Método mental para diagnosticar la red
+
+La experiencia del laboratorio permite adoptar un método de análisis por capas:
+
+```text
+Equipo
+  ↓
+Puerto access
+  ↓
+VLAN
+  ↓
+Switch
+  ↓
+Trunk 802.1Q
+  ↓
+Interfaz física OPNsense
+  ↓
+Interfaz VLAN
+  ↓
+Regla de firewall
+  ↓
+Destino
+```
+
+Ante un fallo, la pregunta no debe ser únicamente «¿por qué no funciona?», sino «¿hasta qué punto del recorrido está llegando el paquete?».
+
+Las tablas MAC, el estado de interfaces, ping y las capturas de paquetes permiten responder progresivamente a esa pregunta y localizar el nivel en el que se produce el bloqueo.
+
+## Valor formativo del desarrollo práctico
+
+Además del objetivo principal de diseñar y validar una arquitectura de red municipal segmentada y segura, el desarrollo del TFG tiene un valor formativo relevante: permite profundizar de forma aplicada en conceptos de redes que, estudiados únicamente de manera teórica, pueden resultar abstractos.
+
+La construcción progresiva del laboratorio obliga a relacionar conceptos de distintas capas: direccionamiento IPv4, switching, VLAN, puertos access y trunk, etiquetado IEEE 802.1Q, tablas MAC, routing inter-VLAN, interfaces físicas y lógicas, políticas de firewall, seguimiento de estado y análisis de tráfico.
+
+Este enfoque convierte el laboratorio en un entorno de aprendizaje y experimentación controlada. La resolución de incidencias no se plantea como una sucesión de cambios de configuración, sino como un proceso de diagnóstico basado en observar el recorrido real del tráfico, formular una hipótesis, comprobarla y validar el resultado.
+
+Para la memoria académica, este componente formativo puede reflejarse como una consecuencia del enfoque experimental y del proceso de implementación, sin sustituir el objetivo técnico principal del TFG.
