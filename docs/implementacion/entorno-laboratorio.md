@@ -33,10 +33,11 @@ La red VMnet8 se modificó desde un direccionamiento inicial 192.168.60.0/24 a 1
 
 ### SW-CPD
 - AOS-CX Switch Simulator.
-- `1/1/1`: acceso PC-IT / VLAN30.
-- `1/1/2`: gestión temporal mediante VMnet1 / VLAN29.
-- `1/1/3`: trunk 802.1Q mediante `TFG-TRUNK` hacia OPNsense.
-- La correspondencia entre adaptadores VMware y puertos AOS-CX se verificó experimentalmente antes de configurar las VLAN.
+- VMware Adapter 1 -> `mgmt`: VMnet1, gestión OOB temporal del simulador.
+- VMware Adapter 2 -> `1/1/1`: trunk 802.1Q mediante `TFG-TRUNK` hacia OPNsense.
+- VMware Adapter 3 -> `1/1/2`: acceso PC-IT / VLAN30.
+- VMware Adapter 4 -> `1/1/3`: acceso VLAN80 durante la validación WIFI_CORP.
+- La correspondencia se verificó experimentalmente mediante tráfico y tablas MAC; no se deduce del estado visual Up/Down.
 
 ### Servicios auxiliares
 - SRV-DC01: Windows Server, AD DS y DNS, 192.168.50.10.
@@ -57,6 +58,6 @@ La configuración se realizará de forma incremental. Primero se validará el en
 
 Se ha validado VLAN70 GESTION de extremo a extremo entre SW-CPD (`192.168.70.10`) y OPNsense (`192.168.70.1`). Una captura sobre `em2` confirmó tráfico IEEE 802.1Q con tag 70. Tras incorporar una regla ICMP de validación en la interfaz GESTION, la comunicación respondió correctamente.
 
-VLAN30 PLANTA_2 ya se encuentra creada en SW-CPD, con `1/1/1` como access y `1/1/3` como trunk. Su despliegue en OPNsense continúa como siguiente fase.
+VLAN30 PLANTA_2 está validada de extremo a extremo, con `1/1/2` como access y `1/1/1` como trunk. La SVI temporal 192.168.30.2 del switch se retiró y OPNsense 192.168.30.1 queda como gateway. VLAN80 WIFI_CORP también está validada a nivel L2 y DHCP: Kea asignó 192.168.80.50 al cliente de prueba. La antigua VLAN29 temporal fue eliminada y la GUI del switch se administra por `mgmt`/VMnet1.
 
 La explicación detallada del funcionamiento de access/trunk, subinterfaces VLAN, filtrado stateful y metodología de diagnóstico se mantiene en `docs/implementacion/segmentacion-firewall-opnsense.md`.
