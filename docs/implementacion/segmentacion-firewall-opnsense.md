@@ -336,3 +336,24 @@ La construcción progresiva del laboratorio obliga a relacionar conceptos de dis
 Este enfoque convierte el laboratorio en un entorno de aprendizaje y experimentación controlada. La resolución de incidencias no se plantea como una sucesión de cambios de configuración, sino como un proceso de diagnóstico basado en observar el recorrido real del tráfico, formular una hipótesis, comprobarla y validar el resultado.
 
 Para la memoria académica, este componente formativo puede reflejarse como una consecuencia del enfoque experimental y del proceso de implementación, sin sustituir el objetivo técnico principal del TFG.
+
+
+## Actualización de implementación — 29/09/2026
+
+La validación posterior corrigió el mapeo inicialmente documentado de las interfaces del simulador AOS-CX. La primera vNIC de VMware corresponde a la interfaz dedicada `mgmt`, no al puerto frontal `1/1/1`. El mapeo comprobado mediante tráfico y tablas MAC es:
+
+- VMware Adapter 1 -> `mgmt` -> VMnet1 (gestión OOB temporal).
+- VMware Adapter 2 -> `1/1/1` -> trunk `TFG-TRUNK` hacia OPNsense.
+- VMware Adapter 3 -> `1/1/2` -> access VLAN30.
+- VMware Adapter 4 -> `1/1/3` -> access VLAN80 durante la validación WIFI_CORP.
+
+Por tanto, las referencias anteriores de este documento a `1/1/3` como trunk y `1/1/1` como access VLAN30 corresponden a una fase de diagnóstico anterior y quedan sustituidas por este mapeo validado.
+
+VLAN30 se validó de extremo a extremo. La SVI temporal `192.168.30.2` del switch se retiró una vez terminadas las pruebas; el gateway definitivo es OPNsense `192.168.30.1`.
+
+También se validó VLAN80 WIFI_CORP. El puerto `1/1/3` se convirtió de trunk residual a access VLAN80. La GUI no había retirado inicialmente la configuración trunk antigua, circunstancia detectada porque la MAC del cliente aparecía en VLAN70. Tras comprobar la running-config y corregir el puerto, la MAC se aprendió en VLAN80 y Kea DHCP asignó al cliente `192.168.80.50`.
+
+El detalle cronológico, las reglas y el punto de continuación se mantienen en:
+- `docs/implementacion/estado-laboratorio-2026-09-29.md`
+- `docs/implementacion/reglas-firewall-plan.md`
+- `docs/PLANIFICACION-LABORATORIO.md`
