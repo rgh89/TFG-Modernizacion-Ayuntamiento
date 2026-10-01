@@ -208,3 +208,87 @@ A medida que avance el laboratorio se añadirán:
 **TFG Ciberseguridad:** podrá tomar esa infraestructura como escenario ya definido y estudiar de forma específica riesgos, amenazas, ENS, MAGERIT, controles de seguridad, continuidad, monitorización e incidentes.
 
 Esta separación permite reutilizar el trabajo técnico sin duplicar el objetivo académico de ambos proyectos.
+
+
+## 13. Evolución técnica reservada para el TFG de Ciberseguridad
+
+Para evitar que el TFG de Ingeniería Informática absorba el alcance específico de Ciberseguridad, la infraestructura actual se dejará correctamente segmentada y con controles básicos de seguridad, pero se reservará para el futuro TFG una fase de análisis y endurecimiento más profunda.
+
+El punto de partida será una copia o snapshot del laboratorio final de Ingeniería Informática. Esto permitirá comparar de forma reproducible un estado inicial, el análisis de riesgos, la aplicación de nuevos controles y el estado final securizado.
+
+### Servicios adicionales candidatos
+
+Se plantea ampliar el escenario de Ciberseguridad con servicios municipales ficticios que aporten activos expuestos y riesgos reales que analizar:
+
+- servidor web municipal ubicado en una DMZ;
+- publicación HTTPS y gestión de certificados/TLS;
+- servidor de correo como ampliación opcional, únicamente si el alcance final lo justifica;
+- separación y control de comunicaciones entre WAN, DMZ y redes internas.
+
+La opción prioritaria será el servidor web en DMZ. El servidor de correo se considera opcional para evitar un crecimiento innecesario del alcance.
+
+### Controles y herramientas reservados para Ciberseguridad
+
+Como posibles elementos de implementación y validación se estudiarán:
+
+- Wazuh para centralización de eventos, correlación y alertas;
+- IDS/IPS, previsiblemente Suricata sobre OPNsense;
+- escaneo controlado de vulnerabilidades;
+- hardening de Windows Server, Debian, OPNsense y dispositivos de red;
+- revisión de privilegios y cuentas administrativas;
+- políticas avanzadas de Active Directory/GPO;
+- registro y centralización de logs;
+- detección y respuesta ante incidentes;
+- pruebas controladas antes y después de aplicar medidas;
+- continuidad y recuperación desde la perspectiva de seguridad.
+
+La selección definitiva dependerá del alcance académico aprobado y no implica que todas estas tecnologías deban implantarse.
+
+## 14. NetBox como puente entre Informática y Ciberseguridad
+
+En el TFG de Ingeniería Informática se prevé incorporar NetBox como herramienta de inventario y documentación de la infraestructura: CPD, racks, equipos, interfaces, conexiones, direccionamiento IP, VLAN y cableado.
+
+En el futuro TFG de Ciberseguridad este inventario podrá reutilizarse como base para:
+
+- inventario formal de activos;
+- clasificación y valoración de activos;
+- identificación de dependencias;
+- asociación de amenazas y riesgos;
+- preparación del análisis MAGERIT;
+- estudio de medidas ENS.
+
+NetBox se utilizará en Informática para documentar la infraestructura, no para realizar por adelantado el análisis formal de riesgos.
+
+## 15. Criterio de seguridad del TFG de Informática
+
+No se dejarán vulnerabilidades deliberadas para generar contenido para el futuro TFG. La infraestructura de Informática deberá terminar con una configuración básica de seguridad técnicamente correcta.
+
+Entre los controles que sí corresponden al TFG actual están:
+
+- segmentación mediante VLAN;
+- política default-deny entre redes;
+- apertura únicamente de servicios justificados;
+- aislamiento de WIFI_PUBLICA;
+- protección de la VLAN de GESTION;
+- administración restringida desde equipos autorizados de Informática;
+- acceso a AD/DNS, Samba e impresión únicamente según necesidad;
+- eliminación de reglas temporales antes de las pruebas finales.
+
+El TFG de Ciberseguridad profundizará posteriormente en evaluación formal, endurecimiento, detección, monitorización de seguridad, respuesta a incidentes y continuidad, en lugar de depender de una red artificialmente insegura.
+
+## 16. Posible secuencia del futuro TFG de Ciberseguridad
+
+Una secuencia de trabajo candidata será:
+
+1. importar y revisar el escenario final del TFG de Informática;
+2. inventariar y clasificar activos, aprovechando NetBox;
+3. realizar el análisis MAGERIT y estudiar el ENS aplicable;
+4. identificar riesgos, vulnerabilidades y medidas prioritarias;
+5. ampliar el escenario con DMZ y servicio web municipal;
+6. aplicar hardening y controles adicionales;
+7. incorporar IDS/IPS y centralización de eventos con Wazuh;
+8. ejecutar pruebas controladas de detección, bloqueo y acceso;
+9. comparar el estado previo y posterior a las medidas;
+10. elaborar el plan de tratamiento, continuidad y conclusiones.
+
+Esta planificación es una reserva de trabajo y una línea de continuidad. No constituye todavía el diseño definitivo del futuro TFG de Ciberseguridad.
