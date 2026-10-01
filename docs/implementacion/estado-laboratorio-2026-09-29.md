@@ -91,3 +91,48 @@ Al finalizar se sustituirán las reglas TEMP por la política definitiva y se ve
 3. ARP puede demostrar llegada de capa 2 aunque ICMP esté bloqueado por el firewall.
 4. La GUI del simulador debe verificarse contra la running-config cuando se cambia un puerto de trunk a access.
 5. Diagnóstico utilizado: equipo -> vNIC/LAN Segment -> access -> VLAN -> switch -> trunk 802.1Q -> em2 -> interfaz VLAN -> regla -> destino.
+
+
+## Continuación — despliegue de switches de planta (01/10/2026)
+
+Se decidió completar la topología con clones de la OVA AOS-CX para representar SW-PB, SW-P1 y SW-P2. Los clones parten de la configuración del SW-CPD y se personalizan antes de conectarlos a la topología productiva del laboratorio.
+
+### Recuperación de gestión OOB de SW-CPD
+
+Tras un reinicio, SW-CPD dejó temporalmente de ser accesible por GUI. `show interface mgmt` mostró `Admin State: up`, pero `Link State: down` y ausencia de IPv4. Se comprobó el adaptador VMware de gestión, se recuperó el enlace VMnet1 y DHCP volvió a asignar `192.168.29.131`.
+
+Este incidente confirma que la red `192.168.29.0/24` corresponde exclusivamente a la gestión OOB del laboratorio y es independiente de VLAN70.
+
+### Personalización de SW-PB
+
+Estado confirmado:
+- hostname: `SW-PB`;
+- interfaz `mgmt`: DHCP sobre VMnet1, dirección observada `192.168.29.132`;
+- SVI de gestión municipal VLAN70: `192.168.70.11/24`;
+- VLAN29 eliminada del clon;
+- SW-CPD conserva VLAN70 `192.168.70.10/24`.
+
+Direcciones previstas para el resto:
+- SW-P1: `192.168.70.12/24`;
+- SW-P2: `192.168.70.13/24`.
+
+### Criterio para los trunks entre switches
+
+En el diseño físico de producción se reservarán los puertos finales/uplink de los switches para enlaces de infraestructura. El simulador AOS-CX expone interfaces hasta `1/1/52`, pero la OVA utilizada en VMware dispone únicamente de 10 adaptadores virtuales. Por ello no se fuerza una correspondencia artificial con los últimos puertos físicos.
+
+En el laboratorio se utilizarán interfaces virtuales realmente disponibles. Esta diferencia afecta solo a la numeración física, no a la funcionalidad evaluada: trunk 802.1Q, transporte de VLAN y restricción de VLAN permitidas.
+
+Se ha definido el primer enlace entre switches como:
+- LAN Segment VMware: `TRUNK-SWCPD-PB`;
+- SW-CPD: puerto de laboratorio previsto `1/1/4`;
+- SW-PB: puerto de laboratorio `1/1/1`.
+
+La configuración trunk todavía debe aplicarse y validarse antes de considerar el enlace operativo.
+
+### Criterio de documentación
+
+La memoria distinguirá expresamente entre:
+1. **Diseño de producción:** puertos finales/uplink reservados para trunks.
+2. **Implementación de laboratorio:** puertos asociados a las vNIC disponibles de VMware.
+
+No se presentará la numeración de puertos del laboratorio como si fuese la instalación física definitiva.
