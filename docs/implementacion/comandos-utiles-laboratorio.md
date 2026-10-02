@@ -258,3 +258,64 @@ Para las capturas y anexos finales priorizar:
 - `tcpdump -eni em2 vlan ...`
 
 No recopilar solo pruebas positivas. También conservar evidencias de tráfico que **debe ser bloqueado**, especialmente WIFI_PUBLICA→redes internas y usuario normal→GESTION. Estas evidencias serán útiles para el TFG actual y como material reutilizable para el posterior trabajo de Ciberseguridad.
+
+
+## 6. Debian — SRV-FS01
+
+### Red y rutas
+```sh
+ip addr
+ip route
+cat /etc/resolv.conf
+```
+
+Valores esperados:
+- IP 192.168.50.11/24;
+- gateway 192.168.50.1;
+- DNS 192.168.50.10;
+- dominio de búsqueda aytoriesgosa.local.
+
+### Comprobar integración con Active Directory
+```sh
+realm list
+id usuario@aytoriesgosa.local
+getent group
+```
+
+Uso: confirmar que el servidor continúa unido al dominio y que SSSD resuelve identidades y grupos antes de diagnosticar Samba.
+
+### Samba
+```sh
+systemctl status smbd
+testparm
+```
+
+Ejecutar `testparm` antes de reiniciar Samba después de modificar `/etc/samba/smb.conf`.
+
+### SSH y administración
+```sh
+systemctl status ssh
+id adminit
+groups adminit
+```
+
+Si `sudo` no está instalado o `adminit` todavía no pertenece al grupo administrativo:
+```sh
+apt install sudo -y
+usermod -aG sudo adminit
+```
+
+Cerrar y volver a abrir la sesión SSH después de modificar los grupos. No habilitar acceso SSH directo como root para el procedimiento normal del laboratorio.
+
+Desde PC-IT se utiliza PuTTY como cliente SSH. Fuente oficial:
+https://www.chiark.greenend.org.uk/~sgtatham/putty/
+
+### Permisos de carpetas
+Ejemplo ya aplicado al recurso de Urbanismo:
+```sh
+chown root:"urbanismo@aytoriesgosa.local" /srv/ayuntamiento/urbanismo
+chmod 2770 /srv/ayuntamiento/urbanismo
+ls -ld /srv/ayuntamiento/urbanismo
+```
+
+El bit setgid del directorio permite que los nuevos elementos hereden el grupo del recurso. Antes de copiar comandos para otros departamentos debe comprobarse con `getent group` o `id` el nombre exacto que Debian reconoce para cada grupo del dominio.
