@@ -136,3 +136,88 @@ La memoria distinguirá expresamente entre:
 2. **Implementación de laboratorio:** puertos asociados a las vNIC disponibles de VMware.
 
 No se presentará la numeración de puertos del laboratorio como si fuese la instalación física definitiva.
+
+
+## Actualización — 02/10/2026
+
+### Switching y conectividad básica
+
+Se ha completado el despliegue de los cuatro switches virtuales representativos: SW-CPD, SW-PB, SW-P1 y SW-P2. Los equipos de prueba conectados a las VLAN cableadas alcanzan sus gateways y la conectividad básica entre segmentos se ha validado mientras permanece activa una regla ICMP general de diagnóstico.
+
+Direcciones de gestión previstas/empleadas en VLAN70:
+- SW-CPD: 192.168.70.10.
+- SW-PB: 192.168.70.11.
+- SW-P1: 192.168.70.12.
+- SW-P2: 192.168.70.13.
+
+Trunks desde SW-CPD:
+- hacia OPNsense: VLAN 10,20,30,40,50,60,70,80,90;
+- hacia SW-PB: VLAN 10,40,60,70,80,90;
+- hacia SW-P1: VLAN 20,60,70,80,90;
+- hacia SW-P2: VLAN 30,60,70,80,90.
+
+VLAN50 SERVIDORES no se transporta hacia SW-P2 porque los servidores se conectan directamente a SW-CPD. Se aplica así el criterio de transportar por cada trunk únicamente las VLAN necesarias.
+
+Se ha observado que, tras apagar alguna VM AOS-CX, la configuración puede no persistir como se esperaba. Después de cada cambio debe ejecutarse `write memory` y comprobarse la configuración guardada antes de apagar. Esta incidencia se documenta como comportamiento del entorno de simulación y no como característica de los switches físicos propuestos.
+
+### SRV-DC01 — Active Directory y DNS
+
+Se ha desplegado Windows Server 2022 Standard con Desktop Experience:
+- hostname: SRV-DC01;
+- IP: 192.168.50.10/24;
+- gateway: 192.168.50.1;
+- DNS: el propio servidor;
+- dominio: aytoriesgosa.local;
+- servicios: AD DS y DNS.
+
+Se han creado unidades organizativas para Ayuntamiento/Usuarios/Equipos/Servidores/Grupos y grupos departamentales representativos. También se creó la zona DNS inversa 50.168.192.in-addr.arpa y un PTR para SRV-DC01. La resolución DNS directa/inversa se ha validado.
+
+### SRV-FS01 — Debian, dominio y Samba
+
+Estado confirmado:
+- hostname: SRV-FS01;
+- IP: 192.168.50.11/24;
+- gateway: 192.168.50.1;
+- DNS corporativo: 192.168.50.10;
+- Samba instalado;
+- integración con aytoriesgosa.local mediante realmd/SSSD;
+- `realm discover` y `realm join` completados;
+- usuarios y grupos del dominio resolubles desde Debian;
+- estructura /srv/ayuntamiento creada con carpetas departamentales y común;
+- permisos Linux asignados a las carpetas mediante grupos del dominio.
+
+Se creó la cuenta local administrativa `adminit` para administración remota. Se utilizará SSH desde PC-IT y elevación mediante sudo, evitando habilitar acceso SSH directo como root.
+
+Pendiente en SRV-FS01:
+1. confirmar `adminit` en el grupo sudo;
+2. terminar la configuración de los recursos compartidos Samba;
+3. validar autenticación desde Windows con usuarios del dominio;
+4. ejecutar pruebas positivas y negativas por departamento;
+5. validar creación/modificación de ficheros y herencia de grupo;
+6. reiniciar y comprobar persistencia de red, DNS, dominio, Samba y permisos.
+
+### Administración desde PC-IT
+
+Se prevé utilizar PC-IT como estación administrativa representativa:
+- PuTTY/SSH hacia SRV-FS01;
+- RSAT para administración de AD/DNS;
+- RDP hacia SRV-DC01;
+- accesos administrativos limitados posteriormente mediante reglas de OPNsense al alias INFORMATICA_ADMIN.
+
+PuTTY se obtendrá únicamente desde su sitio oficial:
+https://www.chiark.greenend.org.uk/~sgtatham/putty/
+
+### Estado de seguridad y reglas temporales
+
+La regla Floating ICMP general utilizada para diagnóstico sigue siendo temporal. Permite validar switching, trunks y routing, pero no constituye la política final. Debe retirarse o deshabilitarse antes de las pruebas finales de denegación por defecto.
+
+Una vez terminados los servicios, se implementará la matriz definitiva de OPNsense, incluyendo los flujos necesarios para Active Directory, SMB, impresión, gestión y salida a Internet. La unión de equipos Windows al dominio requerirá permitir hacia SRV-DC01 los servicios de AD necesarios; no debe sustituirse por un permiso general hacia VLAN50.
+
+### Complementos posteriores al núcleo del laboratorio
+
+Tras cerrar servicios, firewall y pruebas P01-P19 se prevé:
+- NetBox para inventario y documentación del CPD, racks, dispositivos, interfaces, conexiones, VLAN, direccionamiento y cableado;
+- Cisco Packet Tracer como representación auxiliar de la topología si aporta valor documental;
+- GNS3 únicamente si cubre una necesidad no resuelta por el laboratorio VMware + AOS-CX + OPNsense.
+
+NetBox se considera parte documental del TFG de Informática. Su inventario podrá reutilizarse posteriormente como base de activos para el futuro TFG de Ciberseguridad.
