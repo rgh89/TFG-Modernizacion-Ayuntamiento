@@ -55,3 +55,49 @@ Después ejecutar pruebas antes de pasar a VLAN90.
 
 ## Criterio de avance
 No desplegar todas las VLAN de golpe. Completar una VLAN, validar permisos y bloqueos, registrar el resultado y solo entonces continuar con la siguiente. Esto mantiene el laboratorio diagnosticable y genera evidencias reproducibles para el TFG.
+
+
+## Estado actualizado — 02/10/2026
+
+La planificación inicial de 29/09 se conserva como histórico. Desde entonces se han completado hitos que figuraban como pendientes.
+
+### Completado desde la planificación inicial
+- [x] SW-PB, SW-P1 y SW-P2 desplegados y configurados.
+- [x] Trunks inter-switch funcionales y restringidos a las VLAN necesarias.
+- [x] VLAN cableadas representativas con clientes y gateways validados.
+- [x] VLAN50 operativa para servidores conectados directamente a SW-CPD.
+- [x] SRV-DC01 desplegado con Windows Server 2022, AD DS y DNS.
+- [x] Dominio aytoriesgosa.local creado.
+- [x] OU y grupos departamentales representativos creados.
+- [x] Zona DNS inversa y PTR de SRV-DC01 configurados.
+- [x] SRV-FS01 desplegado con Debian y Samba.
+- [x] SRV-FS01 unido al dominio mediante realmd/SSSD.
+- [x] Resolución de usuarios/grupos de AD desde Debian validada.
+- [x] Estructura de carpetas municipales creada.
+- [x] Permisos Linux por grupos de dominio aplicados a las carpetas.
+- [x] Cuenta local adminit creada para administración SSH.
+- [x] Regla Floating ICMP temporal utilizada para validar conectividad general.
+
+### Prioridad inmediata
+- [ ] Confirmar sudo para adminit y administración por PuTTY desde PC-IT.
+- [ ] Terminar configuración de Samba y validar recursos compartidos.
+- [ ] Probar acceso permitido y denegado con usuarios/grupos del dominio.
+- [ ] Unir/validar los clientes Windows representativos en el dominio.
+- [ ] Incorporar los puertos necesarios de Active Directory a la política de OPNsense sin abrir VLAN50 de forma general.
+- [ ] Completar y validar reglas definitivas de todas las VLAN.
+- [ ] Validar WIFI_PUBLICA: DHCP, Internet y aislamiento total de redes internas.
+- [ ] Validar impresión representativa en VLAN60.
+- [ ] Configurar PC-IT con RSAT y limitar RDP/SSH/gestión al origen administrativo autorizado.
+- [ ] Retirar reglas ICMP/TEMP antes de las pruebas finales.
+- [ ] Ejecutar P01-P19 y recopilar capturas, logs y resultados.
+
+### Cierre y documentación
+- [ ] Reinicio completo de VMs y verificación de persistencia.
+- [ ] Comprobar `write memory` en los AOS-CX antes del apagado.
+- [ ] Incorporar NetBox como inventario/documentación del CPD.
+- [ ] Valorar representación auxiliar en Packet Tracer; GNS3 solo si aporta una función adicional.
+- [ ] Actualizar memoria, anexos y defensa con evidencias finales.
+- [ ] Conservar snapshot/copia del laboratorio final como escenario base del futuro TFG de Ciberseguridad.
+
+### Punto actual para retomar
+Retomar en **SRV-FS01**: verificar `adminit` + sudo y acceso SSH desde PC-IT. A continuación cerrar Samba y sus pruebas de autorización. Después pasar a la matriz definitiva de reglas OPNsense.
