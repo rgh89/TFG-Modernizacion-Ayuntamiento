@@ -1,36 +1,33 @@
 # 1. Introducción
 
-## 1.1 Motivación y contexto
+## 1.1 Contexto y motivación
 
-El presente TFG parte de un escenario representativo de un ayuntamiento cuya infraestructura de red presenta una segmentación lógica limitada. Se propone una arquitectura basada en VLAN, switches gestionables y un firewall encargado de controlar las comunicaciones entre los diferentes segmentos y el acceso a Internet, incluyendo la separación de las redes inalámbricas corporativa y de invitados.
+Las redes de comunicaciones constituyen una infraestructura esencial para el funcionamiento diario de una administración local. Puestos de trabajo, servidores, impresoras, dispositivos de gestión y accesos inalámbricos comparten recursos y necesitan comunicarse, pero no todos ellos requieren el mismo nivel de acceso ni deben pertenecer al mismo dominio lógico.
 
-La elección del proyecto responde tanto a su aplicación práctica en entornos reales como al interés por **profundizar en el ámbito de las redes de comunicaciones**. El trabajo permite aplicar y ampliar conocimientos sobre segmentación, switching, enlaces troncales, etiquetado IEEE 802.1Q, routing inter-VLAN, redes inalámbricas, políticas de firewall y análisis de tráfico. El propósito no es únicamente aprender a configurar dispositivos, sino comprender con mayor profundidad qué ocurre con las comunicaciones, cómo recorren la infraestructura y por qué una configuración permite o bloquea determinado tráfico.
+Este TFG estudia un escenario representativo de un ayuntamiento de tamaño reducido cuya infraestructura de partida presenta una segmentación lógica insuficiente. Sobre este escenario se diseña e implementa una arquitectura basada en VLAN, switching gestionado y un firewall OPNsense encargado del encaminamiento y del control de las comunicaciones entre segmentos.
 
-El laboratorio se utiliza también como entorno de experimentación: ante una incidencia se puede observar el recorrido del tráfico, formular una hipótesis, comprobarla mediante herramientas de diagnóstico y validar el resultado. Esta motivación formativa complementa, pero no sustituye, el objetivo técnico y experimental del TFG.
+La elección del proyecto responde a su aplicación práctica y al interés por profundizar en redes de comunicaciones. El laboratorio permite estudiar de forma controlada VLAN, enlaces troncales IEEE 802.1Q, routing inter-VLAN, políticas de firewall, redes inalámbricas y servicios corporativos representativos.
 
-## 1.2 Estado del arte
+## 1.2 Planteamiento como investigación aplicada
 
-Las VLAN constituyen uno de los principales mecanismos de segmentación lógica. IEEE 802.1Q permite que una infraestructura física soporte diferentes redes lógicas y que estas se extiendan mediante enlaces troncales. La segmentación debe complementarse con mecanismos de encaminamiento y filtrado; los firewalls permiten aplicar políticas sobre los flujos entre redes. Las redes inalámbricas requieren asimismo diferenciar los accesos corporativos y de invitados. La virtualización proporciona un entorno controlado para implementar y validar estas arquitecturas.
+El trabajo se desarrolla como **TFG Tipo B — Investigación aplicada**. Por ello, la infraestructura implementada no se presenta únicamente como un producto técnico, sino como un entorno experimental sobre el que se contrastan preguntas e hipótesis previamente definidas.
 
-En el contexto de las administraciones públicas españolas, las orientaciones del CCN refuerzan la importancia de organizar y controlar las infraestructuras, aunque este TFG no pretende realizar una adecuación al ENS.
+El proceso parte de una política esperada de comunicaciones, implementa una solución técnica y posteriormente ejecuta una batería reproducible de pruebas. Para cada prueba se comparará el resultado esperado con el observado y se conservará una evidencia asociada.
 
-## 1.3 Gap y objetivos
+De esta forma, el laboratorio permite responder no solo a cómo se configura la infraestructura, sino también a si la solución propuesta cumple experimentalmente los requisitos de segmentación, conectividad y aislamiento definidos.
 
-La existencia de tecnologías consolidadas no determina automáticamente cómo deben combinarse en una infraestructura municipal concreta. El trabajo aborda esta diferencia mediante un escenario representativo, una matriz previa de comunicaciones y una validación experimental.
+## 1.3 Problema de estudio
 
-**Pregunta principal:** ¿En qué medida una arquitectura basada en VLAN, switches gestionables y políticas de firewall permite segmentar una red municipal y garantizar que las comunicaciones se ajusten a una política previamente definida, incluyendo la separación entre el acceso inalámbrico corporativo y el de invitados?
+Una red con segmentación insuficiente dificulta la aplicación de políticas diferenciadas entre usuarios, servidores, impresoras, administración y accesos inalámbricos. La modernización propuesta busca separar estos ámbitos sin impedir los servicios que legítimamente necesitan los usuarios.
 
-### Objetivo general
+El problema de investigación consiste, por tanto, en determinar hasta qué punto una arquitectura segmentada y controlada centralmente puede hacer cumplir una política municipal de comunicaciones en un entorno reproducible.
 
-Diseñar, implementar y validar una arquitectura de red segmentada para un entorno municipal, comprobando mediante un laboratorio virtualizado que las comunicaciones permitidas y restringidas se corresponden con los requisitos definidos previamente.
+La pregunta principal, las preguntas RQ1-RQ3, las hipótesis H1-H3 y los objetivos se desarrollan en el capítulo 3 para mantener una trazabilidad explícita entre planteamiento, experimento y resultados.
 
-### Objetivos específicos
+## 1.4 Alcance
 
-1. Analizar el escenario municipal e identificar usuarios, dispositivos y servicios.
-2. Diseñar la arquitectura lógica mediante VLAN y direccionamiento.
-3. Definir una matriz previa de comunicaciones permitidas y restringidas.
-4. Implementar VLAN y enlaces troncales y verificar su propagación.
-5. Configurar el firewall y validar flujos autorizados y restringidos.
-6. Separar el acceso inalámbrico corporativo y de invitados.
-7. Desplegar un laboratorio virtualizado representativo.
-8. Documentar y analizar los resultados esperados frente a los observados.
+El alcance comprende el diseño y validación de la red local municipal: segmentación VLAN, switching gestionado, trunks 802.1Q, routing inter-VLAN, filtrado mediante OPNsense, redes Wi-Fi corporativa y pública y servicios corporativos representativos.
+
+Active Directory, DNS y Samba se incorporan como servicios auxiliares para comprobar que la segmentación mantiene disponibles los recursos autorizados. No constituyen por sí mismos el objeto de investigación.
+
+Quedan fuera del alcance principal el análisis formal MAGERIT, la adecuación completa al ENS, SIEM, IDS/IPS, hardening exhaustivo y otros controles avanzados de ciberseguridad. Estas materias podrán plantearse como continuidad futura sin desviar el objeto experimental de este TFG.
