@@ -25,8 +25,9 @@
 8. Discusión.
 9. Reproducibilidad.
 10. Conclusiones y líneas futuras.
-11. Referencias y declaración de uso de IA.
-12. Anexos.
+11. Referencias.
+12. Declaración de uso de IA.
+13. Anexos.
 
 ## Flujo
 
