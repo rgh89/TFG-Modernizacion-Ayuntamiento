@@ -1,15 +1,55 @@
-# 5. Diseño de la solución
+# 5. Diseño del escenario y de la solución experimental
 
-> Borrador de trabajo.
+## 5.1 Escenario municipal
 
-## Contenido previsto
+El escenario representa un ayuntamiento ficticio de aproximadamente 45 empleados distribuido en una sede principal y una dependencia de Policía Local. Se parte de una infraestructura funcional pero con segmentación lógica insuficiente. Se conservan elementos aprovechables, como el cableado Cat6, armarios de comunicaciones y capacidad de servidor existente, mientras la modernización se centra en electrónica de red, segmentación y control de comunicaciones.
 
-- Escenario municipal de partida.
-- Requisitos funcionales y técnicos.
-- Topología física y lógica.
-- Plan de VLAN y direccionamiento IPv4.
-- Switching y enlaces trunk.
-- OPNsense como punto de control inter-VLAN.
-- Servidores y servicios auxiliares.
-- Wi-Fi corporativa e invitados.
-- Matriz de comunicaciones y principio de mínimo privilegio.
+## 5.2 Arquitectura propuesta
+
+La solución sitúa OPNsense como gateway y punto de control inter-VLAN. Un switch principal, SW-CPD, concentra el trunk hacia OPNsense, los enlaces a servidores y los trunks hacia SW-PB, SW-P1 y SW-P2.
+
+Los servidores se conectan directamente a SW-CPD. Por este motivo, VLAN50 SERVIDORES no necesita transportarse hacia los switches de planta.
+
+## 5.3 Segmentación y direccionamiento
+
+| VLAN | Nombre | Red | Gateway |
+|---:|---|---|---|
+| 10 | PLANTA_BAJA | 192.168.10.0/24 | 192.168.10.1 |
+| 20 | PLANTA_1 | 192.168.20.0/24 | 192.168.20.1 |
+| 30 | PLANTA_2 | 192.168.30.0/24 | 192.168.30.1 |
+| 40 | POLICIA | 192.168.40.0/24 | 192.168.40.1 |
+| 50 | SERVIDORES | 192.168.50.0/24 | 192.168.50.1 |
+| 60 | IMPRESORAS | 192.168.60.0/24 | 192.168.60.1 |
+| 70 | GESTION | 192.168.70.0/24 | 192.168.70.1 |
+| 80 | WIFI_CORP | 192.168.80.0/24 | 192.168.80.1 |
+| 90 | WIFI_PUBLICA | 192.168.90.0/24 | 192.168.90.1 |
+
+La VLAN realiza la separación lógica en capa 2. La comunicación entre redes requiere encaminamiento de capa 3, realizado por OPNsense, donde además se aplica la política de filtrado.
+
+## 5.4 Enlaces troncales
+
+El trunk OPNsense-SW-CPD transporta las nueve VLAN. Los enlaces hacia plantas se limitan a los segmentos necesarios:
+
+| Enlace | VLAN previstas |
+|---|---|
+| SW-CPD → SW-PB | 10, 40, 60, 70, 80, 90 |
+| SW-CPD → SW-P1 | 20, 60, 70, 80, 90 |
+| SW-CPD → SW-P2 | 30, 60, 70, 80, 90 |
+
+## 5.5 Servicios representativos
+
+SRV-DC01, con dirección 192.168.50.10, representa Active Directory y DNS del dominio `aytoriesgosa.local`. SRV-FS01, con dirección 192.168.50.11, representa el almacenamiento compartido mediante Debian y Samba integrado con el dominio.
+
+## 5.6 Redes inalámbricas
+
+La red corporativa se asigna a VLAN80 y la red pública a VLAN90. Ambas dispondrán de DHCP, pero su política será diferente: WIFI_CORP podrá acceder únicamente a los servicios internos previstos y a Internet, mientras WIFI_PUBLICA deberá proporcionar acceso externo sin alcanzar recursos internos restringidos.
+
+## 5.7 Política de comunicaciones
+
+La política final se basará en **denegación por defecto entre segmentos y autorización explícita de los flujos necesarios**. La matriz de comunicaciones será la referencia para traducir requisitos a reglas de firewall y posteriormente a casos de prueba.
+
+Durante la construcción del laboratorio pueden existir reglas temporales de diagnóstico. Estas no se considerarán parte de la solución evaluada y deberán retirarse o identificarse antes de P01-P19.
+
+## 5.8 Redundancia de acceso a Internet
+
+Se incorporará una segunda WAN de respaldo en OPNsense para estudiar la continuidad básica del acceso a Internet ante la caída del enlace principal. Su configuración y prueba se documentarán cuando se implemente realmente; hasta entonces se considera una ampliación pendiente del escenario experimental.
