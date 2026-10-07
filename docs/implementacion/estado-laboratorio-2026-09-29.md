@@ -221,3 +221,105 @@ Tras cerrar servicios, firewall y pruebas P01-P19 se prevé:
 - GNS3 únicamente si cubre una necesidad no resuelta por el laboratorio VMware + AOS-CX + OPNsense.
 
 NetBox se considera parte documental del TFG de Informática. Su inventario podrá reutilizarse posteriormente como base de activos para el futuro TFG de Ciberseguridad.
+
+
+## Actualización — 06/10/2026: gestión VLAN70 y diagnóstico de SW-PB
+
+### Gestión enrutada de los switches
+
+Durante la validación del acceso administrativo desde PC-IT (VLAN30) a la VLAN70 se detectó que los switches únicamente disponían de la ruta conectada de `192.168.70.0/24`. Esto permitía comunicación directa con OPNsense (`192.168.70.1`) dentro de la misma subred, pero impedía devolver tráfico hacia `192.168.30.0/24`.
+
+Se añadió en los switches la ruta por defecto:
+
+```text
+ip route 0.0.0.0/0 192.168.70.1
+```
+
+y se guardó la configuración con `write memory`.
+
+En SW-CPD se verificó posteriormente:
+- `192.168.70.0/24` conectada por VLAN70;
+- `192.168.70.10/32` local;
+- `0.0.0.0/0` vía `192.168.70.1`.
+
+Esta incidencia es relevante para la memoria porque diferencia la conectividad dentro de la propia VLAN de gestión de la administración enrutada desde una estación situada en otra VLAN.
+
+### Política de administración desde PC-IT
+
+PC-IT-01 utiliza `192.168.30.10/24`, gateway `192.168.30.1`. En OPNsense existe una regla específica `PLANTA_2_PCIT_GESTION` con origen PC-IT y destino `GESTION_NET`, limitada al alias de puertos de gestión (`22, 80, 443`). Se creó además una regla ICMP específica de diagnóstico `PLANTA_2_PCIT_GESTION_PING`, origen `IP_PC_IT_01` y destino `GESTION_NET`.
+
+El Live View de OPNsense confirmó tráfico ICMP permitido:
+- entrada por PLANTA_2: `192.168.30.10 -> 192.168.70.10`;
+- salida por GESTION hacia `192.168.70.10`.
+
+También se verificó mediante ARP en PC-IT que `192.168.30.1` resuelve a la MAC de OPNsense, confirmando el camino de capa 2 desde PC-IT hasta el firewall.
+
+### HTTPS de gestión
+
+En SW-CPD, `show https-server` confirmó el servidor HTTPS habilitado en las VRF `mgmt` y `default`. Desde OPNsense, la prueba TCP contra `192.168.70.10:443` tuvo éxito, mientras que TCP/80 agotó el tiempo de espera. Por tanto, para la administración web del AOS-CX del laboratorio se utilizará HTTPS/443 y no se asumirá que HTTP/80 está disponible.
+
+### Incidencia abierta: SW-PB en VLAN70
+
+SW-PB mantiene:
+- SVI VLAN70: `192.168.70.11/24`, estado up/up;
+- MAC de la SVI observada: `08:00:09:2e:62:20`;
+- ruta por defecto vía `192.168.70.1`;
+- trunk `1/1/1` hacia SW-CPD con native VLAN70 tagged y allowed `1,10,40,60,70,80,90`;
+- HTTPS habilitado en VRF `mgmt` y `default`.
+
+El trunk correspondiente en SW-CPD es `1/1/4`, con VLAN permitidas `10,40,60,70,80,90` y VLAN70 native tagged.
+
+Observaciones confirmadas:
+- SW-PB aprende por ARP `192.168.70.1 -> 00:0c:29:90:f5:16` como reachable por VLAN70 / `1/1/1`.
+- SW-PB aprende MAC de VLAN70 procedentes del trunk.
+- El puerto `1/1/1` está up, 1 Gb/s full-duplex y sin errores, drops ni colisiones observados; contadores aproximados en la comprobación: 18.776 RX y 8.998 TX.
+- Sin embargo, SW-CPD no aprende la MAC propia de la SVI de SW-PB por `1/1/4`.
+- Desde SW-CPD, `ping 192.168.70.11` devuelve `Destination Host Unreachable`.
+- OPNsense no muestra `192.168.70.11` en su tabla ARP y no alcanza ni ICMP ni TCP/443 de SW-PB.
+- Reiniciar la SVI VLAN70 y hacer shutdown/no shutdown del trunk de SW-PB no resolvió la incidencia.
+- Las IP de gestión y las MAC base de SW-P1 y SW-PB son diferentes; no se ha confirmado duplicidad.
+- SW-P1 y SW-P2 son accesibles por la VLAN70; la anomalía actual queda aislada en SW-PB.
+
+No debe darse por resuelta esta incidencia ni atribuirla todavía a OPNsense, VMware, STP o AOS-CX sin una prueba que lo demuestre.
+
+### Pruebas pendientes para continuar el diagnóstico de SW-PB
+
+Ejecutar de forma controlada y conservar capturas/salidas:
+
+1. **Spanning Tree**
+   - `show spanning-tree` en SW-PB.
+   - Comparar el estado de `1/1/1` con el trunk equivalente de SW-P1.
+   - Verificar si el puerto está realmente en forwarding y si existe algún bloqueo/topología inesperada.
+
+2. **ARP y MAC durante tráfico forzado**
+   - Limpiar/renovar las entradas dinámicas solo si es necesario para la prueba.
+   - Generar tráfico desde `192.168.70.11` hacia `192.168.70.1`.
+   - Consultar inmediatamente `show arp` y `show mac-address-table vlan 70` en SW-PB y SW-CPD.
+   - Comprobar específicamente si `08:00:09:2e:62:20` aparece por SW-CPD `1/1/4`.
+
+3. **Captura en OPNsense**
+   - Capturar sobre la interfaz padre/trunk filtrando VLAN70 y/o ARP mientras SW-PB intenta contactar con `192.168.70.1`.
+   - Determinar si llegan ARP request/reply o ICMP originados por `192.168.70.11`.
+   - Esta prueba debe decidir si la pérdida se produce antes de OPNsense o dentro del switch/simulador.
+
+4. **Comparación SW-PB vs SW-P1**
+   - Comparar `show running-config interface 1/1/1`.
+   - Comparar `show running-config interface vlan 70`.
+   - Comparar rutas, HTTPS, STP y estado/contadores de interfaz.
+   - Evitar modificar PB hasta identificar una diferencia funcional verificable.
+
+5. **Comprobación VMware únicamente si las pruebas anteriores apuntan al enlace**
+   - Verificar que CPD `1/1/4` y PB `1/1/1` están unidos exclusivamente al mismo LAN Segment previsto.
+   - Confirmar que no existe un segundo adaptador de PB conectado accidentalmente a ese segmento.
+   - No asumir bucle virtual sin evidencia de STP/MAC/captura.
+
+### Estado para la siguiente sesión
+
+El siguiente paso exacto es **`show spanning-tree` en SW-PB**, seguido de comparación con SW-P1. Si STP no explica la anomalía, realizar captura de ARP/VLAN70 en OPNsense mientras SW-PB genera tráfico.
+
+No modificar las reglas definitivas de OPNsense hasta cerrar esta incidencia. Una vez recuperado SW-PB, validar desde PC-IT:
+- ICMP autorizado a las IP de gestión previstas;
+- HTTPS/443 a SW-CPD, SW-PB, SW-P1 y SW-P2;
+- denegación de administración desde un equipo no perteneciente a `INFORMATICA_ADMIN`.
+
+Estas pruebas deberán conservarse como evidencia del principio de mínimo privilegio y de la validación experimental de la VLAN70.
