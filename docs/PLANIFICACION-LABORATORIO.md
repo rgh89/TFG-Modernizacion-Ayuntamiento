@@ -101,3 +101,32 @@ La planificación inicial de 29/09 se conserva como histórico. Desde entonces s
 
 ### Punto actual para retomar
 Retomar en **SRV-FS01**: verificar `adminit` + sudo y acceso SSH desde PC-IT. A continuación cerrar Samba y sus pruebas de autorización. Después pasar a la matriz definitiva de reglas OPNsense.
+
+
+## Punto de traspaso — 06/10/2026
+
+Antes de continuar con dominio, Wi-Fi, impresoras o política final de firewall, cerrar la incidencia de gestión de **SW-PB (192.168.70.11)**.
+
+### Confirmado
+- [x] PC-IT-01: 192.168.30.10/24, gateway 192.168.30.1.
+- [x] VLAN30 llega a OPNsense; ARP del gateway correcto.
+- [x] Regla específica PC-IT -> GESTION para puertos de administración creada.
+- [x] Regla ICMP específica PC-IT -> GESTION creada para diagnóstico.
+- [x] OPNsense registra y permite PC-IT -> SW-CPD por VLAN70.
+- [x] SW-CPD dispone de ruta por defecto 0.0.0.0/0 vía 192.168.70.1.
+- [x] HTTPS de SW-CPD accesible desde OPNsense por TCP/443.
+- [x] SW-P1 y SW-P2 accesibles por VLAN70.
+- [x] SW-PB tiene 192.168.70.11/24, ruta por defecto, SVI up/up, trunk up y HTTPS habilitado.
+- [x] SW-PB aprende por ARP a OPNsense 192.168.70.1.
+- [ ] SW-PB accesible desde SW-CPD/OPNsense/PC-IT: **NO**.
+
+### Próximas pruebas, en este orden
+- [ ] `show spanning-tree` en SW-PB y comparar `1/1/1` con SW-P1.
+- [ ] Forzar tráfico 70.11 -> 70.1 y comparar ARP/MAC en PB y CPD.
+- [ ] Capturar VLAN70/ARP en OPNsense mientras PB genera tráfico.
+- [ ] Revisar VMware/LAN Segment CPD-PB solo si las pruebas anteriores apuntan al enlace virtual.
+- [ ] Cuando PB responda, validar HTTPS/443 de los cuatro switches desde PC-IT.
+- [ ] Probar desde un PC no administrativo que la gestión VLAN70 queda bloqueada.
+- [ ] Retirar o ajustar reglas ICMP de diagnóstico antes de P01-P19.
+
+El detalle técnico y las evidencias observadas están en `docs/implementacion/estado-laboratorio-2026-09-29.md`, sección **Actualización — 06/10/2026: gestión VLAN70 y diagnóstico de SW-PB**.
