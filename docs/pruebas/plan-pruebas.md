@@ -1,38 +1,35 @@
-# Plan de pruebas
+# Plan de pruebas P01-P19
 
-Las pruebas se definen antes de su ejecución para comparar de forma objetiva el comportamiento esperado con el observado.
+La definición canónica de la campaña experimental se mantiene en:
 
-| ID | Objetivo | Resultado esperado |
-|---|---|---|
-| P01 | Comunicación entre clientes de una misma VLAN y mismo switch | Permitida |
-| P02 | Comunicación de una misma VLAN a través de switches diferentes | Permitida |
-| P03 | Verificar transporte de VLAN a través de trunk 802.1Q | Correcto |
-| P04 | Comunicación entre VLAN sin autorización | Bloqueada |
-| P05 | Usuario corporativo hacia recurso autorizado | Permitida |
-| P06 | Usuario corporativo hacia recurso restringido | Bloqueada |
-| P07 | Cliente autorizado hacia servicio de servidor | Permitida |
-| P08 | Cliente no autorizado hacia servicio restringido de servidor | Bloqueada |
-| P09 | PC de Informática autorizado hacia VLAN GESTION | Permitida |
-| P10 | Usuario no privilegiado hacia VLAN GESTION | Bloqueada |
-| P11 | WIFI_CORP hacia recursos internos autorizados | Permitida |
-| P12 | WIFI_CORP hacia Internet | Permitida |
-| P13 | WIFI_INVITADOS hacia Internet | Permitida |
-| P14 | WIFI_INVITADOS hacia redes internas | Bloqueada |
-| P15 | WIFI_INVITADOS hacia VLAN GESTION | Bloqueada |
-| P16 | Usuario corporativo hacia servicio de impresión | Permitida |
-| P17 | Usuario normal hacia administración HTTP/HTTPS de impresora | Bloqueada |
-| P18 | PC de Informática hacia administración de impresora | Permitida |
-| P19 | Equipo de Urbanismo en VLAN30 hacia VLAN GESTION | Bloqueada |
+- `docs/evidencias/plan-demostraciones-P01-P19.md`
+- `docs/evidencias/registro-evidencias.md`
+- `docs/pruebas/resultados.csv`
 
-## Registro de cada prueba
+La versión inicial de este archivo contenía una numeración P01-P19 anterior a la estabilización del laboratorio. Para evitar dos significados distintos para un mismo identificador, queda sustituida por la batería final.
 
-Para cada ejecución se documentará:
-- condiciones iniciales;
-- origen y destino;
-- acción realizada;
-- resultado esperado;
-- resultado observado;
-- cumplimiento;
-- evidencia asociada (EV-XX).
+## Batería final
 
-Las pruebas podrán ajustarse antes de su ejecución si la implementación final requiere cambios, dejando constancia de ellos.
+| ID | Demostración |
+|---|---|
+| P01 | Topología e inventario lógico |
+| P02 | Existencia y segmentación de VLAN |
+| P03 | Trunk OPNsense ↔ SW-CPD |
+| P04 | Trunks SW-CPD ↔ switches de planta |
+| P05 | Gestión mediante VLAN70 |
+| P06 | DHCP WIFI_CORP y WIFI_PUBLICA |
+| P07 | Active Directory y DNS |
+| P08 | Integración de Debian con Active Directory |
+| P09 | Samba: acceso autorizado |
+| P10 | Samba: denegación/permisos |
+| P11 | Administración autorizada de servidores |
+| P12 | Default-deny inter-VLAN |
+| P13 | Impresión segmentada |
+| P14 | WIFI_PUBLICA aislada |
+| P15 | WIFI_CORP y servicios autorizados |
+| P16 | DMZ: HTTP/HTTPS y aislamiento |
+| P17 | WireGuard y mínimo privilegio |
+| P18 | Failover/failback WAN |
+| P19 | Persistencia y reproducibilidad |
+
+Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, procedimiento, resultado esperado, resultado observado, cumplimiento y evidencia.
