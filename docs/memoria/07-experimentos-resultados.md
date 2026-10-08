@@ -53,17 +53,32 @@ WAN_BACKUP utiliza `em3`, obtuvo `10.99.28.218/24` por DHCP y su salida a Intern
 ### Evidencia
 Se conservarán como evidencia las capturas del grupo `WAN_FAILOVER` con Tier 1 caído/Tier 2 activo y con ambos miembros recuperados, junto con el registro de las IP públicas antes, durante y después de la incidencia.
 
-## 7.4 Pruebas pendientes
+## 7.4 Validaciones posteriores de implementación
 
-La batería P01-P19 se ejecutará de forma sistemática al cerrar las reglas definitivas. También quedan pendientes:
-- handshake y validación funcional de WireGuard;
-- acceso SMB del usuario VPN y bloqueo del resto de redes internas;
-- cierre de WIFI_CORP/WIFI_PUBLICA;
-- pruebas representativas de impresión;
-- pruebas finales de permisos Samba;
-- resolución o decisión definitiva sobre DNS de DMZ;
-- HTTPS/publicación controlada del servicio web;
-- limpieza de reglas TEMP;
-- capturas Wireshark en pruebas donde aporten evidencia adicional.
+Antes de la campaña formal P01-P19 se completaron además las siguientes validaciones funcionales:
 
-Los resultados agregados se calcularán únicamente a partir de pruebas realmente ejecutadas.
+- WireGuard completó handshake y transferencia bidireccional.
+- El cliente VPN accedió por SMB a SRV-FS01, manteniéndose bloqueados los accesos probados a gestión y a SRV-DC01.
+- El cliente VPN mantuvo salida a Internet por el túnel.
+- WIFI_CORP y WIFI_PUBLICA quedaron configuradas con sus políticas de acceso y aislamiento.
+- La VLAN60 de impresoras quedó implementada.
+- El DNS de SRV-WEB01 mediante Unbound en OPNsense quedó resuelto y validado.
+- El acceso corporativo a SRV-WEB01 por HTTP y HTTPS quedó validado.
+- La política inter-VLAN mantiene bloqueo por defecto y excepciones explícitas para servicios autorizados.
+- La configuración final de switching quedó guardada.
+
+Estas validaciones son resultados reales de implementación, pero la campaña P01-P19 seguirá siendo el marco sistemático para seleccionar evidencias finales y vincularlas con RQ1-RQ3 e H1-H3.
+
+## 7.5 Incidencia de policy-routing hacia DMZ
+
+Tras incorporar el grupo WAN_FAILOVER a la regla de Internet de PLANTA_2, el acceso de PC-IT a SRV-WEB01 dejó de funcionar. Live View mostró que el tráfico destinado a 192.168.100.10 coincidía con la regla de Internet y era forzado hacia WAN.
+
+Se comprobó que la red VLAN100 no estaba incluida en el alias IP_VLAN. Al incorporarla, el tráfico interno pasó a coincidir correctamente con el bloqueo inter-VLAN. Después se añadió una excepción explícita para el acceso web corporativo a SRV-WEB01, posteriormente centralizada mediante una Floating Rule para las redes corporativas autorizadas.
+
+El acceso HTTP y HTTPS desde PC-IT quedó validado. Este incidente demuestra la importancia de excluir destinos internos de las reglas con policy-routing y de mantener completos los aliases usados por la política default-deny.
+
+## 7.6 Campaña formal pendiente
+
+La batería P01-P19 se ejecutará conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias para cerrar cada prueba.
+
+Los resultados agregados se calcularán únicamente a partir de pruebas realmente documentadas.
