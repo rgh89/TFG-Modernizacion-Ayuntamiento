@@ -334,3 +334,133 @@ La batería definitiva dependerá de las RQ del futuro TFG, pero conviene valora
 10. trazabilidad completa activo → amenaza → riesgo → salvaguarda → prueba → riesgo residual.
 
 No todas deben ejecutarse. Se seleccionarán las que respondan directamente a las preguntas de investigación aprobadas y produzcan una comparación medible.
+
+
+## 15. Ideas reservadas tras revisión técnica externa
+
+Las siguientes observaciones surgieron durante la revisión final del TFG de Informática. Se conservan aquí para no perderlas y para evitar incorporarlas de forma prematura al primer TFG.
+
+### 15.1 Identidad y acceso a red
+
+- Evaluar **802.1X** en puertos de acceso mediante RADIUS/NPS/FreeRADIUS si las preguntas de investigación justifican control de acceso basado en identidad.
+- Comparar la segmentación estática por puerto/planta con una asignación de red basada en identidad o dispositivo.
+- Estudiar el problema de movilidad de usuarios entre plantas y cómo una política basada únicamente en puertos estáticos condiciona dicha movilidad.
+- No implantar 802.1X solo como demostración tecnológica: deberá relacionarse con un riesgo y una mejora medible.
+
+### 15.2 VPN, identidad y trazabilidad
+
+La infraestructura heredará WireGuard como VPN funcional. En Ciberseguridad podrá analizarse específicamente:
+- identidad de usuario frente a identidad de peer/dispositivo;
+- revocación cuando un usuario causa baja o pierde un equipo;
+- integración con AD/LDAP/RADIUS cuando proceda;
+- trazabilidad de conexiones y eventos;
+- gestión del ciclo de vida de claves/certificados;
+- comparación razonada WireGuard/OpenVPN/IPsec según los requisitos de seguridad.
+
+No se asumirá que WireGuard carece de trazabilidad: se distinguirá entre información de peer/handshake/tráfico y autenticación/auditoría centralizada de usuario.
+
+### 15.3 Seguridad de capa 2
+
+Evaluar, si el alcance lo requiere:
+- VLAN nativa y uso residual de VLAN 1;
+- listas de VLAN permitidas en trunks;
+- puertos de acceso no utilizados;
+- posibilidad de VLAN hopping según la configuración real;
+- client isolation en WIFI_PUBLICA;
+- medidas adicionales de seguridad L2 compatibles con AOS-CX.
+
+La utilización de una VLAN nativa no utilizada (por ejemplo VLAN 999) será una medida candidata, no una mejora automática. Deberá justificarse a partir de la configuración real y validarse.
+
+### 15.4 Seguridad de impresión y dispositivos auxiliares
+
+Partir de VLAN60 como control heredado y estudiar:
+- exposición de servicios de impresión;
+- interfaces HTTP/HTTPS de administración;
+- credenciales y firmware cuando sea reproducible;
+- comunicaciones iniciadas desde dispositivos de impresión;
+- acceso autorizado transversal frente a segmentación departamental;
+- riesgos asociados a impresoras/fotocopiadoras como activos de red.
+
+La continuidad operativa —usar otra fotocopiadora corporativa ante una avería— debe distinguirse del privilegio de administración del dispositivo.
+
+### 15.5 DNS y servicios de infraestructura
+
+Revisar como superficie de seguridad:
+- qué clientes utilizan SRV-DC01 y cuáles OPNsense/Unbound;
+- reenvío y jerarquía de resolución;
+- exposición de nombres internos;
+- consistencia de resolución entre zonas;
+- controles frente a consultas desde segmentos no autorizados.
+
+La arquitectura exacta deberá obtenerse de la configuración heredada; no se impondrá una cadena DNS teórica que no coincida con el laboratorio.
+
+### 15.6 Logging, tiempo y correlación
+
+Valorar una fuente horaria coherente para los activos del laboratorio y estudiar:
+- NTP en OPNsense/AD/sistemas Linux/electrónica;
+- coherencia temporal de eventos;
+- syslog de OPNsense y switches;
+- logs de Windows, Samba y Apache;
+- correlación posterior en Wazuh/SIEM.
+
+La sincronización temporal tiene valor especialmente cuando se pretenda demostrar una secuencia completa: evento → detección → registro → alerta → respuesta.
+
+### 15.7 Línea base de exposición cuantificable
+
+Antes del hardening conservar métricas que permitan una comparación posterior, por ejemplo:
+- servicios/puertos visibles por zona y activo;
+- rutas o flujos autorizados frente a bloqueados;
+- intentos no autorizados registrados;
+- vulnerabilidades confirmadas por activo y severidad;
+- configuración TLS;
+- cuentas/servicios administrativos expuestos;
+- medidas ENS presentes/ausentes;
+- riesgo inicial según la metodología adoptada.
+
+Después del tratamiento se repetirá la misma medición para evitar conclusiones basadas únicamente en capturas visuales.
+
+### 15.8 Evidencias heredables especialmente valiosas
+
+Además de P01-P19, conservar antes de congelar Informática:
+- XML exportado de OPNsense;
+- configuraciones finales de AOS-CX;
+- versiones exactas de software;
+- matriz origen-destino;
+- topología y direccionamiento finales;
+- estados/reglas y logs representativos de default-deny;
+- PCAPNG seleccionados de 802.1Q y WireGuard cuando aporten evidencia;
+- inventario de servicios expuestos;
+- snapshots de las VM;
+- incidencias técnicas resueltas y decisiones de diseño.
+
+Las tablas ARP y de estados pueden utilizarse como evidencia puntual, pero no sustituyen a la configuración ni a las pruebas reproducibles.
+
+### 15.9 Recuperación y resiliencia
+
+Para Ciberseguridad puede ampliarse P19 hacia un estudio real de recuperación:
+- restauración de configuración OPNsense;
+- recuperación de configuración de switches;
+- restauración de servicio o fichero;
+- RTO/RPO;
+- impacto de SPOF;
+- comprobación funcional posterior a la restauración.
+
+Esto permite diferenciar la mera existencia de copias de seguridad de una capacidad de recuperación realmente probada.
+
+### 15.10 Ideas que se mantienen fuera de Ciberseguridad salvo justificación
+
+- overhead/MTU y rendimiento de WireGuard: preferentemente Telemática/redes;
+- comportamiento detallado de sesiones TCP y convergencia Multi-WAN: preferentemente Telemática/redes;
+- SD-WAN, SLA, jitter, pérdida y selección dinámica de enlaces: Telemática/redes;
+- OSPF/BGP en la topología actual: no añadir sin necesidad arquitectónica;
+- inspección TLS MITM generalizada: descartar salvo que una pregunta de investigación futura la haga imprescindible.
+
+## 16. Principio de transición desde Informática
+
+El estado final de Informática se denominará **línea base funcional y segmentada**, no «línea base segura». El TFG de Ciberseguridad deberá determinar mediante evidencias qué nivel de exposición y riesgo presenta esa infraestructura, aplicar controles seleccionados y medir de nuevo.
+
+La comparación deseada será:
+
+**baseline funcional → evaluación de seguridad → riesgo/hallazgo → control → validación → métrica posterior → riesgo residual**.
+
+De esta forma, las características heredadas —VLAN, DMZ, VPN, default-deny, doble WAN— no se presentan de nuevo como trabajo de Ciberseguridad. El nuevo valor académico estará en evaluarlas, detectar limitaciones, reforzarlas y demostrar de forma medible el efecto de las medidas aplicadas.
