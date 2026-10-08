@@ -71,3 +71,12 @@ Como alternativa para acceso remoto de usuarios se ha planteado OpenVPN, especia
 El HTTPS de SRV-WEB01 utiliza un certificado autofirmado. Es suficiente para demostrar cifrado y conectividad HTTPS dentro del banco experimental, aunque genera la advertencia de confianza esperada en los clientes. No se desplegará una PKI únicamente para eliminar dicha advertencia, porque la gestión de certificados no forma parte de las preguntas de investigación actuales. En un entorno de producción se utilizaría una CA corporativa o un certificado emitido por una autoridad de confianza.
 
 La redundancia implementada se limita al acceso a Internet mediante dos WAN. No constituye alta disponibilidad integral: OPNsense y SW-CPD continúan siendo puntos únicos de fallo (SPOF). En producción deberían estudiarse mecanismos de redundancia de firewall/gateway, electrónica central y enlaces —por ejemplo, un diseño activo/pasivo y agregación o redundancia de enlaces cuando proceda—. No se incorporan al laboratorio actual porque ampliarían el alcance sin ser necesarios para contrastar H1-H3.
+
+
+## 5.11 Alcance de servicios y representatividad del laboratorio
+
+La infraestructura de servidores se ha dimensionado para validar la modernización de red, no para reproducir todo el catálogo de sistemas de un Ayuntamiento real. DC01 representa identidad y DNS; FS01 representa almacenamiento integrado con el dominio; el servicio de impresión permite validar VLAN60; y WEB01 existe como servicio experimental para demostrar el comportamiento de la DMZ.
+
+En una implantación real sería habitual separar más roles y podrían existir controladores de dominio redundantes, servidores de aplicaciones, bases de datos, plataformas de virtualización y sistemas específicos de copia de seguridad. Su ausencia en el banco experimental no implica que se desaconsejen: se excluyen porque no son necesarios para responder las preguntas de investigación de este TFG y aumentarían el consumo de recursos y el alcance.
+
+SRV-WEB01 tampoco pretende establecer que el alojamiento local de una web pública sea la arquitectura recomendada para cualquier Ayuntamiento. Su función en el experimento es proporcionar un servicio controlado en VLAN100 sobre el que validar publicación HTTP/HTTPS y aislamiento DMZ. En producción podría optarse por alojamiento externo o cloud tras valorar requisitos, riesgos, disponibilidad y responsabilidades.
