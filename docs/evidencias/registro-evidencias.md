@@ -36,3 +36,25 @@
 ## Criterio
 
 Las pruebas finales P01-P19 deberán enlazarse con estas evidencias. No se usarán capturas decorativas: cada captura/log debe demostrar una afirmación concreta.
+
+
+## Evidencias adicionales incorporadas durante la implementación
+
+| ID | Evidencia | Estado | Uso |
+|---|---|---|---|
+| EV-29 | VLAN100 DMZ y SRV-WEB01 192.168.100.10 | Validación técnica realizada; captura final pendiente | DMZ |
+| EV-30 | DMZ → VLAN50/VLAN70 bloqueado | Validado funcionalmente; log/captura final pendiente | Aislamiento |
+| EV-31 | PC-IT → SRV-WEB01 HTTP/SSH | Validado funcionalmente | Administración/DMZ |
+| EV-32 | WireGuard wg0, VPN_REMOTA y PC-VPN-01 | Configurado; prueba funcional pendiente | VPN |
+| EV-33 | Política VPN: SMB FS01 permitido y resto IP_VLAN bloqueado | Configurada; prueba funcional pendiente | Mínimo privilegio |
+| EV-34 | WAN_BACKUP 10.99.28.218/24 con salida a Internet | Validada | Disponibilidad |
+| EV-35 | WAN1 caída: Tier 1 caído y Tier 2 activo | Obtenida en sesión; incorporar captura al repositorio cuando se disponga del archivo | Failover |
+| EV-36 | Cambio de IP pública 2.155.114.153 → 31.4.242.104 durante failover | Validado | Failover |
+| EV-37 | Recuperación de WAN1 y ambos tiers activos | Obtenida en sesión; incorporar captura al repositorio cuando se disponga del archivo | Failback |
+| EV-38 | Retorno de IP pública a 2.155.114.153 | Validado | Failback |
+| EV-39 | Incidencia RPC dinámico AD y rango 49152:65535 | Validación funcional realizada | AD/Firewall |
+| EV-40 | Incidencia DNS Unbound en DMZ | Pendiente de resolución/cierre | DNS/DMZ |
+
+### Wireshark
+
+Wireshark se utilizará como herramienta de validación en un subconjunto representativo de pruebas, no como requisito para todas ellas. Se priorizarán capturas que permitan demostrar tráfico autorizado, bloqueos, protocolos relevantes, WireGuard cifrado y, si aporta información adicional, comportamiento durante el failover. Las capturas deberán asociarse a una afirmación concreta y evitar información sensible innecesaria.
