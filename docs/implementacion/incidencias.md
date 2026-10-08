@@ -45,7 +45,7 @@ La publicación de servicios AD entre segmentos debe contemplar las dependencias
 ## INC-03 — DNS de la DMZ mediante Unbound
 
 **Fecha:** 07/10/2026  
-**Estado:** Pendiente de cierre.
+**Estado:** Cerrada posteriormente; resolución consolidada en INC-08.
 
 ### Situación
 SRV-WEB01 (`192.168.100.10`) dispone de conectividad IP a Internet desde VLAN100 DMZ, pero no resolvía nombres utilizando OPNsense (`192.168.100.1`) como DNS.
@@ -61,8 +61,8 @@ SRV-WEB01 (`192.168.100.10`) dispone de conectividad IP a Internet desde VLAN100
 ### Solución temporal
 Se configuró temporalmente `8.8.8.8` en SRV-WEB01. Con DNS externo la resolución funciona y `apt` puede acceder a repositorios.
 
-### Pendiente
-Determinar por qué Unbound no responde correctamente al cliente DMZ o justificar de forma definitiva el uso de resolutores externos para el servidor de DMZ.
+### Cierre
+El diagnóstico continuó posteriormente y la causa funcional quedó resuelta mediante Query Forwarding de Unbound. La resolución definitiva y sus comprobaciones se recogen en INC-08.
 
 ## INC-04 — Anomalía transitoria de gestión en SW-PB
 
@@ -117,3 +117,15 @@ Se validó primero la hipótesis con una ruta por defecto temporal y después se
 SRV-WEB01 (192.168.100.10) no resolvía nombres mediante Unbound (192.168.100.1). Se verificaron VLAN100, puerto de acceso y trunk, aprendizaje ARP, regla DMZ_DNS en PASS y escucha de Unbound en 192.168.100.1:53 por UDP y TCP. La consulta directa a Unbound devolvía SERVFAIL, mientras que una consulta desde OPNsense a 8.8.8.8 sí resolvía correctamente.
 
 Se habilitó Query Forwarding mediante los DNS del sistema de OPNsense. La consulta a 192.168.100.1 pasó a devolver NOERROR y SRV-WEB01 resolvió google.com utilizando 192.168.100.1 como DNS. El uso directo temporal de 8.8.8.8 dejó de ser necesario.
+
+
+## INC-09 — Policy-routing hacia DMZ tras incorporar WAN_FAILOVER
+
+**Fecha:** 08/10/2026  
+**Estado:** Resuelta.
+
+PC-IT había accedido correctamente a SRV-WEB01, pero el acceso web dejó de funcionar después de aplicar WAN_FAILOVER a la regla de salida a Internet de PLANTA_2. Live View mostró que el tráfico destinado a 192.168.100.10 coincidía con la regla de Internet y era dirigido hacia WAN.
+
+Se comprobó que VLAN100 (192.168.100.0/24) no estaba incluida en el alias IP_VLAN. Tras incorporarla, el tráfico hacia DMZ volvió a clasificarse como tráfico interno y quedó sujeto al bloqueo inter-VLAN. Se añadió una excepción explícita para el servicio web y posteriormente se centralizó el permiso desde las redes corporativas autorizadas mediante una Floating Rule.
+
+Se validó de nuevo el acceso HTTP y HTTPS desde PC-IT a SRV-WEB01. La incidencia muestra que las reglas con gateway explícito para multi-WAN deben excluir correctamente los destinos internos y que los aliases utilizados por la política deben mantenerse completos.
