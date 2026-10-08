@@ -23,12 +23,13 @@ Los servidores se conectan directamente a SW-CPD. Por este motivo, VLAN50 SERVID
 | 70 | GESTION | 192.168.70.0/24 | 192.168.70.1 |
 | 80 | WIFI_CORP | 192.168.80.0/24 | 192.168.80.1 |
 | 90 | WIFI_PUBLICA | 192.168.90.0/24 | 192.168.90.1 |
+| 100 | DMZ | 192.168.100.0/24 | 192.168.100.1 |
 
 La VLAN realiza la separación lógica en capa 2. La comunicación entre redes requiere encaminamiento de capa 3, realizado por OPNsense, donde además se aplica la política de filtrado.
 
 ## 5.4 Enlaces troncales
 
-El trunk OPNsense-SW-CPD transporta las nueve VLAN. Los enlaces hacia plantas se limitan a los segmentos necesarios:
+El trunk OPNsense-SW-CPD transporta las VLAN funcionales del escenario, incluida VLAN100 DMZ. Los enlaces hacia plantas se limitan a los segmentos necesarios:
 
 | Enlace | VLAN previstas |
 |---|---|
@@ -38,7 +39,7 @@ El trunk OPNsense-SW-CPD transporta las nueve VLAN. Los enlaces hacia plantas se
 
 ## 5.5 Servicios representativos
 
-SRV-DC01, con dirección 192.168.50.10, representa Active Directory y DNS del dominio `aytoriesgosa.local`. SRV-FS01, con dirección 192.168.50.11, representa el almacenamiento compartido mediante Debian y Samba integrado con el dominio.
+SRV-DC01, con dirección 192.168.50.10, representa Active Directory y DNS del dominio `aytoriesgosa.local`. SRV-FS01, con dirección 192.168.50.11, representa el almacenamiento compartido mediante Debian y Samba integrado con el dominio. SRV-WEB01, con dirección 192.168.100.10 en VLAN100 DMZ, representa un servicio web separado de las redes internas y ofrece HTTP/HTTPS para las pruebas de publicación controlada.
 
 ## 5.6 Redes inalámbricas
 
@@ -52,4 +53,8 @@ Durante la construcción del laboratorio pueden existir reglas temporales de dia
 
 ## 5.8 Redundancia de acceso a Internet
 
-Se incorporará una segunda WAN de respaldo en OPNsense para estudiar la continuidad básica del acceso a Internet ante la caída del enlace principal. Su configuración y prueba se documentarán cuando se implemente realmente; hasta entonces se considera una ampliación pendiente del escenario experimental.
+Se incorporó una segunda WAN de respaldo en OPNsense para estudiar la continuidad básica del acceso a Internet ante la caída del enlace principal. El grupo `WAN_FAILOVER` prioriza WAN1 y utiliza WAN_BACKUP cuando el enlace principal deja de estar disponible. La continuidad y el retorno automático al enlace prioritario se validaron experimentalmente y se desarrollan en el capítulo de resultados.
+
+## 5.9 Acceso remoto
+
+La solución incorpora WireGuard para representar acceso remoto controlado. El cliente remoto utiliza la red de túnel `10.10.100.0/24` y la política aplica mínimo privilegio: se permite el servicio SMB previsto hacia SRV-FS01 y se bloquean los accesos probados hacia otros recursos internos no autorizados. La validación funcional se recoge en el capítulo 7.
