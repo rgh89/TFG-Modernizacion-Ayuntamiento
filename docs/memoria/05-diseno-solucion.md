@@ -25,6 +25,8 @@ Los servidores se conectan directamente a SW-CPD. Por este motivo, VLAN50 SERVID
 | 90 | WIFI_PUBLICA | 192.168.90.0/24 | 192.168.90.1 |
 | 100 | DMZ | 192.168.100.0/24 | 192.168.100.1 |
 
+Se utiliza una máscara /24 de forma uniforme en todas las VLAN. Esta decisión no responde a una necesidad de 254 hosts por segmento, sino a un criterio de simplicidad, legibilidad y reproducibilidad del laboratorio. En un despliegue de producción el dimensionamiento debería revisarse según el número real de equipos y podrían emplearse subredes VLSM más ajustadas, por ejemplo /27 o /28 en segmentos reducidos.
+
 La VLAN realiza la separación lógica en capa 2. La comunicación entre redes requiere encaminamiento de capa 3, realizado por OPNsense, donde además se aplica la política de filtrado.
 
 ## 5.4 Enlaces troncales
@@ -58,3 +60,10 @@ Se incorporó una segunda WAN de respaldo en OPNsense para estudiar la continuid
 ## 5.9 Acceso remoto
 
 La solución incorpora WireGuard para representar acceso remoto controlado. El cliente remoto utiliza la red de túnel `10.10.100.0/24` y la política aplica mínimo privilegio: se permite el servicio SMB previsto hacia SRV-FS01 y se bloquean los accesos probados hacia otros recursos internos no autorizados. La validación funcional se recoge en el capítulo 7.
+
+
+## 5.10 Decisiones de laboratorio y limitaciones de disponibilidad
+
+El HTTPS de SRV-WEB01 utiliza un certificado autofirmado. Es suficiente para demostrar cifrado y conectividad HTTPS dentro del banco experimental, aunque genera la advertencia de confianza esperada en los clientes. No se desplegará una PKI únicamente para eliminar dicha advertencia, porque la gestión de certificados no forma parte de las preguntas de investigación actuales. En un entorno de producción se utilizaría una CA corporativa o un certificado emitido por una autoridad de confianza.
+
+La redundancia implementada se limita al acceso a Internet mediante dos WAN. No constituye alta disponibilidad integral: OPNsense y SW-CPD continúan siendo puntos únicos de fallo (SPOF). En producción deberían estudiarse mecanismos de redundancia de firewall/gateway, electrónica central y enlaces —por ejemplo, un diseño activo/pasivo y agregación o redundancia de enlaces cuando proceda—. No se incorporan al laboratorio actual porque ampliarían el alcance sin ser necesarios para contrastar H1-H3.
