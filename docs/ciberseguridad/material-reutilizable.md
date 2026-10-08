@@ -292,3 +292,35 @@ Una secuencia de trabajo candidata será:
 10. elaborar el plan de tratamiento, continuidad y conclusiones.
 
 Esta planificación es una reserva de trabajo y una línea de continuidad. No constituye todavía el diseño definitivo del futuro TFG de Ciberseguridad.
+
+
+## 17. Nuevos elementos heredables: DMZ, VPN y doble WAN
+
+El TFG de Informática ha ampliado el escenario con elementos que deberán conservarse como línea base para Ciberseguridad:
+
+- VLAN100 DMZ (`192.168.100.0/24`);
+- SRV-WEB01 Debian (`192.168.100.10`) con Apache y OpenSSH;
+- aislamiento DMZ respecto de redes internas;
+- WireGuard en OPNsense (`wg0`, `10.10.100.1/24`, UDP/51820);
+- cliente representativo `PC-VPN-01` (`10.10.100.2/32`);
+- política VPN de mínimo privilegio: Internet y SMB a SRV-FS01, sin acceso general a VLAN internas;
+- doble WAN con grupo `WAN_FAILOVER`;
+- WAN principal y WAN_BACKUP sobre enlaces virtuales/físicos diferenciados;
+- validación de failover y failback mediante cambio de IP pública.
+
+Estos componentes permiten estudiar posteriormente superficie de exposición, acceso remoto, segmentación por zonas, continuidad y monitorización de eventos sin reconstruir el escenario.
+
+## 18. Herramientas previstas para el futuro TFG de Ciberseguridad
+
+Inventario inicial, sujeto a justificación académica y evitando solapamientos:
+
+- **OPNsense + Suricata**: firewall e IDS/IPS;
+- **Wazuh**: SIEM/XDR, agentes, centralización y correlación de eventos;
+- **Greenbone/OpenVAS**: análisis controlado de vulnerabilidades;
+- **Nmap**: descubrimiento, inventario técnico y comprobación de exposición;
+- **Wireshark**: captura y análisis de tráfico; también se utilizará de forma selectiva en el TFG de Informática para validación;
+- **Lynis**: auditoría y hardening de sistemas Linux;
+- **Microsoft Security Compliance Toolkit / Policy Analyzer**: revisión de configuración y hardening de Windows cuando proceda;
+- **NetBox**: inventario de activos, direccionamiento, VLAN, interfaces y dependencias.
+
+La parte metodológica prevista incluye MAGERIT, ENS, análisis y tratamiento de riesgos, declaración de aplicabilidad cuando proceda, continuidad/DRP y gestión de incidentes. La presencia de una herramienta en esta lista no implica que deba instalarse si no aporta una evidencia o control concreto al alcance final.
