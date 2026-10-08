@@ -130,3 +130,38 @@ Antes de continuar con dominio, Wi-Fi, impresoras o política final de firewall,
 - [ ] Retirar o ajustar reglas ICMP de diagnóstico antes de P01-P19.
 
 El detalle técnico y las evidencias observadas están en `docs/implementacion/estado-laboratorio-2026-09-29.md`, sección **Actualización — 06/10/2026: gestión VLAN70 y diagnóstico de SW-PB**.
+
+
+## Estado de cierre de implementación — 08/10/2026
+
+Las secciones anteriores se conservan como bitácora histórica y no representan el estado pendiente actual.
+
+### Implementación cerrada
+- [x] Switching y trunks definitivos.
+- [x] VLAN 10,20,30,40,50,60,70,80,90 y 100.
+- [x] Gestión VLAN70.
+- [x] AD/DNS y RPC dinámico.
+- [x] Samba e integración de SRV-FS01 con AD.
+- [x] Impresión representativa en VLAN60.
+- [x] WIFI_CORP y WIFI_PUBLICA.
+- [x] DMZ y SRV-WEB01.
+- [x] DNS de DMZ mediante Unbound.
+- [x] HTTP/HTTPS hacia SRV-WEB01.
+- [x] WireGuard y política de mínimo privilegio.
+- [x] Doble WAN, failover y failback.
+- [x] Revisión final de reglas/hardening del alcance.
+- [x] Configuraciones de switching guardadas.
+- [x] Incidencia transitoria de SW-PB cerrada sin atribuir una causa no demostrada.
+
+### Decisiones de alcance
+- NetBox no se implantará en este TFG. Se reserva como posible evolución del TFG de Ciberseguridad.
+- Packet Tracer/GNS3 no son necesarios para la validación final, dado que el laboratorio VMware+AOS-CX+OPNsense reproduce el escenario experimental.
+- FortiGate permanece únicamente como antecedente de la decisión tecnológica.
+
+### Fase actual
+1. Ejecutar/cerrar P01-P19.
+2. Recoger y normalizar evidencias.
+3. Completar `docs/pruebas/resultados.csv`.
+4. Completar capítulo 7 de la memoria.
+5. Desarrollar estado del arte y referencias.
+6. Redactar discusión y conclusiones a partir de resultados reales.
