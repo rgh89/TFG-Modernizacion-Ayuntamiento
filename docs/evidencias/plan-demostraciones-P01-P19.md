@@ -54,7 +54,7 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 | P15 | WIFI_CORP | servicios corporativos previstos | RQ3/H3 |
 | P16 | DMZ | HTTP/HTTPS permitido + aislamiento interno | RQ2/H2 |
 | P17 | WireGuard | handshake + SMB permitido + bloqueos | RQ2/H2 |
-| P18 | Failover/failback WAN | estados antes/durante/después | Disponibilidad |
+| P18 | Failover/failback WAN | estados antes/durante/después + tiempo de recuperación si puede medirse de forma reproducible | Disponibilidad |
 | P19 | Persistencia | funcionamiento tras reinicio controlado | Reproducibilidad |
 
 ## Evidencias concretas recomendadas
@@ -90,3 +90,16 @@ Se reutilizarán, sin repetir innecesariamente: failover/failback WAN; WireGuard
 ## Flujo de cierre
 
 Tras cada PXX: guardar la evidencia, actualizar el registro maestro, trasladar el resultado observado a `docs/memoria/07-experimentos-resultados.md` y registrar cualquier desviación real como incidencia. No declarar PASS sin evidencia.
+
+
+## Revisión externa y posibles refuerzos
+
+Como segunda opinión se han considerado pruebas adicionales. No se incorporarán automáticamente: solo aquellas que refuercen una RQ/H o una característica ya incluida en el alcance.
+
+- **P12/P14/P16/P17 — Nmap selectivo:** una enumeración controlada de puertos desde orígenes representativos puede reforzar la evidencia de servicios expuestos frente a servicios bloqueados. No se plantea como pentesting, sino como verificación de la política de comunicaciones.
+- **P18 — tiempo de recuperación:** además del cambio de WAN e IP pública, registrar el tiempo aproximado desde la caída de WAN1 hasta la recuperación de conectividad por WAN_BACKUP y, si es reproducible, el failback.
+- **Matriz origen-destino:** resumir varios PASS/BLOCK en una matriz final permite demostrar de forma compacta el comportamiento default-deny.
+- **HTTPS:** conservar evidencia de negociación/acceso HTTPS y explicar el certificado autofirmado; desplegar PKI queda fuera del alcance.
+- **Rendimiento/iperf3:** no se añade por defecto porque las RQ/H actuales no evalúan throughput ni latencia. Solo tendría sentido si se reformula explícitamente una pregunta de investigación.
+
+Las pruebas ofensivas amplias, pentesting, escaneo de vulnerabilidades, IDS/IPS, SIEM, ENS/MAGERIT y hardening sistemático quedan reservados para el TFG de Ciberseguridad.
