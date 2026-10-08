@@ -57,6 +57,8 @@ Durante la construcción del laboratorio pueden existir reglas temporales de dia
 
 Se incorporó una segunda WAN de respaldo en OPNsense para estudiar la continuidad básica del acceso a Internet ante la caída del enlace principal. El grupo `WAN_FAILOVER` prioriza WAN1 y utiliza WAN_BACKUP cuando el enlace principal deja de estar disponible. La continuidad y el retorno automático al enlace prioritario se validaron experimentalmente y se desarrollan en el capítulo de resultados.
 
+Como alternativa de diseño se ha considerado un esquema Multi-WAN activo/activo mediante *policy-based routing* (PBR), en el que ambos operadores permanecen en servicio y determinados flujos pueden utilizar una WAN preferente mientras el tráfico general utiliza la otra, conservando capacidad de contingencia cruzada. Esta alternativa puede facilitar la separación operativa y el diagnóstico de determinados servicios, pero exige justificar las políticas de encaminamiento y aumenta la complejidad de estados, NAT y retorno del tráfico. Por ello, la configuración final de referencia mantiene WAN1 como Tier 1 y WAN_BACKUP como Tier 2. El PBR activo/activo se conserva como ampliación experimental opcional, no como requisito de H1-H3.
+
 ## 5.9 Acceso remoto
 
 La solución incorpora WireGuard para representar acceso remoto controlado. El cliente remoto utiliza la red de túnel `10.10.100.0/24` y la política aplica mínimo privilegio: se permite el servicio SMB previsto hacia SRV-FS01 y se bloquean los accesos probados hacia otros recursos internos no autorizados. La validación funcional se recoge en el capítulo 7.
