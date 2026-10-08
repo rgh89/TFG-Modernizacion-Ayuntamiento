@@ -1,25 +1,44 @@
 # TFG - Diseño e implementación de una red segmentada y segura para un entorno municipal
 
-Repositorio de trabajo del Trabajo Fin de Grado de Ingeniería Informática.
+Repositorio de trabajo del Trabajo Fin de Grado de Ingeniería Informática, planteado como **TFG Tipo B — Investigación aplicada**.
 
-El proyecto plantea la modernización de la red de una sede municipal de aproximadamente 45 empleados mediante la sustitución de la electrónica de comunicaciones existente y el diseño, implementación y validación de una arquitectura segmentada.
+El proyecto diseña, implementa y valida experimentalmente una arquitectura de red segmentada para un ayuntamiento ficticio de pequeño tamaño. El laboratorio reproduce los elementos necesarios para comprobar VLAN, trunks 802.1Q, routing inter-VLAN, política de firewall, servicios corporativos, Wi-Fi, DMZ, acceso remoto y continuidad básica de Internet.
 
-## Alcance principal
+## Solución implementada
 
-- Sustitución de switches no gestionables o insuficientes por switches gestionables HPE Networking Instant On.
-- Sustitución de los puntos de acceso existentes por AP gestionables Instant On.
-- Segmentación mediante VLAN.
-- Enlaces troncales IEEE 802.1Q.
-- FortiGate como gateway y punto de control entre VLAN.
-- Separación entre Wi-Fi corporativa y Wi-Fi de invitados.
-- Validación mediante laboratorio y pruebas reproducibles.
+- OPNsense como gateway, firewall inter-VLAN y punto de control.
+- AOS-CX Switch Simulator para SW-CPD, SW-PB, SW-P1 y SW-P2.
+- VLAN 10, 20, 30, 40, 50, 60, 70, 80, 90 y 100.
+- VLAN70 para gestión de infraestructura.
+- VLAN80 WIFI_CORP y VLAN90 WIFI_PUBLICA con DHCP.
+- VLAN100 DMZ con SRV-WEB01.
+- SRV-DC01 con Windows Server 2022, AD DS y DNS.
+- SRV-FS01 con Debian/Samba integrado con Active Directory.
+- WireGuard para acceso remoto con política de mínimo privilegio.
+- Doble WAN con failover/failback.
+- Política inter-VLAN basada en denegación por defecto y excepciones justificadas.
 
-Se reutilizan el cableado estructurado Cat 6, los armarios de comunicaciones, el servidor físico y los servicios corporativos existentes. Active Directory, DNS y el servicio de archivos se reproducen únicamente como servicios auxiliares para validar la red.
+FortiGate-VM fue evaluado inicialmente, pero se descartó para la validación principal por las limitaciones encontradas en la licencia de evaluación. Se conserva únicamente como antecedente técnico.
 
-Quedan fuera del alcance la implantación completa de Active Directory/GPO, VPN, copias de seguridad, almacenamiento, multisede y la adecuación completa al ENS.
+## Validación
 
-## Documentación
+La campaña experimental se estructura mediante P01-P19. Cada prueba debe vincular resultado esperado, resultado observado y evidencia. Las pruebas y evidencias finales se mantienen en `docs/pruebas/` y `docs/evidencias/`.
 
-La documentación técnica se desarrolla progresivamente en `docs/`. El diseño de red se encuentra principalmente en `docs/arquitectura/` y el presupuesto provisional en `docs/presupuesto/`.
+## Alcance
 
-El repositorio se utilizará también para conservar configuraciones saneadas, plan de pruebas, resultados y evidencias del laboratorio, sin incluir imágenes de máquinas virtuales, credenciales ni otros ficheros sensibles.
+El objeto principal es la red y su política de comunicaciones. AD/DNS, Samba, Apache, WireGuard y otros servicios se utilizan como elementos representativos para validar la arquitectura.
+
+Quedan fuera del alcance principal una adecuación completa al ENS, MAGERIT, SIEM, IDS/IPS y hardening avanzado. Estas materias se reservan para una posible continuidad en el TFG de Ciberseguridad.
+
+## Organización
+
+- `docs/arquitectura/`: diseño, direccionamiento, VLAN y matriz de comunicaciones.
+- `docs/implementacion/`: construcción y estado técnico del laboratorio.
+- `docs/pruebas/`: campaña experimental y dataset de resultados.
+- `docs/evidencias/`: registro y plan de evidencias.
+- `docs/memoria/`: borrador vivo de la memoria académica.
+- `docs/ciberseguridad/`: material reservado para la continuidad del proyecto.
+- `docs/referencias/`: fuentes realmente consultadas.
+- `configs/`: configuraciones saneadas cuando se incorporen.
+
+No se almacenan contraseñas, claves privadas, PSK, licencias, ISO, OVA ni discos de máquinas virtuales.
