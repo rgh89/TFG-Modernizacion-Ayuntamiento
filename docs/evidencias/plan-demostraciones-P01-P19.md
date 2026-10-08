@@ -1,0 +1,92 @@
+# Plan de demostraciones P01-P19
+
+Este documento guía la campaña final de validación. Cada prueba debe registrar fecha, origen/destino, procedimiento, resultado esperado, resultado observado, PASS/FAIL y evidencia asociada.
+
+## Organización de evidencias
+
+- `docs/evidencias/00-arquitectura/`: topología final.
+- `docs/evidencias/01-vmware/`: VM, redes virtuales y adaptadores.
+- `docs/evidencias/02-switching-vlan/`: VLAN, trunks y gestión.
+- `docs/evidencias/03-opnsense-firewall/`: interfaces, aliases, reglas y logs.
+- `docs/evidencias/04-ad-dns/`: AD y DNS.
+- `docs/evidencias/05-samba-permisos/`: integración AD, Samba y permisos.
+- `docs/evidencias/06-impresion/`: VLAN60 e impresión.
+- `docs/evidencias/07-wifi/`: WIFI_CORP y WIFI_PUBLICA.
+- `docs/evidencias/08-dmz-web/`: WEB01, HTTP/HTTPS y aislamiento.
+- `docs/evidencias/09-vpn/`: WireGuard y mínimo privilegio.
+- `docs/evidencias/10-wan-failover/`: failover/failback.
+- `docs/evidencias/11-persistencia/`: persistencia/reproducibilidad.
+
+Nombre recomendado: `PXX_EV-YY_descripcion_YYYYMMDD.ext`.
+
+## Evidencias de implementación
+
+### VMware
+Conservar: vista general de VM; adaptadores de OPNsense; asociación del trunk hacia SW-CPD; redes de WAN principal y respaldo; y adaptadores representativos de clientes/servidores. No es necesario documentar cada pantalla de instalación del sistema operativo.
+
+### OPNsense
+Conservar: Assignments/VLAN; gateways y grupo WAN_FAILOVER; aliases relevantes; reglas representativas de permiso/bloqueo; política VPN; DNS de DMZ; y Live View de PASS/BLOCK.
+
+### Switching
+Conservar: VLAN en SW-CPD; trunk OPNsense-SW-CPD; trunks hacia plantas; VLAN70 de gestión; acceso VLAN100 de WEB01 y configuración final persistente.
+
+### Servidores
+Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y Samba de FS01; red/DNS y Apache HTTP/HTTPS de WEB01.
+
+## P01-P19
+
+| Prueba | Demostración | Evidencia principal | Relación |
+|---|---|---|---|
+| P01 | Topología e inventario lógico | topología final + VMware | Arquitectura |
+| P02 | VLAN 10-100 | show vlan/configuración SW-CPD | RQ1/H1 |
+| P03 | Trunk OPNsense-SW-CPD | configuración 802.1Q | RQ1/H1 |
+| P04 | Trunks SW-CPD-plantas | trunks y VLAN permitidas | RQ1/H1 |
+| P05 | Gestión VLAN70 | PC-IT accede a gestión | RQ1/RQ2 |
+| P06 | DHCP WIFI_CORP/WIFI_PUBLICA | lease/ipconfig de VLAN80 y 90 | RQ3/H3 |
+| P07 | AD/DNS | dominio + resolución DNS | Soporte |
+| P08 | Debian integrado en AD | usuario/grupo AD desde FS01 | Soporte |
+| P09 | Samba autorizado | acceso/escritura permitida | RQ2/H2 |
+| P10 | Samba no autorizado | denegación y permisos | RQ2/H2 |
+| P11 | Administración autorizada | SSH FS01 + RDP/RSAT DC01 | RQ2/H2 |
+| P12 | Default-deny inter-VLAN | cliente negativo + log BLOCK | RQ2/H2 |
+| P13 | Impresión segmentada | acceso autorizado VLAN60 | RQ2/H2 |
+| P14 | WIFI_PUBLICA aislada | Internet sí + red interna no | RQ3/H3 |
+| P15 | WIFI_CORP | servicios corporativos previstos | RQ3/H3 |
+| P16 | DMZ | HTTP/HTTPS permitido + aislamiento interno | RQ2/H2 |
+| P17 | WireGuard | handshake + SMB permitido + bloqueos | RQ2/H2 |
+| P18 | Failover/failback WAN | estados antes/durante/después | Disponibilidad |
+| P19 | Persistencia | funcionamiento tras reinicio controlado | Reproducibilidad |
+
+## Evidencias concretas recomendadas
+
+- P01: `P01_EV-01_topologia-final` y vista general VMware.
+- P02: `P02_EV-02_vlan-sw-cpd`.
+- P03: `P03_EV-03_trunk-fw-swcpd`.
+- P04: `P04_EV-04_trunks-plantas`.
+- P05: `P05_EV-05_gestion-vlan70`.
+- P06: `P06_EV-06_dhcp-wifi-corp`, `P06_EV-07_dhcp-wifi-publica`.
+- P07: `P07_EV-08_ad`, `P07_EV-09_dns`.
+- P08: `P08_EV-10_union-dominio`, `P08_EV-11_usuario-grupo-ad`.
+- P09: `P09_EV-13_samba-autorizado`.
+- P10: `P10_EV-14_samba-denegado`, `P10_EV-15_permisos-herencia`.
+- P11: `P11_EV-16_ssh-fs01`, `P11_EV-18_rdp-dc01`.
+- P12: `P12_EV-24_default-deny`, `P12_EV-25_log-block`.
+- P13: `P13_EV-23_impresion-autorizada`.
+- P14: `P14_EV-20_publica-bloqueo-interno`, `P14_EV-21_publica-internet`.
+- P15: `P15_EV-22_wifi-corp-servicios`.
+- P16: `P16_EV-29_web01`, `P16_EV-30_dmz-bloqueo-interno`, `P16_EV-31_corp-web`.
+- P17: `P17_EV-41_handshake`, `P17_EV-42_smb-fs01`, `P17_EV-43_bloqueo-gestion`, `P17_EV-44_bloqueo-dc`, `P17_EV-45_internet`.
+- P18: `P18_EV-35_wan1-caida`, `P18_EV-36_salida-backup`, `P18_EV-37_wan1-recuperada`, `P18_EV-38_failback`.
+- P19: `P19_EV-26_persistencia`.
+
+## Wireshark
+
+Usarlo solo donde aporte evidencia adicional: una captura representativa de trunk/802.1Q si resulta viable, HTTP frente a HTTPS, WireGuard cifrado y opcionalmente failover. Guardar PCAPNG junto a la prueba correspondiente. Evitar datos sensibles.
+
+## Resultados ya validados durante la implementación
+
+Se reutilizarán, sin repetir innecesariamente: failover/failback WAN; WireGuard y su política de mínimo privilegio; DNS de DMZ mediante Unbound; acceso HTTP/HTTPS corporativo a WEB01; AD con RPC dinámico; y corrección del gateway de FS01.
+
+## Flujo de cierre
+
+Tras cada PXX: guardar la evidencia, actualizar el registro maestro, trasladar el resultado observado a `docs/memoria/07-experimentos-resultados.md` y registrar cualquier desviación real como incidencia. No declarar PASS sin evidencia.
