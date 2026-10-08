@@ -295,3 +295,42 @@ NetBox se reserva para este TFG, no para el de Informática. Su función será c
 ## 13. Diferencia académica respecto a Informática
 
 Informática demuestra que la infraestructura segmentada funciona. Ciberseguridad partirá de esa línea base y estudiará riesgo, exposición, hardening, detección, monitorización, vulnerabilidades y resiliencia. DMZ, VPN y doble WAN se consideran activos/controles heredados y no deberán presentarse como nuevas implantaciones salvo cambios de seguridad medibles.
+
+
+## 14. Elementos deliberadamente reservados desde Informática
+
+Durante la revisión externa del TFG de Informática se identificaron ampliaciones técnicamente válidas que no deben incorporarse solo para hacer más grande aquel trabajo. Se reservan como posibles objetos de estudio de Ciberseguridad:
+
+- pentesting de red controlado y con alcance definido;
+- descubrimiento y enumeración de servicios como línea base;
+- análisis de vulnerabilidades y comparación antes/después de la remediación;
+- MAGERIT y análisis formal de riesgos;
+- estudio y matriz de medidas ENS;
+- hardening sistemático de OPNsense, Windows Server, Debian/Samba, Apache y electrónica de red;
+- PKI/ciclo de vida de certificados si resulta relevante para el riesgo estudiado;
+- evaluación de TLS del servicio web;
+- IDS/IPS y validación de detección;
+- SIEM/Wazuh y correlación de eventos;
+- revisión específica de la VPN desde la perspectiva de seguridad;
+- pruebas de exposición DMZ desde diferentes zonas;
+- evaluación de cuentas, privilegios y administración;
+- copias de seguridad, restauración, RTO/RPO y DRP;
+- análisis de puntos únicos de fallo desde la perspectiva de continuidad;
+- NetBox/IPAM como apoyo al inventario formal.
+
+### Demostraciones candidatas para Ciberseguridad
+
+La batería definitiva dependerá de las RQ del futuro TFG, pero conviene valorar demostraciones del tipo:
+
+1. mapa de exposición inicial por zona y comparación tras hardening;
+2. vulnerabilidad seleccionada: detección → tratamiento → reescaneo;
+3. escaneo/actividad controlada: generación de alerta IDS y recepción en SIEM;
+4. autenticaciones fallidas controladas: evento en origen → centralización → alerta;
+5. intento de acceso desde WIFI_PUBLICA/DMZ/VPN a activo crítico: bloqueo + log + correlación;
+6. administración desde origen autorizado frente a origen no autorizado;
+7. evaluación TLS antes/después de endurecimiento;
+8. restauración de un servicio o fichero y medición del tiempo de recuperación;
+9. caída de un componente y análisis del impacto/dependencias;
+10. trazabilidad completa activo → amenaza → riesgo → salvaguarda → prueba → riesgo residual.
+
+No todas deben ejecutarse. Se seleccionarán las que respondan directamente a las preguntas de investigación aprobadas y produzcan una comparación medible.
