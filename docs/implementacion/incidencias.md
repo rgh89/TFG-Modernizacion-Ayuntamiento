@@ -89,3 +89,31 @@ VMnet9 no estaba proporcionando inicialmente el enlace externo esperado. Se conf
 
 ### Aprendizaje
 La segunda WAN debe comprobarse de forma independiente antes de incorporarla a una política de failover.
+
+
+## INC-06 — WireGuard: retorno multi-WAN y PSK residual
+
+**Fecha:** 08/10/2026  
+**Estado:** Resuelta.
+
+PC-VPN-01 alcanzaba WAN_BACKUP por UDP/51820, pero el handshake no se completaba. Se identificaron dos causas sucesivas. Primero, el comportamiento reply-to de la regla de WAN_BACKUP impedía el retorno esperado; al deshabilitarlo, el cliente comenzó a recibir respuesta. Después, OPNsense mantenía una PSK cargada en wg0 aunque el campo de la GUI estuviera vacío y Windows no utilizara PSK. Reiniciar WireGuard no la eliminó. Al deshabilitar el peer, aplicar y volver a habilitarlo con PSK vacía, el estado real pasó a mostrar ausencia de PSK.
+
+El cliente mostró después un handshake reciente y transferencia bidireccional. Se validaron Internet por el túnel, SMB a SRV-FS01 y bloqueo de accesos internos no autorizados. No se almacenan claves privadas ni PSK en la documentación.
+
+## INC-07 — Gateway incorrecto en SRV-FS01
+
+**Fecha:** 08/10/2026  
+**Estado:** Resuelta.
+
+OPNsense permitía TCP/445 desde 10.10.100.2 a SRV-FS01 (192.168.50.11), pero la conexión terminaba en timeout. En el servidor, la consulta de ruta hacia 10.10.100.2 devolvía Network is unreachable. Se comprobó que la configuración persistente tenía por error como gateway 192.168.50.10 (SRV-DC01), en vez de 192.168.50.1 (OPNsense).
+
+Se validó primero la hipótesis con una ruta por defecto temporal y después se corrigió /etc/network/interfaces a gateway 192.168.50.1. Tras ello, la prueba TCP/445 desde PC-VPN-01 resultó positiva.
+
+## INC-08 — Resolución DNS de DMZ mediante Unbound
+
+**Fecha:** 08/10/2026  
+**Estado:** Resuelta.
+
+SRV-WEB01 (192.168.100.10) no resolvía nombres mediante Unbound (192.168.100.1). Se verificaron VLAN100, puerto de acceso y trunk, aprendizaje ARP, regla DMZ_DNS en PASS y escucha de Unbound en 192.168.100.1:53 por UDP y TCP. La consulta directa a Unbound devolvía SERVFAIL, mientras que una consulta desde OPNsense a 8.8.8.8 sí resolvía correctamente.
+
+Se habilitó Query Forwarding mediante los DNS del sistema de OPNsense. La consulta a 192.168.100.1 pasó a devolver NOERROR y SRV-WEB01 resolvió google.com utilizando 192.168.100.1 como DNS. El uso directo temporal de 8.8.8.8 dejó de ser necesario.
