@@ -464,3 +464,80 @@ La comparación deseada será:
 **baseline funcional → evaluación de seguridad → riesgo/hallazgo → control → validación → métrica posterior → riesgo residual**.
 
 De esta forma, las características heredadas —VLAN, DMZ, VPN, default-deny, doble WAN— no se presentan de nuevo como trabajo de Ciberseguridad. El nuevo valor académico estará en evaluarlas, detectar limitaciones, reforzarlas y demostrar de forma medible el efecto de las medidas aplicadas.
+
+
+## 17. Observaciones de operación municipal para reutilizar en Ciberseguridad
+
+Durante una revisión informal con personal con experiencia en infraestructura municipal se plantearon varias observaciones que conviene conservar como hipótesis y decisiones futuras, no como requisitos ya implementados.
+
+### 17.1 Directorio Activo y separación de roles
+
+En un entorno real se recomienda evitar concentrar servicios de aplicación, archivos, impresión o bases de datos en el controlador de dominio. Como posible evolución del banco de pruebas se valorará:
+- segundo controlador de dominio para redundancia del servicio de identidad;
+- separación de roles entre DC, archivos, impresión, base de datos y aplicaciones;
+- análisis de dependencias cuando falla un DC;
+- evaluación de DC físico + DC virtual frente a otras estrategias de disponibilidad.
+
+La arquitectura concreta deberá responder al análisis de riesgos y a los recursos disponibles; no se considerará automáticamente obligatorio reproducir dos DC en el TFG.
+
+### 17.2 Servidores de aplicación y bases de datos
+
+Un escenario municipal realista puede incluir servicios internos adicionales, por ejemplo:
+- servidor de aplicaciones;
+- base de datos SQL Server/MariaDB;
+- aplicaciones administrativas heredadas.
+
+Estos activos pueden enriquecer el futuro análisis de riesgos al introducir dependencias aplicación↔base de datos↔identidad, pero solo se incorporarán si permiten estudiar controles o riesgos relevantes. No se añadirán servidores únicamente para aumentar el inventario.
+
+### 17.3 Virtualización y Proxmox
+
+Se ha propuesto como posible arquitectura real el uso de Proxmox/Debian como hipervisor para alojar DC secundario, impresión u otros servicios. Para Ciberseguridad puede estudiarse la capa de virtualización como activo y superficie de riesgo, pero no es necesario migrar el laboratorio heredado de VMware salvo que exista una RQ específica que lo justifique.
+
+### 17.4 Copias de seguridad, NAS y regla 3-2-1
+
+La ausencia de un NAS/servidor de backup dedicado en Informática se mantiene como delimitación de alcance. En Ciberseguridad/continuidad se valorará:
+- repositorio local de backup/NAS;
+- copia externa o cloud;
+- regla 3-2-1 como principio a contrastar con los requisitos aplicables;
+- segregación y protección de copias;
+- restauración real;
+- RTO/RPO;
+- riesgo de ransomware y acceso a repositorios de backup.
+
+No bastará con afirmar que existen copias: se deberá demostrar capacidad de recuperación.
+
+### 17.5 Publicación web: DMZ local frente a cloud
+
+SRV-WEB01 se hereda como activo experimental porque permite validar DMZ, exposición controlada y aislamiento. No implica recomendar que un Ayuntamiento aloje necesariamente su web pública en local.
+
+En el TFG de Ciberseguridad podrá compararse conceptualmente:
+- hosting/servicio cloud gestionado;
+- publicación on-premise en DMZ;
+- reparto de responsabilidades;
+- superficie expuesta;
+- dependencia del proveedor;
+- registro, backup y continuidad.
+
+La decisión se analizará por riesgo y requisitos, no por preferencia tecnológica.
+
+### 17.6 Impresión
+
+El servidor de impresión representativo puede utilizarse para estudiar la separación entre:
+- servicio/cola de impresión;
+- dispositivos de VLAN60;
+- usuarios corporativos;
+- administración de impresoras.
+
+Si se utiliza CUPS, deberá documentarse como servicio real y no como mera simulación conceptual.
+
+### 17.7 Acceso remoto
+
+La experiencia operativa aportada con OpenVPN se conservará como referencia práctica para la futura comparación con WireGuard. Se estudiará especialmente si la necesidad principal es túnel site-to-site permanente o acceso temporal de usuarios y qué requisitos existen de autenticación, revocación, auditoría y rendimiento.
+
+## 18. Realismo del escenario inicial
+
+Al describir el estado previo del Ayuntamiento puede ser razonable representar la existencia de aplicaciones o servicios internos heredados, ya que la modernización de red no implica que antes no existieran sistemas corporativos. Sin embargo, no se inventarán servidores ni aplicaciones como hechos observados.
+
+Si se incorporan al escenario inicial, se presentarán explícitamente como **supuestos de modelado del caso ficticio**, por ejemplo un servidor de aplicaciones municipal heredado, y se explicará que quedan fuera de la implementación experimental cuando no sean necesarios para las RQ.
+
+Este criterio permite aumentar el realismo del caso sin falsear evidencias ni obligar a desplegar servicios que no aportan valor experimental.
