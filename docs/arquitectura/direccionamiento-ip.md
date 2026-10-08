@@ -20,7 +20,8 @@ De este modo, por ejemplo, la VLAN 30 utilizará la red 192.168.30.0/24 y la VLA
 | 60 | IMPRESORAS | 192.168.60.0/24 | 255.255.255.0 | 192.168.60.1 |
 | 70 | GESTION | 192.168.70.0/24 | 255.255.255.0 | 192.168.70.1 |
 | 80 | WIFI_CORP | 192.168.80.0/24 | 255.255.255.0 | 192.168.80.1 |
-| 90 | WIFI_INVITADOS | 192.168.90.0/24 | 255.255.255.0 | 192.168.90.1 |
+| 90 | WIFI_PUBLICA | 192.168.90.0/24 | 255.255.255.0 | 192.168.90.1 |
+| 100 | DMZ | 192.168.100.0/24 | 255.255.255.0 | 192.168.100.1 |
 
 ## 3. Puertas de enlace
 
@@ -36,7 +37,7 @@ Aunque una subred /24 proporciona hasta 254 direcciones utilizables y el número
 
 La utilización de subredes /24 también permite mantener una correspondencia directa entre VLAN y direccionamiento, simplificando la configuración del laboratorio y la identificación de cada segmento durante las pruebas.
 
-Las direcciones concretas de los equipos se asignarán de acuerdo con su función. En el escenario propuesto se mantendrá direccionamiento fijo para los puestos cableados y para los elementos de infraestructura. El servicio DHCP se utilizará únicamente en las VLAN WIFI_CORP y WIFI_INVITADOS, donde la movilidad y variabilidad de los clientes hace recomendable la asignación dinámica.
+Las direcciones concretas de los equipos se asignarán de acuerdo con su función. En el escenario propuesto se mantendrá direccionamiento fijo para los puestos cableados y para los elementos de infraestructura. El servicio DHCP se utilizará únicamente en las VLAN WIFI_CORP y WIFI_PUBLICA, donde la movilidad y variabilidad de los clientes hace recomendable la asignación dinámica.
 
 Los servidores, impresoras, switches y puntos de acceso dispondrán de direcciones estables. También se reservarán direcciones concretas para los equipos de Informática desde los que se permitirá la administración de la infraestructura.
 
@@ -49,6 +50,7 @@ Los servidores, impresoras, switches y puntos de acceso dispondrán de direccion
 | --- | --- | ---: | --- |
 | SRV-DC01 | 192.168.50.10 | 50 | Active Directory y DNS |
 | SRV-FS01 | 192.168.50.11 | 50 | Servicio de ficheros SMB/Samba |
+| SRV-WEB01 | 192.168.100.10 | 100 | Servicio web HTTP/HTTPS en DMZ |
 
 ### Gestión de red
 
@@ -93,7 +95,7 @@ El firewall proporcionará DHCP únicamente a las redes inalámbricas:
 | VLAN | Red | Rango DHCP propuesto |
 | ---: | --- | --- |
 | 80 - WIFI_CORP | 192.168.80.0/24 | 192.168.80.50 - 192.168.80.200 |
-| 90 - WIFI_INVITADOS | 192.168.90.0/24 | 192.168.90.50 - 192.168.90.250 |
+| 90 - WIFI_PUBLICA | 192.168.90.0/24 | 192.168.90.50 - 192.168.90.250 |
 
 Las VLAN cableadas no dispondrán de un ámbito DHCP dentro del alcance del proyecto. Esta decisión simplifica el escenario y permite mantener identificados los equipos utilizados en las pruebas.
 
@@ -112,3 +114,13 @@ Las redes utilizadas pertenecen al espacio de direcciones IPv4 privadas y están
 El acceso a Internet se realizará a través del firewall y del equipo del operador. La traducción de direcciones necesaria para la salida a Internet se configurará en la fase de implementación.
 
 Este plan de direccionamiento, junto con la matriz de comunicaciones y la topología física, constituye la referencia para configurar el laboratorio y documentar las pruebas.
+
+
+## 8. Redes auxiliares del laboratorio
+
+Además del direccionamiento municipal se utilizan redes que no deben confundirse con las VLAN de producción:
+
+- WAN principal de laboratorio: 172.16.250.0/24 mediante VMnet8.
+- WAN de respaldo observada durante la validación: 10.99.28.0/24 mediante VMnet9 en puente.
+- WireGuard: 10.10.100.0/24, con OPNsense 10.10.100.1 y cliente representativo 10.10.100.2.
+- VMnet1 se utiliza como red auxiliar de laboratorio y queda separada conceptualmente de VLAN70 GESTION.
