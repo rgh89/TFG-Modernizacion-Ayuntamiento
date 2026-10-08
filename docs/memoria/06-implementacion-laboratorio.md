@@ -26,7 +26,9 @@ Kea DHCP se utiliza en VLAN80 WIFI_CORP (`192.168.80.50-200`) y VLAN90 WIFI_PUBL
 
 La política se basa en denegación por defecto entre redes y apertura de servicios justificados. En DMZ se ha desplegado SRV-WEB01 (`192.168.100.10/24`) con Debian, Apache y OpenSSH. Se ha comprobado su salida a Internet y el bloqueo desde DMZ hacia hosts de VLAN50 y VLAN70. Desde PC-IT se han comprobado HTTP y el establecimiento de conexión SSH hacia SRV-WEB01.
 
-La resolución DNS de SRV-WEB01 mediante Unbound en OPNsense permanece como incidencia pendiente: las consultas alcanzan `192.168.100.1:53`, pero el cliente no obtiene resolución. Como solución temporal se utiliza `8.8.8.8`.
+La resolución DNS de SRV-WEB01 se presta mediante Unbound en OPNsense (`192.168.100.1`). Durante la implementación se produjo una incidencia en la que las consultas alcanzaban el servicio pero Unbound devolvía `SERVFAIL`. Tras habilitar Query Forwarding mediante los DNS del sistema, la consulta directa pasó a `NOERROR` y SRV-WEB01 resolvió nombres utilizando OPNsense como DNS. El uso temporal de `8.8.8.8` dejó de ser necesario.
+
+Para el servicio web se habilitaron HTTP y HTTPS en Apache. El acceso desde las redes corporativas autorizadas se controla mediante una regla común de firewall. El certificado empleado en el laboratorio es autofirmado, por lo que el navegador muestra una advertencia de confianza, sin que ello implique un fallo de conectividad.
 
 ## 6.4 Active Directory y DNS
 
@@ -42,11 +44,11 @@ La configuración se considera realizada; los accesos permitidos y denegados des
 
 ## 6.6 VPN de acceso remoto
 
-Se ha incorporado WireGuard en OPNsense como solución de acceso remoto. La instancia `VPN_REMOTA` utiliza `wg0`, dirección de túnel `10.10.100.1/24` y UDP/51820. Se ha generado el cliente representativo `PC-VPN-01` con `10.10.100.2/32` y clave precompartida.
+Se ha incorporado WireGuard en OPNsense como solución de acceso remoto. La instancia `VPN_REMOTA` utiliza `wg0`, dirección de túnel `10.10.100.1/24` y UDP/51820. Se ha generado el cliente representativo `PC-VPN-01` con `10.10.100.2/32`. La configuración final validada no depende de una clave precompartida adicional; no se documentan claves privadas.
 
 La interfaz `wg0` se ha asignado como `VPN_WIREGUARD`. En WAN se permite únicamente la llegada UDP/51820 al servicio WireGuard. La política prevista para el usuario remoto es de mínimo privilegio: SMB hacia SRV-FS01 (`192.168.50.11:445`), bloqueo del resto de redes internas mediante el alias `IP_VLAN` y salida a Internet.
 
-La configuración está realizada, pero el handshake y las pruebas funcionales del cliente permanecen pendientes. No se considerará validada la VPN hasta ejecutar dichas pruebas.
+El funcionamiento quedó validado mediante handshake reciente y transferencia bidireccional. Desde PC-VPN-01 se comprobó el acceso SMB autorizado a SRV-FS01, la salida a Internet por el túnel y el bloqueo de accesos probados hacia gestión y SRV-DC01. Durante el diagnóstico se corrigieron el comportamiento `reply-to` de la WAN de respaldo, un estado residual de PSK y el gateway persistente de SRV-FS01.
 
 ## 6.7 Doble WAN y continuidad de conectividad
 
@@ -65,10 +67,10 @@ El laboratorio utiliza máquinas cliente para representar los segmentos funciona
 
 Las VLAN80 y 90 representan respectivamente los SSID corporativo y público. AOS-CX reproduce el transporte de VLAN y los puertos asociados, pero no emula el funcionamiento completo de los AP Aruba Instant On. Esta limitación se tendrá en cuenta al interpretar los resultados.
 
-La validación representativa de impresión en VLAN60 y el cierre de las pruebas Wi-Fi permanecen pendientes.
+La implementación y las comprobaciones representativas de VLAN60, WIFI_CORP y WIFI_PUBLICA se consideran cerradas. La campaña P01-P19 conservará únicamente las evidencias finales necesarias para demostrar asignación, acceso autorizado y aislamiento.
 
 ## 6.10 Incidencias y trazabilidad
 
-Las incidencias técnicas se conservan cuando ayudan a explicar una decisión o mejoran la reproducibilidad. Entre ellas se incluyen el abandono de FortiGate-VM por las limitaciones de su licencia de evaluación, el mapeo empírico de interfaces AOS-CX, los problemas de persistencia tras determinados apagados, la necesidad de RPC dinámico para AD, el DNS pendiente de la DMZ, la anomalía transitoria de SW-PB y la configuración del enlace WAN de respaldo.
+Las incidencias técnicas se conservan cuando ayudan a explicar una decisión o mejoran la reproducibilidad. Entre ellas se incluyen el abandono de FortiGate-VM por las limitaciones de su licencia de evaluación, el mapeo empírico de interfaces AOS-CX, los problemas de persistencia tras determinados apagados, la necesidad de RPC dinámico para AD, la resolución DNS de la DMZ, la anomalía transitoria de SW-PB, la configuración del enlace WAN de respaldo, el diagnóstico de WireGuard y la interacción entre policy-routing multi-WAN y el acceso interno a la DMZ.
 
 Estas incidencias no se presentan como resultados de las hipótesis salvo cuando forman parte de una prueba explícita; se documentan como parte del proceso experimental y de las limitaciones del entorno.
