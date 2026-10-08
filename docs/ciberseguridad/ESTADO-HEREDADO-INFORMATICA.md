@@ -1,8 +1,8 @@
 # Estado heredado del TFG de Informática
 
-> Documento vivo. Debe cerrarse cuando finalice el TFG de Informática. Su finalidad es registrar qué seguridad ya existe antes de iniciar el futuro TFG de Ciberseguridad.
+> Línea base técnica preparada para el futuro TFG de Ciberseguridad. Su finalidad es registrar qué seguridad ya existe antes de iniciar el futuro TFG de Ciberseguridad.
 
-## Controles que previsiblemente heredará el escenario
+## Controles heredados del escenario a 08/10/2026
 - segmentación VLAN;
 - OPNsense como firewall inter-VLAN;
 - política de denegación por defecto entre segmentos;
@@ -14,7 +14,6 @@
 - AD/DNS;
 - permisos de recursos Samba basados en identidad/grupos;
 - cuentas administrativas separadas cuando proceda;
-- inventario técnico/NetBox;
 - registros y evidencias de pruebas funcionales.
 
 Solo se marcarán como heredados definitivos los controles realmente validados al cierre.
@@ -26,7 +25,6 @@ Solo se marcarán como heredados definitivos los controles realmente validados a
 - clasificación de activos;
 - hardening sistemático;
 - gestión de vulnerabilidades;
-- DMZ y publicación segura de un servicio web;
 - IDS/IPS;
 - SIEM/Wazuh;
 - correlación y casos de uso;
@@ -47,10 +45,17 @@ Al terminar Informática:
 3. configuraciones de switches;
 4. configuración de AD/DNS;
 5. Samba/permisos;
-6. inventario NetBox;
 7. versiones;
 8. reglas finales;
 9. P01-P19;
 10. evidencias y limitaciones.
 
 Ese conjunto será la línea base reproducible del futuro TFG.
+
+## Ampliaciones ya heredadas
+- VLAN100 DMZ con SRV-WEB01 (192.168.100.10) y Apache HTTP/HTTPS.
+- WireGuard 10.10.100.0/24 con política de mínimo privilegio.
+- Doble WAN con failover/failback validado.
+- DNS de DMZ mediante OPNsense/Unbound.
+
+NetBox no forma parte del TFG de Informática. Si se justifica, se implantará en Ciberseguridad como inventario/IPAM y apoyo al inventario formal de activos.
