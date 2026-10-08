@@ -28,7 +28,7 @@ En el futuro TFG se podrá ampliar este inventario con valoración de activos, d
 
 ## 2. Segmentación como medida de seguridad
 
-La arquitectura definida separa funciones mediante nueve VLAN:
+La arquitectura definida separa funciones mediante diez VLAN:
 - VLAN10 PLANTA_BAJA;
 - VLAN20 PLANTA_1;
 - VLAN30 PLANTA_2;
@@ -37,7 +37,8 @@ La arquitectura definida separa funciones mediante nueve VLAN:
 - VLAN60 IMPRESORAS;
 - VLAN70 GESTION;
 - VLAN80 WIFI_CORP;
-- VLAN90 WIFI_PUBLICA.
+- VLAN90 WIFI_PUBLICA;
+- VLAN100 DMZ.
 
 Esta separación proporciona material para estudiar:
 - reducción de movimientos laterales;
@@ -246,7 +247,7 @@ La selección definitiva dependerá del alcance académico aprobado y no implica
 
 ## 14. NetBox como puente entre Informática y Ciberseguridad
 
-En el TFG de Ingeniería Informática se prevé incorporar NetBox como herramienta de inventario y documentación de la infraestructura: CPD, racks, equipos, interfaces, conexiones, direccionamiento IP, VLAN y cableado.
+NetBox no se implantará en el TFG de Ingeniería Informática. Se reserva para Ciberseguridad como posible herramienta de inventario técnico/IPAM, siempre que contribuya al inventario formal de activos y a la trazabilidad del análisis de riesgos.
 
 En el futuro TFG de Ciberseguridad este inventario podrá reutilizarse como base para:
 
@@ -257,7 +258,7 @@ En el futuro TFG de Ciberseguridad este inventario podrá reutilizarse como base
 - preparación del análisis MAGERIT;
 - estudio de medidas ENS.
 
-NetBox se utilizará en Informática para documentar la infraestructura, no para realizar por adelantado el análisis formal de riesgos.
+Si se implanta en Ciberseguridad, NetBox documentará infraestructura y direccionamiento, pero no sustituirá MAGERIT ni la valoración formal de activos y riesgos.
 
 ## 15. Criterio de seguridad del TFG de Informática
 
@@ -281,10 +282,10 @@ El TFG de Ciberseguridad profundizará posteriormente en evaluación formal, end
 Una secuencia de trabajo candidata será:
 
 1. importar y revisar el escenario final del TFG de Informática;
-2. inventariar y clasificar activos, aprovechando NetBox;
+2. inventariar y clasificar activos, implantando NetBox si queda justificado;
 3. realizar el análisis MAGERIT y estudiar el ENS aplicable;
 4. identificar riesgos, vulnerabilidades y medidas prioritarias;
-5. ampliar el escenario con DMZ y servicio web municipal;
+5. auditar y securizar la DMZ y el servicio web heredados;
 6. aplicar hardening y controles adicionales;
 7. incorporar IDS/IPS y centralización de eventos con Wazuh;
 8. ejecutar pruebas controladas de detección, bloqueo y acceso;
