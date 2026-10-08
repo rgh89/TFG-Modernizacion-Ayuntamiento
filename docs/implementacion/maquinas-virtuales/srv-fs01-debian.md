@@ -1,36 +1,22 @@
 # SRV-FS01 — Debian / Samba
 
 ## Objetivo
-Servidor auxiliar Linux que reproduce un servicio corporativo de archivos SMB/Samba para validar acceso entre VLAN y reglas del firewall.
+Servidor auxiliar Linux utilizado para validar acceso SMB, integración con Active Directory y políticas de mínimo privilegio entre segmentos.
 
-## Recursos iniciales
-- Debian Server.
-- 1–2 vCPU.
-- 2 GB RAM.
-- Disco suficiente para SO y datos de prueba.
-- Sin entorno gráfico.
-- SSH server y utilidades estándar.
-
-## Configuración final prevista
+## Configuración final
 - Hostname: `SRV-FS01`.
 - VLAN: 50 SERVIDORES.
 - IP: `192.168.50.11/24`.
 - Gateway: `192.168.50.1`.
 - DNS: `192.168.50.10`.
+- Debian sin entorno gráfico.
+- SSH para administración.
+- Samba integrado con el dominio `aytoriesgosa.local`.
 
-## Pasos
-1. Crear la VM y montar la ISO de Debian.
-2. Instalar Debian sin entorno de escritorio.
-3. Seleccionar SSH server y utilidades estándar.
-4. Establecer hostname `SRV-FS01`.
-5. Conectar la NIC al segmento que represente VLAN50.
-6. Configurar direccionamiento estático.
-7. Actualizar paquetes.
-8. Instalar Samba.
-9. Crear un recurso compartido sencillo con datos sintéticos.
-10. Configurar permisos mínimos necesarios para las pruebas.
-11. Reiniciar/recargar servicios y comprobar SMB.
-12. Verificar acceso desde clientes autorizados y bloqueo desde segmentos no autorizados.
+## Implementación
+El servidor fue unido al dominio mediante las herramientas de integración empleadas en el laboratorio y permite resolver identidades de Active Directory. Se configuraron recursos compartidos y permisos diferenciados para disponer de servicios reales sobre los que comprobar accesos autorizados y denegados.
+
+Durante la validación de WireGuard se detectó que la configuración persistente contenía erróneamente el gateway 192.168.50.10. Una ruta temporal permitió confirmar el diagnóstico y posteriormente se corrigió `/etc/network/interfaces` a 192.168.50.1. Tras la corrección, el acceso TCP/445 autorizado desde el cliente VPN funcionó correctamente.
 
 ## Alcance
-No se pretende construir un servidor de ficheros de producción completo. Su función es proporcionar un destino real para comprobar la segmentación y las reglas de comunicación.
+No se pretende construir un servidor de ficheros de producción completo. Su función es proporcionar un destino real y reproducible para evaluar segmentación, permisos y política de firewall.
