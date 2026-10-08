@@ -63,6 +63,8 @@ Como alternativa de diseño se ha considerado un esquema Multi-WAN activo/activo
 
 La solución incorpora WireGuard para representar acceso remoto controlado. El cliente remoto utiliza la red de túnel `10.10.100.0/24` y la política aplica mínimo privilegio: se permite el servicio SMB previsto hacia SRV-FS01 y se bloquean los accesos probados hacia otros recursos internos no autorizados. La validación funcional se recoge en el capítulo 7.
 
+Como alternativa para acceso remoto de usuarios se ha planteado OpenVPN, especialmente en escenarios donde interese integrar autenticación de usuario, certificados o servicios AAA y disponer de una gestión de altas/bajas y auditoría más orientada a identidades. Esta observación no invalida WireGuard: los peers permiten identificar dispositivos, observar el último *handshake* y contadores de tráfico, y el protocolo es válido tanto para túneles permanentes como para acceso remoto. Antes de decidir un cambio se compararán los requisitos reales de identidad, trazabilidad, revocación y simplicidad. Hasta entonces WireGuard permanece como solución implementada y validada.
+
 
 ## 5.10 Decisiones de laboratorio y limitaciones de disponibilidad
 
