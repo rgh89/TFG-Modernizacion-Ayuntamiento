@@ -1,44 +1,29 @@
 # FW-CPD — OPNsense
 
 ## Función
-
-Firewall principal del laboratorio, gateway de las VLAN y punto de aplicación de las reglas derivadas de la matriz de comunicaciones.
+Firewall principal del laboratorio, gateway de las VLAN, punto de aplicación de la política inter-VLAN, terminación WireGuard y gestión del failover WAN.
 
 ## Plataforma
+- VMware Workstation Pro 26H1.
+- OPNsense Community Edition 26.7, amd64.
+- 2 vCPU, 4 GB RAM y 20 GB de disco.
 
-- Hipervisor: VMware Workstation Pro.
-- Sistema: OPNsense Community Edition.
-- Arquitectura: amd64.
-- Medio de instalación: imagen DVD/ISO oficial.
-- Descarga: https://opnsense.org/download/
+## Interfaces finales
+- `em0`: WAN principal sobre VMnet8. Durante la validación: 172.16.250.138/24, gateway 172.16.250.2.
+- `em1`: red auxiliar del laboratorio. No forma parte de la segmentación municipal.
+- `em2`: trunk 802.1Q hacia SW-CPD; padre de las VLAN.
+- `em3`: WAN_BACKUP sobre VMnet9 en puente con Wi-Fi del anfitrión. Durante la validación: 10.99.28.218/24, gateway 10.99.28.217.
 
-## Recursos iniciales
+## Segmentación
+Sobre `em2` se implementan VLAN 10,20,30,40,50,60,70,80,90 y 100. OPNsense utiliza la dirección .1/24 como gateway de cada red. DHCP se presta únicamente a WIFI_CORP (VLAN80) y WIFI_PUBLICA (VLAN90).
 
-- 2 vCPU.
-- 4 GB RAM.
-- 20 GB de disco.
-- NIC 1: VMnet8 — WAN.
-- NIC 2: TFG-TRUNK — LAN/trunk hacia SW-CPD.
-
-## Instalación
-
-1. Crear la VM y montar la ISO oficial.
-2. Arrancar desde la ISO.
-3. Ejecutar el instalador de OPNsense.
-4. Instalar en el disco virtual de 20 GB utilizando la opción de sistema de archivos seleccionada durante el despliegue.
-5. Finalizar la instalación, apagar/reiniciar y desmontar la ISO para arrancar desde disco.
-6. Asignar las interfaces WAN y LAN verificando su correspondencia con las NIC de VMware.
-7. Comprobar acceso a la consola, conectividad WAN y administración web.
-8. Configurar posteriormente las VLAN sobre la interfaz LAN/trunk.
-
-## Configuración lógica prevista
-
-- WAN: VMnet8 / NAT del laboratorio.
-- LAN/trunk: TFG-TRUNK hacia SW-CPD.
-- VLAN: 10, 20, 30, 40, 50, 60, 70, 80 y 90.
-- DHCP: únicamente WIFI_CORP (VLAN80) y WIFI_INVITADOS (VLAN90).
-- Política inter-VLAN: denegación por defecto y permisos explícitos según matriz.
+## Servicios de red
+- Routing inter-VLAN y política default-deny.
+- Unbound DNS, incluido servicio a VLAN100 DMZ.
+- WireGuard `VPN_REMOTA`, túnel 10.10.100.0/24, UDP/51820.
+- Grupo `WAN_FAILOVER`: WAN principal Tier 1 y WAN_BACKUP Tier 2.
 
 ## Estado
+Implementación funcional cerrada. WireGuard, DNS de DMZ, acceso HTTP/HTTPS a WEB01 y failover/failback WAN han sido validados. Los resultados definitivos se consolidan mediante la campaña P01-P19.
 
-Instalación en curso. Los nombres exactos de interfaces, versión instalada y parámetros definitivos se completarán después de verificar el primer arranque.
+No se documentan secretos criptográficos ni credenciales.
