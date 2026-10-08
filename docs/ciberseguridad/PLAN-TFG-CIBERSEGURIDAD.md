@@ -21,7 +21,7 @@ Evaluar y mejorar la seguridad de una infraestructura municipal ficticia pero t�
 El escenario base deberá conservar:
 - OPNsense;
 - SW-CPD, SW-PB, SW-P1 y SW-P2;
-- VLAN 10/20/30/40/50/60/70/80/90;
+- VLAN 10/20/30/40/50/60/70/80/90/100;
 - SRV-DC01 con AD DS y DNS;
 - SRV-FS01 con Debian/Samba integrado con el dominio;
 - clientes Windows representativos;
@@ -29,7 +29,6 @@ El escenario base deberá conservar:
 - impresoras representativas;
 - estación administrativa PC-IT;
 - política básica default-deny y permisos justificados;
-- documentación/inventario NetBox, si queda implantado en el TFG de Informática;
 - evidencias P01-P19 y configuraciones finales.
 
 Antes de iniciar Ciberseguridad se realizará snapshot/copia del estado final para disponer de una línea base reproducible.
@@ -52,7 +51,7 @@ Estos elementos se describirán como infraestructura heredada y se citarán como
 1. Recuperar snapshot final del laboratorio de Informática.
 2. Verificar que las pruebas funcionales básicas siguen pasando.
 3. Exportar configuraciones y documentación.
-4. Revisar inventario NetBox.
+4. Crear o revisar el inventario técnico; NetBox podrá implantarse aquí si aporta valor como IPAM/DCIM.
 5. Crear una línea base de seguridad antes de aplicar nuevos controles.
 
 ### Fase 1 — Inventario y clasificación de activos
@@ -94,8 +93,8 @@ Determinar el alcance académico del estudio ENS y:
 
 El TFG no afirmará una certificación o conformidad oficial que no se haya obtenido.
 
-### Fase 4 — Nueva zona DMZ
-Añadir una DMZ separada de la LAN interna.
+### Fase 4 — Evaluación y securización de la DMZ heredada
+Partir de la VLAN100 DMZ ya creada en Informática y evaluar su exposición, reglas, hardening y monitorización.
 
 Servicio prioritario:
 - servidor web municipal ficticio.
@@ -288,3 +287,11 @@ No convertir el TFG en una colección de herramientas. Cada tecnología debe jus
 - qué mejora medible aporta.
 
 El objetivo es demostrar un proceso de seguridad coherente y reproducible, no el número de programas instalados.
+
+## 12. NetBox en Ciberseguridad
+
+NetBox se reserva para este TFG, no para el de Informática. Su función será centralizar inventario técnico, prefijos, VLAN, interfaces y relaciones entre activos. La información de NetBox podrá alimentar el inventario previo a MAGERIT, pero NetBox no sustituirá la valoración de activos, amenazas, riesgos ni medidas ENS.
+
+## 13. Diferencia académica respecto a Informática
+
+Informática demuestra que la infraestructura segmentada funciona. Ciberseguridad partirá de esa línea base y estudiará riesgo, exposición, hardening, detección, monitorización, vulnerabilidades y resiliencia. DMZ, VPN y doble WAN se consideran activos/controles heredados y no deberán presentarse como nuevas implantaciones salvo cambios de seguridad medibles.
