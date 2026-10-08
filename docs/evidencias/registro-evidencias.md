@@ -10,7 +10,7 @@
 | EV-04 | Trunks SW-CPD ↔ plantas | Pendiente captura final | Switching |
 | EV-05 | VLAN70 gestión | Validación técnica realizada; evidencia final pendiente | Gestión |
 | EV-06 | DHCP WIFI_CORP | Validado; evidencia final pendiente | Servicios |
-| EV-07 | DHCP WIFI_PUBLICA | Pendiente | Servicios |
+| EV-07 | DHCP WIFI_PUBLICA | Validado; evidencia final pendiente | Servicios |
 | EV-08 | AD/DNS SRV-DC01 | Validado; evidencia final pendiente | Servicios |
 | EV-09 | DNS directo/inverso | Validado; evidencia final pendiente | DNS |
 | EV-10 | Debian unido al dominio | Validado; evidencia final pendiente | Integración |
@@ -23,14 +23,14 @@
 | EV-17 | Origen no autorizado → SSH SRV-FS01 bloqueado | Pendiente | Firewall |
 | EV-18 | PC-IT → RDP/RSAT SRV-DC01 | Pendiente | Administración |
 | EV-19 | Usuario normal → GESTION bloqueado | Pendiente | Firewall |
-| EV-20 | WIFI_PUBLICA → redes internas bloqueado | Pendiente | Aislamiento |
-| EV-21 | WIFI_PUBLICA → Internet permitido | Pendiente | Aislamiento |
+| EV-20 | WIFI_PUBLICA → redes internas bloqueado | Validado; evidencia final pendiente | Aislamiento |
+| EV-21 | WIFI_PUBLICA → Internet permitido | Validado; evidencia final pendiente | Aislamiento |
 | EV-22 | WIFI_CORP → DNS/SMB/impresión permitido | Pendiente final | Política |
-| EV-23 | VLAN de usuario → impresora permitida | Pendiente | Impresión |
+| EV-23 | VLAN de usuario → impresora permitida | Validado; evidencia final pendiente | Impresión |
 | EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Pendiente | Default-deny |
 | EV-25 | Log OPNsense de permiso/bloqueo | Pendiente | Trazabilidad |
 | EV-26 | Persistencia tras reinicio | Pendiente | Reproducibilidad |
-| EV-27 | Inventario NetBox | Pendiente | Documentación |
+| EV-27 | Inventario NetBox | Fuera de alcance del TFG de Informática; reservado como posible mejora/TFG de Ciberseguridad | Documentación |
 | EV-28 | Diagrama Packet Tracer coherente con diseño | Pendiente | Reproducibilidad |
 
 ## Criterio
@@ -44,7 +44,7 @@ Las pruebas finales P01-P19 deberán enlazarse con estas evidencias. No se usar�
 |---|---|---|---|
 | EV-29 | VLAN100 DMZ y SRV-WEB01 192.168.100.10 | Validación técnica realizada; captura final pendiente | DMZ |
 | EV-30 | DMZ → VLAN50/VLAN70 bloqueado | Validado funcionalmente; log/captura final pendiente | Aislamiento |
-| EV-31 | PC-IT → SRV-WEB01 HTTP/SSH | Validado funcionalmente | Administración/DMZ |
+| EV-31 | Redes corporativas → SRV-WEB01 HTTP/HTTPS | Validado funcionalmente; evidencia final pendiente | Administración/DMZ |
 | EV-32 | WireGuard wg0, VPN_REMOTA y PC-VPN-01 | Validado: handshake y transferencia bidireccional | VPN |
 | EV-33 | Política VPN: SMB FS01 permitido y resto IP_VLAN bloqueado | Validado: SMB a FS01 permitido; gestión y DC bloqueados | Mínimo privilegio |
 | EV-34 | WAN_BACKUP 10.99.28.218/24 con salida a Internet | Validada | Disponibilidad |
@@ -67,3 +67,16 @@ Las pruebas finales P01-P19 deberán enlazarse con estas evidencias. No se usar�
 ### Wireshark
 
 Wireshark se utilizará como herramienta de validación en un subconjunto representativo de pruebas, no como requisito para todas ellas. Se priorizarán capturas que permitan demostrar tráfico autorizado, bloqueos, protocolos relevantes, WireGuard cifrado y, si aporta información adicional, comportamiento durante el failover. Las capturas deberán asociarse a una afirmación concreta y evitar información sensible innecesaria.
+
+
+## Evidencias de cierre incorporadas al plan final
+
+| ID | Evidencia | Estado | Uso |
+|---|---|---|---|
+| EV-50 | SRV-WEB01 escucha y responde por HTTPS/443 | Validado | DMZ/HTTPS |
+| EV-51 | PC-IT → SRV-WEB01 HTTPS | Validado en navegador; certificado autofirmado de laboratorio | DMZ/HTTPS |
+| EV-52 | VLAN100 incluida en IP_VLAN | Validado | Política inter-VLAN |
+| EV-53 | Tráfico a VLAN100 deja de usar policy-routing WAN y queda sujeto al default-deny | Validado mediante Live View | Firewall |
+| EV-54 | Floating Rule de acceso web desde redes corporativas a SRV-WEB01 | Validada | Política DMZ |
+
+La guía de ejecución, nombres de archivo y ubicación de cada evidencia se mantiene en `docs/evidencias/plan-demostraciones-P01-P19.md`.
