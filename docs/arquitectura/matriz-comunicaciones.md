@@ -74,6 +74,8 @@ Estas direcciones se agruparán en el firewall mediante un objeto denominado `IN
 
 Los usuarios corporativos podrán utilizar los protocolos necesarios para imprimir, pero no podrán acceder a las interfaces web de administración de las impresoras.
 
+La VLAN60 segmenta los dispositivos de impresión por función y seguridad, no obliga a asociar cada impresora exclusivamente a los usuarios de su planta o departamento. Se mantiene como criterio a decidir antes del cierre si todos los segmentos corporativos autorizados podrán utilizar cualquier impresora/fotocopiadora de VLAN60 o si existirán preferencias/restricciones por departamento. Permitir contingencia cruzada puede mejorar la continuidad operativa cuando una fotocopiadora queda fuera de servicio, sin necesidad de permitir administración ni comunicaciones iniciadas indiscriminadamente desde VLAN60.
+
 Los equipos incluidos en INFORMATICA_ADMIN podrán acceder además mediante HTTP/HTTPS para realizar tareas de configuración y mantenimiento.
 
 Para la validación se utilizará como referencia **RAW/JetDirect (TCP 9100)** como protocolo de impresión. Si el dispositivo representado en el laboratorio requiere IPP o LPR, se documentará expresamente la adaptación. Las interfaces HTTP/HTTPS de las impresoras permanecerán restringidas a `INFORMATICA_ADMIN`.
