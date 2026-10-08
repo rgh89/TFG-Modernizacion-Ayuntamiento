@@ -104,3 +104,17 @@ Como segunda opinión se han considerado pruebas adicionales. No se incorporará
 - **Rendimiento/iperf3:** no se añade por defecto porque las RQ/H actuales no evalúan throughput ni latencia. Solo tendría sentido si se reformula explícitamente una pregunta de investigación.
 
 Las pruebas ofensivas amplias, pentesting, escaneo de vulnerabilidades, IDS/IPS, SIEM, ENS/MAGERIT y hardening sistemático quedan reservados para el TFG de Ciberseguridad.
+
+## Decisiones pendientes antes del cierre
+
+Estas propuestas quedan registradas para revisión conjunta antes de modificar el laboratorio:
+
+- **Multi-WAN/PBR:** mantener como referencia el failover/failback Tier 1/Tier 2 ya validado. Valorar únicamente una demostración temporal de PBR con ambas WAN en uso; el balanceo avanzado, SLA y SD-WAN se reservan preferentemente para un futuro trabajo de Telemática.
+- **VPN de usuarios:** WireGuard permanece implementado y validado. Comparar documentalmente con OpenVPN en autenticación, revocación, gestión de usuarios y trazabilidad antes de decidir cualquier cambio. Una evaluación profunda de identidad, auditoría y seguridad VPN encaja mejor en Ciberseguridad.
+- **Impresión:** revisar P13 para demostrar que VLAN60 aísla los dispositivos sin imponer una asociación rígida impresora-departamento. Valorar acceso transversal controlado desde redes corporativas y bloqueo desde orígenes no autorizados, permitiendo contingencia operativa ante averías.
+- **VLSM:** no redireccionar el laboratorio. Añadir, si aporta claridad, un dimensionamiento teórico breve que demuestre cómo podrían ajustarse las subredes en producción.
+- **Nmap:** incorporar únicamente escaneos focalizados como verificación de exposición en pruebas de red; el escaneo de vulnerabilidades y pentesting quedan para Ciberseguridad.
+- **P18 cuantitativo:** medir, si resulta reproducible, tiempo de recuperación y/o paquetes perdidos durante failover/failback.
+- **Testbed y continuidad académica:** describir la infraestructura final como banco de pruebas y línea base funcional y segmentada reutilizable para investigación posterior. Evitar denominarla de antemano «línea base segura», ya que el TFG de Ciberseguridad deberá evaluar su postura de seguridad.
+- **RQ actuales:** no reformularlas automáticamente. En particular, conservar la RQ relativa a WIFI_CORP/WIFI_PUBLICA mientras P06, P14 y P15 formen parte del diseño experimental. P18 continúa como prueba complementaria de disponibilidad salvo decisión metodológica posterior.
+
