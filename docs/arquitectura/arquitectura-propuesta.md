@@ -12,7 +12,7 @@ La actuación se limita a una única sede municipal. Se reutilizan el cableado e
 
 Se sustituyen los switches actuales y los cuatro puntos de acceso inalámbrico. Se incorpora un firewall OPNsense como gateway de las VLAN y punto central de aplicación de reglas, alojado en un servidor/appliance x86 dedicado.
 
-No forman parte del alcance la implantación o migración completa de Active Directory, GPO, VPN, copias de seguridad, almacenamiento, interconexión multisede ni una adecuación completa al ENS.
+No forman parte del alcance la migración completa de Active Directory, GPO, copias de seguridad, almacenamiento, interconexión multisede ni una adecuación completa al ENS. El laboratorio sí incorpora WireGuard como servicio representativo de acceso remoto para validar una política de mínimo privilegio.
 
 ## 3. Componentes principales
 
@@ -37,7 +37,7 @@ El OPNsense se conecta a SW-CPD mediante un trunk 802.1Q y dispone de una interf
 
 ## 5. Segmentación
 
-Se definen nueve VLAN:
+Se definen diez VLAN:
 
 | VLAN | Nombre | Finalidad |
 | ---: | --- | --- |
@@ -49,7 +49,8 @@ Se definen nueve VLAN:
 | 60 | IMPRESORAS | Impresoras de red |
 | 70 | GESTION | Administración de infraestructura |
 | 80 | WIFI_CORP | Wi-Fi corporativa |
-| 90 | WIFI_INVITADOS | Wi-Fi de invitados |
+| 90 | WIFI_PUBLICA | Wi-Fi pública/invitados |
+| 100 | DMZ | Servicios publicados y aislados de las redes internas |
 
 La VLAN 30 contiene tanto Urbanismo como Informática. Los privilegios administrativos se conceden exclusivamente a PC-IT-01 (`192.168.30.10`) y PC-IT-02 (`192.168.30.11`) mediante el objeto `INFORMATICA_ADMIN` del firewall.
 
@@ -59,6 +60,7 @@ Los servicios de Active Directory, DNS y archivos ya existen antes de la moderni
 
 - SRV-DC01: `192.168.50.10`, AD DS y DNS.
 - SRV-FS01: `192.168.50.11`, SMB/Samba.
+- SRV-WEB01: `192.168.100.10`, Apache HTTP/HTTPS en DMZ.
 
 Su finalidad dentro del TFG es servir como recursos representativos para comprobar el funcionamiento de la segmentación y de las políticas del firewall. No se evalúa su implantación ni administración detallada.
 
@@ -67,11 +69,11 @@ Su finalidad dentro del TFG es servir como recursos representativos para comprob
 Los cuatro AP22 proporcionan dos redes diferenciadas:
 
 - WIFI_CORP, asociada a VLAN 80.
-- WIFI_INVITADOS, asociada a VLAN 90.
+- WIFI_PUBLICA, asociada a VLAN 90.
 
 Las interfaces de gestión de los AP pertenecen a VLAN 70. WIFI_CORP puede acceder a los recursos internos expresamente autorizados; WIFI_INVITADOS dispone únicamente de acceso a Internet y permanece aislada de las redes internas.
 
-El OPNsense proporciona DHCP únicamente a VLAN 80 y VLAN 90.
+El OPNsense proporciona DHCP únicamente a VLAN 80 y VLAN 90. VLAN100 utiliza direccionamiento estático para el servidor web representativo.
 
 ## 8. Control de comunicaciones
 
@@ -98,3 +100,10 @@ La arquitectura se considerará correctamente implementada cuando los flujos def
 ## 10. Evolución futura de ciberseguridad
 
 La arquitectura deja preparada una base sobre la que, en un proyecto posterior de Ciberseguridad, podrán incorporarse herramientas específicas de monitorización, detección, análisis de vulnerabilidades y centralización de eventos. Esa ampliación se mantiene expresamente fuera del alcance de este TFG. Las futuras reglas o integraciones de seguridad se diseñarán sobre OPNsense sin alterar los objetivos actuales de segmentación y validación.
+
+
+## 11. Acceso remoto y continuidad WAN
+
+El laboratorio incorpora WireGuard con red de túnel 10.10.100.0/24 para validar acceso remoto de mínimo privilegio. El cliente representativo puede alcanzar el servicio SMB autorizado de SRV-FS01, mientras se mantienen bloqueados los accesos probados a recursos internos no autorizados.
+
+También se implementa una segunda WAN de laboratorio. OPNsense utiliza un grupo de gateways con WAN principal en Tier 1 y WAN_BACKUP en Tier 2. Esta ampliación permite comprobar failover y failback sin modificar el objetivo central de segmentación.
