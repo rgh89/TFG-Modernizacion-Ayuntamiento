@@ -98,6 +98,7 @@ Como segunda opinión se han considerado pruebas adicionales. No se incorporará
 
 - **P12/P14/P16/P17 — Nmap selectivo:** una enumeración controlada de puertos desde orígenes representativos puede reforzar la evidencia de servicios expuestos frente a servicios bloqueados. No se plantea como pentesting, sino como verificación de la política de comunicaciones.
 - **P18 — tiempo de recuperación:** además del cambio de WAN e IP pública, registrar el tiempo aproximado desde la caída de WAN1 hasta la recuperación de conectividad por WAN_BACKUP y, si es reproducible, el failback.
+- **P18 — extensión opcional PBR:** sin modificar la arquitectura final, puede realizarse una demostración temporal en la que un flujo/origen de prueba use WAN_BACKUP mientras otro mantiene WAN1. Se verificaría la salida simultánea por ambos operadores y después se restauraría la configuración de referencia. Solo se ejecutará si aporta evidencia clara sin comprometer el cierre del TFG; no se considerará SD-WAN.
 - **Matriz origen-destino:** resumir varios PASS/BLOCK en una matriz final permite demostrar de forma compacta el comportamiento default-deny.
 - **HTTPS:** conservar evidencia de negociación/acceso HTTPS y explicar el certificado autofirmado; desplegar PKI queda fuera del alcance.
 - **Rendimiento/iperf3:** no se añade por defecto porque las RQ/H actuales no evalúan throughput ni latencia. Solo tendría sentido si se reformula explícitamente una pregunta de investigación.
