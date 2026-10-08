@@ -23,7 +23,8 @@ Las VLAN se transportarán entre los switches mediante enlaces troncales IEEE 80
 | 60 | IMPRESORAS | Impresoras conectadas a la red |
 | 70 | GESTION | Gestión de switches, puntos de acceso, firewall y demás infraestructura |
 | 80 | WIFI_CORP | Dispositivos conectados a la red Wi-Fi corporativa |
-| 90 | WIFI_INVITADOS | Visitantes y dispositivos no corporativos |
+| 90 | WIFI_PUBLICA | Visitantes y dispositivos no corporativos |
+| 100 | DMZ | Servicio web publicado y separado de las redes internas |
 
 ## 3. Segmentación por plantas
 
@@ -39,9 +40,9 @@ Policía Local dispondrá de una VLAN independiente, aunque forme parte de la mi
 
 La VLAN SERVIDORES estará destinada a los servidores y recursos internos utilizados durante el proyecto.
 
-Los equipos de usuario no dispondrán de acceso general e indiscriminado a este segmento. Las comunicaciones permitidas desde las distintas VLAN se establecerán posteriormente en la matriz de comunicaciones.
+Los equipos de usuario no dispondrán de acceso general e indiscriminado a este segmento. Las comunicaciones permitidas desde las distintas VLAN se establecen posteriormente en la matriz de comunicaciones.
 
-En el laboratorio se reproducirán dos servicios preexistentes: SRV-DC01 (Active Directory y DNS) y SRV-FS01 (SMB/Samba), ambos en la VLAN 50. Se utilizarán como recursos representativos para comprobar los accesos autorizados y los bloqueos definidos.
+En el laboratorio se reproducen dos servicios corporativos auxiliares: SRV-DC01 (Active Directory y DNS) y SRV-FS01 (SMB/Samba), ambos en la VLAN 50. Además, SRV-WEB01 (192.168.100.10) se ubica en VLAN100 DMZ para validar publicación HTTP/HTTPS y aislamiento. Se utilizarán como recursos representativos para comprobar los accesos autorizados y los bloqueos definidos.
 
 ## 5. VLAN de impresoras
 
@@ -67,7 +68,7 @@ La VLAN WIFI_CORP estará destinada a dispositivos corporativos autorizados. Pod
 
 ### Wi-Fi de invitados
 
-La VLAN WIFI_INVITADOS estará destinada a visitantes y dispositivos no corporativos. Su finalidad será proporcionar acceso a Internet manteniendo el aislamiento respecto de los recursos internos del ayuntamiento.
+La VLAN WIFI_PUBLICA estará destinada a visitantes y dispositivos no corporativos. Su finalidad será proporcionar acceso a Internet manteniendo el aislamiento respecto de los recursos internos del ayuntamiento.
 
 ## 8. Distribución física y switching
 
@@ -75,7 +76,7 @@ La infraestructura dispondrá de cuatro switches gestionables: un switch princip
 
 Los enlaces entre el switch del CPD y los switches de acceso se configurarán como trunks IEEE 802.1Q y transportarán únicamente las VLAN necesarias en cada planta. De este modo, la pertenencia de un dispositivo a una VLAN dependerá de la configuración lógica de su puerto o acceso y no exclusivamente del switch al que esté conectado.
 
-Como ejemplo, en la segunda planta podrán coexistir en un mismo switch puestos de Urbanismo e Informática pertenecientes a PLANTA_2, una impresora perteneciente a IMPRESORAS y un punto de acceso que transporte las redes WIFI_CORP y WIFI_INVITADOS.
+Como ejemplo, en la segunda planta podrán coexistir en un mismo switch puestos de Urbanismo e Informática pertenecientes a PLANTA_2, una impresora perteneciente a IMPRESORAS y un punto de acceso que transporte las redes WIFI_CORP y WIFI_PUBLICA.
 
 La asignación de VLAN a cada enlace troncal y a los principales tipos de puerto se documenta en `topologia-fisica.md`.
 
@@ -83,7 +84,7 @@ La asignación de VLAN a cada enlace troncal y a los principales tipos de puerto
 
 La segmentación mediante VLAN proporciona separación lógica, pero las comunicaciones entre los diferentes segmentos serán controladas por el firewall.
 
-Antes de configurar sus políticas se elaborará una matriz de comunicaciones permitidas y restringidas. Para cada flujo relevante se establecerán el segmento de origen, el segmento de destino y el comportamiento esperado.
+La política se deriva de una matriz de comunicaciones permitidas y restringidas. Para cada flujo relevante se establecerán el segmento de origen, el segmento de destino y el comportamiento esperado.
 
 Esta matriz constituirá la referencia tanto para configurar las políticas del firewall como para diseñar posteriormente las pruebas experimentales del proyecto.
 
