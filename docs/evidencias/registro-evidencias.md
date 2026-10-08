@@ -45,15 +45,24 @@ Las pruebas finales P01-P19 deberán enlazarse con estas evidencias. No se usar�
 | EV-29 | VLAN100 DMZ y SRV-WEB01 192.168.100.10 | Validación técnica realizada; captura final pendiente | DMZ |
 | EV-30 | DMZ → VLAN50/VLAN70 bloqueado | Validado funcionalmente; log/captura final pendiente | Aislamiento |
 | EV-31 | PC-IT → SRV-WEB01 HTTP/SSH | Validado funcionalmente | Administración/DMZ |
-| EV-32 | WireGuard wg0, VPN_REMOTA y PC-VPN-01 | Configurado; prueba funcional pendiente | VPN |
-| EV-33 | Política VPN: SMB FS01 permitido y resto IP_VLAN bloqueado | Configurada; prueba funcional pendiente | Mínimo privilegio |
+| EV-32 | WireGuard wg0, VPN_REMOTA y PC-VPN-01 | Validado: handshake y transferencia bidireccional | VPN |
+| EV-33 | Política VPN: SMB FS01 permitido y resto IP_VLAN bloqueado | Validado: SMB a FS01 permitido; gestión y DC bloqueados | Mínimo privilegio |
 | EV-34 | WAN_BACKUP 10.99.28.218/24 con salida a Internet | Validada | Disponibilidad |
 | EV-35 | WAN1 caída: Tier 1 caído y Tier 2 activo | Obtenida en sesión; incorporar captura al repositorio cuando se disponga del archivo | Failover |
 | EV-36 | Cambio de IP pública 2.155.114.153 → 31.4.242.104 durante failover | Validado | Failover |
 | EV-37 | Recuperación de WAN1 y ambos tiers activos | Obtenida en sesión; incorporar captura al repositorio cuando se disponga del archivo | Failback |
 | EV-38 | Retorno de IP pública a 2.155.114.153 | Validado | Failback |
 | EV-39 | Incidencia RPC dinámico AD y rango 49152:65535 | Validación funcional realizada | AD/Firewall |
-| EV-40 | Incidencia DNS Unbound en DMZ | Pendiente de resolución/cierre | DNS/DMZ |
+| EV-40 | Incidencia DNS Unbound en DMZ | Resuelta: Query Forwarding y resolución desde SRV-WEB01 validados | DNS/DMZ |
+| EV-41 | WireGuard: handshake y bytes recibidos/enviados | Validado en cliente | VPN |
+| EV-42 | PC-VPN → SRV-FS01 TCP/445 | Validado: conexión TCP positiva | VPN/SMB |
+| EV-43 | PC-VPN → SW-CPD VLAN70 TCP/443 | Validado: conexión rechazada/no disponible | Aislamiento VPN |
+| EV-44 | PC-VPN → SRV-DC01 TCP/445 | Validado: conexión rechazada/no disponible | Mínimo privilegio |
+| EV-45 | PC-VPN → Internet con túnel activo | Validado mediante respuesta ICMP a 8.8.8.8 | VPN/Internet |
+| EV-46 | Corrección del gateway de SRV-FS01 a 192.168.50.1 | Validado por recuperación de SMB desde VPN | Routing |
+| EV-47 | Unbound escucha en 192.168.100.1:53 UDP/TCP | Validado con sockstat | DNS/DMZ |
+| EV-48 | Unbound antes/después de Query Forwarding | Validado: SERVFAIL a NOERROR | DNS/DMZ |
+| EV-49 | SRV-WEB01 resuelve google.com mediante 192.168.100.1 | Validado con getent hosts | DNS/DMZ |
 
 ### Wireshark
 
