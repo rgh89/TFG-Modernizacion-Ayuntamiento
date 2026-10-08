@@ -10,7 +10,7 @@ Documento preparado para retomar el proyecto cuando comience formalmente el TFG.
 - [ ] Guardar configuración de switches.
 - [ ] Exportar/inventariar configuración relevante de AD/DNS.
 - [ ] Guardar configuración Samba y permisos.
-- [ ] Exportar inventario NetBox si está disponible.
+- [ ] Implantar NetBox/IPAM solo si queda justificado por el inventario de activos y la metodología.
 - [ ] Registrar versiones exactas de software.
 - [ ] Verificar que no hay secretos ni datos reales en Git.
 
@@ -34,10 +34,10 @@ Documento preparado para retomar el proyecto cuando comience formalmente el TFG.
 - [ ] Plan de tratamiento.
 
 ## Implementación candidata
-- [ ] DMZ.
-- [ ] Servidor web municipal ficticio.
-- [ ] HTTPS/TLS.
-- [ ] Reglas WAN ↔ DMZ ↔ LAN.
+- [ ] Auditar y endurecer la DMZ heredada.
+- [ ] Revisar SRV-WEB01 y HTTPS/TLS.
+- [ ] Revisar reglas WAN/DMZ/LAN y exposición efectiva.
+- [ ] Evaluar WireGuard y doble WAN desde la perspectiva de seguridad.
 - [ ] Hardening Windows/AD.
 - [ ] Hardening Debian/Samba.
 - [ ] Hardening OPNsense/red.
