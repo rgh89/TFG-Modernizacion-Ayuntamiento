@@ -48,3 +48,33 @@ Memoria Word definitiva
 ```
 
 La finalidad es mantener alineados el trabajo técnico y la metodología de investigación exigida para la tipología B, evitando convertir la memoria en una simple descripción de infraestructura.
+
+
+## Estado de revisión — 08/10/2026
+
+La estructura canónica de la memoria es la numerada 00-13 descrita en este README. Existen archivos históricos con numeración duplicada (`02-preguntas-investigacion-hipotesis.md`, `03-metodologia.md`, `05-discusion.md`, `07-conclusiones-trabajo-futuro.md`, `08-referencias.md` y `09-declaracion-ia.md`) que deben considerarse borradores anteriores y no capítulos canónicos.
+
+### Estado por capítulo
+
+- 00 Resumen/Abstract: base válida; completar al final con resultados reales.
+- 01 Introducción: base sólida y alineada con investigación aplicada.
+- 02 Estado del arte: pendiente de desarrollo bibliográfico; es el mayor vacío actual.
+- 03 RQ/H/objetivos: estructura válida; cerrar trazabilidad después de P01-P19.
+- 04 Metodología: suficientemente desarrollada para iniciar la campaña experimental.
+- 05 Diseño: actualizado con VLAN100 DMZ, WireGuard y doble WAN.
+- 06 Implementación: actualizado al estado funcional final del laboratorio.
+- 07 Experimentos/resultados: contiene validaciones previas; completar sistemáticamente con P01-P19.
+- 08 Discusión: no cerrar hasta disponer de los resultados P01-P19.
+- 09 Reproducibilidad: base válida; completar dataset/artefactos finales.
+- 10 Conclusiones: no cerrar antes del contraste de H1-H3.
+- 11 Referencias: pendiente de poblar en paralelo al desarrollo del estado del arte.
+- 12 Declaración IA: revisar contra la normativa/plantilla final de Mundae antes de entrega.
+- 13 Anexos: completar con matriz, plan P01-P19, configuraciones y evidencias finales.
+
+### Prioridades
+
+1. Ejecutar P01-P19 y recoger evidencias normalizadas.
+2. Desarrollar capítulo 2 con bibliografía realmente consultada.
+3. Poblar referencias conforme se redacta el marco tecnológico.
+4. Completar capítulo 7 prueba a prueba.
+5. Redactar discusión y conclusiones solo cuando exista evidencia suficiente.
