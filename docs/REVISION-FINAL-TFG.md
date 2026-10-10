@@ -59,7 +59,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P03 trunk OPNsense-SW-CPD: configuración, enlace UP y tags/parent em2 evidenciados.
 - [x] P04 trunks a plantas: extremos PB/P1/P2 verificados UP, 1 Gb/s y VLAN permitidas coherentes.
 - [ ] P05 gestión VLAN70.
-- [ ] P05 gestión VLAN70: validar PC-IT autorizado y clientes representativos de VLAN10/20/30 bloqueados; crear PC-URBANISMO en P2/VLAN30 si se mantiene esta decisión.
+- [x] P05 gestión VLAN70: PC-IT 192.168.30.10 autorizado a administrar SW-CPD 192.168.70.10 por HTTPS; PC-Intervención 192.168.20.10 y PC-Urbanismo 192.168.30.20 verificados como orígenes no autorizados. Evidencias negativas definitivas pendientes de sustituir por capturas con ping directo a 192.168.70.10 (el usuario está renovando esas imágenes).
 - [ ] P06 DHCP WiFi.
 - [ ] P07 AD/DNS.
 - [ ] P08 Debian integrado en AD.
@@ -86,6 +86,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Guardar interfaces/VLAN, aliases, reglas representativas, gateways/WAN_FAILOVER, WireGuard y DNS cuando sean evidencia.
 - [x] Guardar VLAN/trunks y configuración relevante de Aruba para P01-P04.
 - [ ] Conservar nombres de evidencias P01-P04 y revisar selección final evitando duplicados.
+- [ ] P05: conservar `P05_EV01_configuracion_pcit.png` y `P05_EV02_acceso_gestion_sw-cpd.png`; sustituir las dos capturas negativas provisionales por las nuevas realizadas contra 192.168.70.10 y registrar sus nombres definitivos sin inventarlos.
 - [ ] Incorporar capturas PC-IT→DC01 como candidata P07 tras asignar EV correcto.
 - [ ] No considerar incidencia el timeout producido porque DC01 estaba apagado.
 - [ ] Evitar capturas redundantes.
