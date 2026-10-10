@@ -1,1 +1,7 @@
 ID,RQ,Hipotesis,origen,destino,resultado_esperado,resultado_observado,cumplimiento,evidencia
+P01,RQ1,H1,PC-IT/infraestructura,OPNsense y switches,"Topología operativa y gestión alcanzable","Conectividad de gestión validada; GUI OPNsense y LLDP SW-CPD coherentes",PASS,"P01 evidencias de conectividad/GUI/LLDP"
+P02,RQ1,H1,SW-CPD/OPNsense,VLAN10-100,"VLAN previstas desplegadas","VLAN10-100 y asignaciones estructurales verificadas",PASS,"P02 evidencias VLAN SW-CPD/plantas/OPNsense"
+P03,RQ1,H1,OPNsense,SW-CPD,"Trunk 802.1Q operativo","1/1/1 UP a 1 Gb/s; VLAN permitidas y tags sobre em2 verificados",PASS,"P03 evidencias trunk y parent VLAN"
+P04,RQ1,H1,SW-CPD,SW-PB/SW-P1/SW-P2,"Trunks de planta operativos","Tres trunks UP a 1 Gb/s con VLAN permitidas coherentes",PASS,"P04 evidencias trunks PB/P1/P2"
+P05,RQ1/RQ2,H1/H2,PC-IT/Intervención/Urbanismo,SW-CPD 192.168.70.10,"Administración autorizada y usuarios normales bloqueados","PC-IT 192.168.30.10 accede por HTTPS; 192.168.20.10 y 192.168.30.20 obtienen 100% pérdida ICMP",PASS,"P05_EV01; P05_EV02; P05_EV03_01; P05_EV03_02"
+P06,RQ3,H3,PC-WIFI-CORPORATIVO/PC-WIFI-PUBLICO,Kea DHCP VLAN80/VLAN90,"Asignación DHCP correcta en ambas WLAN","192.168.80.50/24 y 192.168.90.50/24; gateway/DHCP/DNS .80.1/.90.1; leases dynamic assigned confirmados en Kea",PASS,"P06_EV01; P06_EV03; P06_EV05"
