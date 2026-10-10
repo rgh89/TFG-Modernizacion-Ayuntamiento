@@ -54,11 +54,12 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Diagramas: distinguir trunks/accesos y equipos reales de iconos conceptuales.
 
 ## 5. Campaña P01-P19
-- [ ] P01 topología/inventario.
-- [ ] P02 VLAN.
-- [ ] P03 trunk OPNsense-SW-CPD.
-- [ ] P04 trunks a plantas.
+- [x] P01 topología/inventario: conectividad de gestión, GUI OPNsense y LLDP SW-CPD evidenciados.
+- [x] P02 VLAN: VLAN10-100, VLAN por planta, trunks de distribución e interfaces OPNsense evidenciados.
+- [x] P03 trunk OPNsense-SW-CPD: configuración, enlace UP y tags/parent em2 evidenciados.
+- [x] P04 trunks a plantas: extremos PB/P1/P2 verificados UP, 1 Gb/s y VLAN permitidas coherentes.
 - [ ] P05 gestión VLAN70.
+- [ ] P05 gestión VLAN70: validar PC-IT autorizado y clientes representativos de VLAN10/20/30 bloqueados; crear PC-URBANISMO en P2/VLAN30 si se mantiene esta decisión.
 - [ ] P06 DHCP WiFi.
 - [ ] P07 AD/DNS.
 - [ ] P08 Debian integrado en AD.
@@ -80,9 +81,11 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] No añadir iperf3 sin una pregunta/métrica de rendimiento.
 
 ## 6. Evidencias
+- [ ] Documentar INC01: segmento VMware de impresoras compartido conectaba PB/P1/P2, STP estaba disabled, LLDP permitió localizar la conectividad L2 no prevista; se corrigió separando los segmentos de impresora por planta y se verificó que cada switch de planta ve únicamente su trunk hacia SW-CPD. No presentar la activación de STP como corrección realizada si no se implementa.
 - [ ] Revisar registro maestro antes de asignar nuevos EV.
 - [ ] Guardar interfaces/VLAN, aliases, reglas representativas, gateways/WAN_FAILOVER, WireGuard y DNS cuando sean evidencia.
-- [ ] Guardar VLAN/trunks y configuración relevante de Aruba.
+- [x] Guardar VLAN/trunks y configuración relevante de Aruba para P01-P04.
+- [ ] Conservar nombres de evidencias P01-P04 y revisar selección final evitando duplicados.
 - [ ] Incorporar capturas PC-IT→DC01 como candidata P07 tras asignar EV correcto.
 - [ ] No considerar incidencia el timeout producido porque DC01 estaba apagado.
 - [ ] Evitar capturas redundantes.
@@ -123,6 +126,9 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Registrar commit/release final usado para la entrega.
 
 ## 9. VM, Drive y conservación
+- [ ] Cuando la topología quede estable, crear bloque de evidencias VMW: inventario de VM, adaptadores de OPNsense, adaptadores/segmentos SW-CPD/PB/P1/P2, clientes/servidores representativos y LAN Segments/VMnet.
+- [ ] Crear tabla maestra VM -> vNIC -> VMnet/LAN Segment -> puerto/conexión -> VLAN/red -> IP -> función.
+- [ ] Documentar explícitamente los segmentos independientes IMPRESORA_PB, IMPRESORA_P1 e IMPRESORA_P2 aunque todos pertenezcan a VLAN60.
 - [ ] Preparar copia completa de las VM del estado final.
 - [ ] Crear snapshot final como apoyo, no como sustituto de la copia completa.
 - [ ] Controlar caducidad aproximada de Windows Server: 31/03/2027.
@@ -151,6 +157,13 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Llevar configuraciones/tablas extensas a anexos y citarlos desde el texto.
 
 ## 12. Control de alcance
+- [ ] Documentar SRV-DC01: Windows Server 2022, 192.168.50.10, VLAN50, dominio aytoriesgosa.local, roles AD DS/DNS realmente instalados, OU/usuarios/grupos representativos, equipos unidos al dominio y GPO solo si están implementadas y probadas.
+- [ ] Crear evidencias de implementación AD separadas de P07: estructura AD Users and Computers, DNS y GPO únicamente si aporta evidencia real; P07 queda para validación funcional AD/DNS.
+- [ ] Documentar integración FS01/Samba con dominio y permisos reales; relacionarla después con P08-P10.
+- [ ] Incluir como supuesto de contexto una aplicación externa de gestión administrativa alojada por un proveedor y accesible por HTTPS; su infraestructura queda fuera del laboratorio.
+- [ ] No implementar por ahora otra empresa/servidor ni VPN site-to-site solo para representar el software de gestión; reservar comunicaciones multi-sede/proveedor para Telemática salvo cambio justificado de alcance.
+- [ ] Zabbix: reservar principalmente para TFG de Ciberseguridad; en Informática, como posible línea futura.
+- [ ] Wireshark: usar en Informática solo en pruebas donde aporte evidencia adicional clara (p. ej. WireGuard/DNS/SMB), no de forma indiscriminada; reservar análisis más profundo para Ciberseguridad.
 - [ ] No añadir HA/CARP, segundo firewall, segundo DC, PKI, SIEM, IDS/IPS, hardening sistemático o pentesting amplio sin cambio explícito de alcance.
 - [ ] Reservar MAGERIT, ENS detallado, pentesting, SIEM/IDS, 802.1X/RADIUS, PKI y análisis de riesgo para Ciberseguridad.
 - [ ] Reservar PBR avanzado, SD-WAN y rendimiento profundo para Telemática/futuro.
