@@ -63,8 +63,8 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 - P02: `P02_EV-02_vlan-sw-cpd`.
 - P03: `P03_EV-03_trunk-fw-swcpd`.
 - P04: `P04_EV-04_trunks-plantas`.
-- P05: `P05_EV-05_gestion-vlan70`.
-- P06: `P06_EV-06_dhcp-wifi-corp`, `P06_EV-07_dhcp-wifi-publica`.
+- P05: evidencias finales `P05_EV01_configuracion_pcit.png`, `P05_EV02_acceso_gestion_sw-cpd.png`, `P05_EV03_bloqueo_acceso_gestion_desde_usuario_01.png` y `P05_EV03_bloqueo_acceso_gestion_desde_usuario_02.png`.
+- P06: evidencias finales principales `P06_EV01_dhcp_wifi_corporativa.png`, `P06_EV03_dhcp_wifi_publica.png` y `P06_EV05_leases_dhcp_opnsense.png`; `P06_EV02_gateway_wifi_corporativa.png` y `P06_EV04_gateway_wifi_publica.png` se conservan como observación complementaria de ICMP bloqueado.
 - P07: `P07_EV-08_ad`, `P07_EV-09_dns`.
 - P08: `P08_EV-10_union-dominio`, `P08_EV-11_usuario-grupo-ad`.
 - P09: `P09_EV-13_samba-autorizado`.
@@ -82,6 +82,13 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 ## Wireshark
 
 Usarlo solo donde aporte evidencia adicional: una captura representativa de trunk/802.1Q si resulta viable, HTTP frente a HTTPS, WireGuard cifrado y opcionalmente failover. Guardar PCAPNG junto a la prueba correspondiente. Evitar datos sensibles.
+
+## Estado de la campaña formal
+
+- P01-P04: cerradas y superadas con evidencia de topología, VLAN y trunks.
+- P05: cerrada y superada; PC-IT autorizado a SW-CPD 192.168.70.10 y clientes Intervención/Urbanismo bloqueados.
+- P06: cerrada y superada; DHCP de VLAN80/VLAN90 correlacionado entre clientes y leases de Kea.
+- P07-P19: pendientes de cierre formal.
 
 ## Resultados ya validados durante la implementación
 
