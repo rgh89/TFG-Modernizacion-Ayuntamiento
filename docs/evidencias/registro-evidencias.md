@@ -8,9 +8,9 @@
 | EV-02 | VLAN creadas en SW-CPD | Pendiente captura final | Segmentación |
 | EV-03 | Trunk OPNsense ↔ SW-CPD | Pendiente captura final | 802.1Q |
 | EV-04 | Trunks SW-CPD ↔ plantas | Pendiente captura final | Switching |
-| EV-05 | VLAN70 gestión | Validación técnica realizada; evidencia final pendiente | Gestión |
-| EV-06 | DHCP WIFI_CORP | Validado; evidencia final pendiente | Servicios |
-| EV-07 | DHCP WIFI_PUBLICA | Validado; evidencia final pendiente | Servicios |
+| EV-05 | VLAN70 gestión | Obtenida: PC-IT autorizado a SW-CPD; Intervención y Urbanismo bloqueados hacia 192.168.70.10 | Gestión |
+| EV-06 | DHCP WIFI_CORP | Obtenida: cliente 192.168.80.50/24 por DHCP y lease dinámico confirmado en Kea | Servicios |
+| EV-07 | DHCP WIFI_PUBLICA | Obtenida: cliente 192.168.90.50/24 por DHCP y lease dinámico confirmado en Kea | Servicios |
 | EV-08 | AD/DNS SRV-DC01 | Validado; evidencia final pendiente | Servicios |
 | EV-09 | DNS directo/inverso | Validado; evidencia final pendiente | DNS |
 | EV-10 | Debian unido al dominio | Validado; evidencia final pendiente | Integración |
@@ -80,3 +80,10 @@ Wireshark se utilizará como herramienta de validación en un subconjunto repres
 | EV-54 | Floating Rule de acceso web desde redes corporativas a SRV-WEB01 | Validada | Política DMZ |
 
 La guía de ejecución, nombres de archivo y ubicación de cada evidencia se mantiene en `docs/evidencias/plan-demostraciones-P01-P19.md`.
+
+
+## Incidencias con valor documental
+
+| ID | Incidencia | Estado | Evidencia/uso |
+|---|---|---|---|
+| INC-01 | Bucle L2 por LAN Segment compartido entre interfaces de impresora de SW-PB/SW-P1/SW-P2; STP estaba deshabilitado y LLDP reveló vecinos cruzados no previstos | Corregida separando IMPRESORA_PB, IMPRESORA_P1 e IMPRESORA_P2; topología LLDP normalizada | Documentar síntoma, diagnóstico, corrección y validación; no presentar STP como corrección aplicada |
