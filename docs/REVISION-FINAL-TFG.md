@@ -58,9 +58,8 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P02 VLAN: VLAN10-100, VLAN por planta, trunks de distribución e interfaces OPNsense evidenciados.
 - [x] P03 trunk OPNsense-SW-CPD: configuración, enlace UP y tags/parent em2 evidenciados.
 - [x] P04 trunks a plantas: extremos PB/P1/P2 verificados UP, 1 Gb/s y VLAN permitidas coherentes.
-- [ ] P05 gestión VLAN70.
 - [x] P05 gestión VLAN70: PC-IT 192.168.30.10 autorizado a administrar SW-CPD 192.168.70.10 por HTTPS; PC-Intervención 192.168.20.10 y PC-Urbanismo 192.168.30.20 verificados como orígenes no autorizados. Evidencias negativas definitivas obtenidas con ping directo a SW-CPD 192.168.70.10: PC-Intervención 192.168.20.10 y PC-Urbanismo 192.168.30.20, ambos con 4/4 timeouts (100 % pérdida).
-- [ ] P06 DHCP WiFi.
+- [x] P06 DHCP WiFi: WIFI_CORP recibió 192.168.80.50/24 y WIFI_PUBLICA 192.168.90.50/24 mediante Kea; gateway/DHCP/DNS .80.1 y .90.1 respectivamente. Leases dinámicos confirmados en OPNsense. ICMP a los gateways no respondió y se conserva como observación complementaria, no como criterio de fallo de DHCP.
 - [ ] P07 AD/DNS.
 - [ ] P08 Debian integrado en AD.
 - [ ] P09 Samba autorizado.
@@ -87,6 +86,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] Guardar VLAN/trunks y configuración relevante de Aruba para P01-P04.
 - [ ] Conservar nombres de evidencias P01-P04 y revisar selección final evitando duplicados.
 - [x] P05: evidencias definitivas: `P05_EV01_configuracion_pcit.png`; `P05_EV02_acceso_gestion_sw-cpd.png`; `P05_EV03_bloqueo_acceso_gestion_desde_usuario_01.png` (Intervención VLAN20 -> 192.168.70.10 bloqueado); `P05_EV03_bloqueo_acceso_gestion_desde_usuario_02.png` (Urbanismo VLAN30 -> 192.168.70.10 bloqueado).
+- [x] P06: `P06_EV01_dhcp_wifi_corporativa.png` (192.168.80.50); `P06_EV03_dhcp_wifi_publica.png` (192.168.90.50); `P06_EV05_leases_dhcp_opnsense.png` (Kea confirma ambas concesiones dinámicas). Conservar `P06_EV02_gateway_wifi_corporativa.png` y `P06_EV04_gateway_wifi_publica.png` como observación complementaria de ICMP bloqueado, no como fallo de P06.
 - [ ] Incorporar capturas PC-IT→DC01 como candidata P07 tras asignar EV correcto.
 - [ ] No considerar incidencia el timeout producido porque DC01 estaba apagado.
 - [ ] Evitar capturas redundantes.
