@@ -33,3 +33,17 @@ La versión inicial de este archivo contenía una numeración P01-P19 anterior a
 | P19 | Persistencia y reproducibilidad |
 
 Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, procedimiento, resultado esperado, resultado observado, cumplimiento y evidencia.
+
+
+## Estado de ejecución a 2026-10-11
+
+P01-P13 se encuentran cerradas con resultado PASS. P14-P19 permanecen pendientes.
+
+Para P07-P13 se consolidaron los siguientes criterios:
+- P07 usa DNS/SRV, puertos funcionales de AD y localización del DC; ICMP no es requisito.
+- P08 exige integración real de SRV-FS01 con AD, no solo conectividad.
+- P09/P10 separan acceso de red SMB de autorización del recurso.
+- P11/P12 comparan origen administrativo autorizado frente a origen no autorizado; PC-IT y PC-Urbanismo comparten VLAN30, por lo que la diferencia observada no depende únicamente de la VLAN.
+- P13 valida el servicio de impresión de extremo a extremo: PC-IT (VLAN30) → IPP/TCP 631 → PRN-01 (VLAN60) → CUPS/CUPS-PDF. La cola `PDF` procesó un trabajo de `informatica.TFG` y generó el PDF correspondiente. TCP/9100 no se usa porque PRN-01 no tiene servicio escuchando en ese puerto.
+
+Los resultados observados y las referencias de evidencia se mantienen en `docs/pruebas/resultados.csv` y `docs/evidencias/registro-evidencias.md`.
