@@ -11,24 +11,24 @@
 | EV-05 | VLAN70 gestión | Obtenida: PC-IT autorizado a SW-CPD; Intervención y Urbanismo bloqueados hacia 192.168.70.10 | Gestión |
 | EV-06 | DHCP WIFI_CORP | Obtenida: cliente 192.168.80.50/24 por DHCP y lease dinámico confirmado en Kea | Servicios |
 | EV-07 | DHCP WIFI_PUBLICA | Obtenida: cliente 192.168.90.50/24 por DHCP y lease dinámico confirmado en Kea | Servicios |
-| EV-08 | AD/DNS SRV-DC01 | Validado; evidencia final pendiente | Servicios |
-| EV-09 | DNS directo/inverso | Validado; evidencia final pendiente | DNS |
-| EV-10 | Debian unido al dominio | Validado; evidencia final pendiente | Integración |
-| EV-11 | Resolución usuario/grupo AD en Debian | Validado; evidencia final pendiente | Identidad |
-| EV-12 | Permisos de carpetas Linux | Configurados; evidencia final pendiente | Autorización |
-| EV-13 | Samba permitido para usuario autorizado | Pendiente | Autorización |
-| EV-14 | Samba denegado para usuario no autorizado | Pendiente | Autorización |
-| EV-15 | Escritura y herencia de grupo Samba | Pendiente | Autorización |
-| EV-16 | PC-IT → SSH SRV-FS01 | Pendiente cierre | Administración |
-| EV-17 | Origen no autorizado → SSH SRV-FS01 bloqueado | Pendiente | Firewall |
-| EV-18 | PC-IT → RDP/RSAT SRV-DC01 | Pendiente | Administración |
-| EV-19 | Usuario normal → GESTION bloqueado | Pendiente | Firewall |
+| EV-08 | AD/DNS SRV-DC01 | Obtenida en P07: DNS/SRV y localización funcional del DC | Servicios |
+| EV-09 | DNS y servicios AD | Obtenida en P07: resolución del dominio/SRV y TCP 53/88/389/445 | DNS/AD |
+| EV-10 | Debian unido al dominio | Obtenida en P08: `net ads testjoin` OK, winbind/smbd activos | Integración |
+| EV-11 | Resolución usuario/grupo AD en Debian | Obtenida en P08 mediante wbinfo/getent | Identidad |
+| EV-12 | Permisos de carpetas Linux/Samba | Configuración observada mediante `testparm -s`; validación funcional en P09/P10 | Autorización |
+| EV-13 | Samba permitido para usuario autorizado | Obtenida en P09: Policía accede, escribe y lee | Autorización |
+| EV-14 | Samba denegado para usuario no autorizado | Obtenida en P10: Intervención alcanza 445 pero recibe acceso denegado | Autorización |
+| EV-15 | Escritura/lectura Samba autorizada | Obtenida en P09 con fichero de prueba | Autorización |
+| EV-16 | PC-IT → SSH SRV-FS01 | Obtenida en P11 | Administración |
+| EV-17 | Origen no autorizado → SSH SRV-FS01 bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
+| EV-18 | Administración autorizada de infraestructura/servidores | Obtenida en P11; no se fuerza RDP/RSAT como requisito adicional | Administración |
+| EV-19 | Usuario normal → GESTION bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
 | EV-20 | WIFI_PUBLICA → redes internas bloqueado | Validado; evidencia final pendiente | Aislamiento |
 | EV-21 | WIFI_PUBLICA → Internet permitido | Validado; evidencia final pendiente | Aislamiento |
 | EV-22 | WIFI_CORP → DNS/SMB/impresión permitido | Pendiente final | Política |
-| EV-23 | VLAN de usuario → impresora permitida | Validado; evidencia final pendiente | Impresión |
-| EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Pendiente | Default-deny |
-| EV-25 | Log OPNsense de permiso/bloqueo | Pendiente | Trazabilidad |
+| EV-23 | VLAN de usuario → impresora permitida | Obtenida en P13: PC-IT → PRN-01 por IPP/TCP 631 y trabajo procesado | Impresión |
+| EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Obtenida en P12 para accesos administrativos desde Urbanismo | Default-deny |
+| EV-25 | Log OPNsense de permiso/bloqueo | Parcial: logs observados durante P13; seleccionar captura final solo si aporta trazabilidad adicional | Trazabilidad |
 | EV-26 | Persistencia tras reinicio | Pendiente | Reproducibilidad |
 | EV-27 | Inventario NetBox | Fuera de alcance del TFG de Informática; reservado como posible mejora/TFG de Ciberseguridad | Documentación |
 | EV-28 | Diagrama Packet Tracer coherente con diseño | Pendiente | Reproducibilidad |
@@ -87,3 +87,14 @@ La guía de ejecución, nombres de archivo y ubicación de cada evidencia se man
 | ID | Incidencia | Estado | Evidencia/uso |
 |---|---|---|---|
 | INC-01 | Bucle L2 por LAN Segment compartido entre interfaces de impresora de SW-PB/SW-P1/SW-P2; STP estaba deshabilitado y LLDP reveló vecinos cruzados no previstos | Corregida separando IMPRESORA_PB, IMPRESORA_P1 e IMPRESORA_P2; topología LLDP normalizada | Documentar síntoma, diagnóstico, corrección y validación; no presentar STP como corrección aplicada |
+
+
+## Evidencias formales P07-P13
+
+- **P07:** configuración DNS de PC-POL-01, resolución del dominio y SRV LDAP, identidad de dominio, TCP 53/88/389/445 y `nltest /dsgetdc`. El ICMP bloqueado hacia DC01 no se usa como evidencia positiva.
+- **P08:** `net ads testjoin` = `Join is OK`; winbind/smbd activos; `wbinfo --ping-dc`, usuarios/grupos, `getent` y `net ads info` confirman integración de SRV-FS01 con AYTORIESGOSA.LOCAL.
+- **P09:** configuración Samba ADS y acceso de `aytoriesgosa\\policia.tfg` a `\\192.168.50.11\\Policia`, con creación y lectura del fichero de prueba.
+- **P10:** `aytoriesgosa\\intervencion.tfg` mantiene TCP/445 hacia FS01, pero obtiene acceso denegado al recurso `Policia` y al fichero de P09.
+- **P11:** PC-IT 192.168.30.10 valida administración autorizada: OPNsense TCP/80, SW-CPD TCP/443, FS01 SSH/SMB y WEB01 SSH/HTTPS; SSH funcional a FS01 y WEB01.
+- **P12:** PC-Urbanismo 192.168.30.20, en la misma VLAN30 que PC-IT, no alcanza los servicios administrativos probados (OPNsense 80, SW-CPD 443, FS01 22, WEB01 22), pero sí FS01 TCP/445. Demuestra autorización por origen/servicio y no por mera pertenencia a VLAN30.
+- **P13:** `P13_EV01_identidad_pcit.png`; `P13_EV01_prn01_cups_servicio_impresion.png`; `P13_EV02_conectividad_pcit_prn01_ipp.png`; `P13_EV03a_impresora_instalada_pcit.png`; `P13_EV03b_acceso_cups_desde_pcit.png`; `P13_EV04_trabajo_pcit_procesado_prn01.png`. PRN-01 es Debian 192.168.60.10/VLAN60, CUPS escucha en TCP/631 y publica la cola `PDF` mediante CUPS-PDF. PC-IT instala la cola IPP y el trabajo `PDF-4` de `informatica.TFG` genera el fichero `job_4.pdf`. TCP/9100 devuelve conexión fallida porque PRN-01 no tiene servicio escuchando en ese puerto; no se atribuye ese resultado al firewall.
