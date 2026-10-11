@@ -23,8 +23,8 @@
 | EV-17 | Origen no autorizado → SSH SRV-FS01 bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
 | EV-18 | Administración autorizada de infraestructura/servidores | Obtenida en P11; no se fuerza RDP/RSAT como requisito adicional | Administración |
 | EV-19 | Usuario normal → GESTION bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
-| EV-20 | WIFI_PUBLICA → redes internas bloqueado | Validado; evidencia final pendiente | Aislamiento |
-| EV-21 | WIFI_PUBLICA → Internet permitido | Validado; evidencia final pendiente | Aislamiento |
+| EV-20 | WIFI_PUBLICA → redes internas bloqueado | P14 en ejecución; aislamiento interno aún pendiente de completar | Aislamiento |
+| EV-21 | WIFI_PUBLICA → Internet permitido | P14 en ejecución: conectividad IP a Internet validada mediante ICMP a 8.8.8.8, pero la resolución DNS mediante 192.168.90.1 no funciona; no declarar PASS hasta resolver y repetir navegación/HTTPS | Aislamiento |
 | EV-22 | WIFI_CORP → DNS/SMB/impresión permitido | Pendiente final | Política |
 | EV-23 | VLAN de usuario → impresora permitida | Obtenida en P13: PC-IT → PRN-01 por IPP/TCP 631 y trabajo procesado | Impresión |
 | EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Obtenida en P12 para accesos administrativos desde Urbanismo | Default-deny |
@@ -87,6 +87,7 @@ La guía de ejecución, nombres de archivo y ubicación de cada evidencia se man
 | ID | Incidencia | Estado | Evidencia/uso |
 |---|---|---|---|
 | INC-01 | Bucle L2 por LAN Segment compartido entre interfaces de impresora de SW-PB/SW-P1/SW-P2; STP estaba deshabilitado y LLDP reveló vecinos cruzados no previstos | Corregida separando IMPRESORA_PB, IMPRESORA_P1 e IMPRESORA_P2; topología LLDP normalizada | Documentar síntoma, diagnóstico, corrección y validación; no presentar STP como corrección aplicada |
+| INC-02 | Durante P14, PC-WIFI-PUBLICO obtiene por DHCP 192.168.90.50/24, gateway/DHCP/DNS 192.168.90.1 y alcanza 8.8.8.8 por ICMP, pero no recibe resolución DNS operativa a través de 192.168.90.1 | En diagnóstico; revisar Unbound/interfaz VLAN90 y reglas DNS antes de modificar configuración | Evidencia útil para P14; demuestra que DHCP/routing básico funcionan y acota la incidencia a DNS |
 
 
 ## Evidencias formales P07-P13
