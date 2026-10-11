@@ -25,7 +25,7 @@
 | EV-19 | Usuario normal → GESTION bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
 | EV-20 | WIFI_PUBLICA → redes internas bloqueado | Obtenida en P14: DC01:53, FS01:445, SW-CPD:443 y WEB01:443 bloqueados; navegador a WEB01 termina en timeout | Aislamiento |
 | EV-21 | WIFI_PUBLICA → Internet permitido | Obtenida en P14: DNS mediante 192.168.90.1, TCP/443 a Internet y navegación HTTPS validados | Aislamiento |
-| EV-22 | WIFI_CORP → DNS/SMB/impresión permitido | Pendiente final | Política |
+| EV-22 | WIFI_CORP → DNS/SMB/impresión permitido | Obtenida en P15: DC01:53, FS01:445 y PRN-01:631 permitidos; CUPS accesible funcionalmente; gestión SW-CPD:443 bloqueada; WEB01/DMZ:443 e Internet:443 permitidos | Política |
 | EV-23 | VLAN de usuario → impresora permitida | Obtenida en P13: PC-IT → PRN-01 por IPP/TCP 631 y trabajo procesado | Impresión |
 | EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Obtenida en P12 para accesos administrativos desde Urbanismo | Default-deny |
 | EV-25 | Log OPNsense de permiso/bloqueo | Parcial: logs observados durante P13; seleccionar captura final solo si aporta trazabilidad adicional | Trazabilidad |
@@ -104,3 +104,8 @@ La guía de ejecución, nombres de archivo y ubicación de cada evidencia se man
 ## Evidencias formales P14
 
 - **P14 — PASS:** `P14_EV01_identidad_wifi_publica.png` acredita PC-WIFI-PUBLICO en 192.168.90.50/24 con gateway 192.168.90.1; `P14_EV02_dns_internet_wifi_publica.png` demuestra resolución de google.com mediante 192.168.90.1 y TCP/443 a Internet; `P14_EV03_bloqueo_redes_internas_01.png` y `_02.png` demuestran bloqueo hacia DC01, FS01 y SW-CPD; `P14_EV04_bloqueo_dmz_wifi_publica.png` y `P14_EV06_bloqueo_web_dmz_navegador.png` demuestran bloqueo de WEB01; `P14_EV05_navegacion_internet_wifi_publica.png` acredita navegación pública real. La incidencia DNS previa queda asociada a INC-10.
+
+
+## Evidencias formales P15
+
+- **P15 — PASS:** `P15_EV01_identidad_wifi_corporativa.png` acredita PC-WIFI-CORPORATIVO en 192.168.80.50/24; `P15_EV02_dns_corporativo_wifi.png` demuestra resolución de `aytoriesgosa.local` mediante SRV-DC01 y resolución externa mediante 192.168.80.1, además de DC01:53 permitido; `P15_EV03_servicios_corporativos_wifi.png` demuestra FS01:445 y PRN-01:631 permitidos; `P15_EV04_bloqueo_gestion_wifi.png` demuestra SW-CPD:443 bloqueado; `P15_EV05_dmz_wifi_corporativa.png` demuestra WEB01/DMZ:443 permitido; `P15_EV06_internet_wifi_corporativa.png` demuestra HTTPS a Internet; `P15_EV08_acceso_cups_wifi_corporativa.png` demuestra acceso funcional a CUPS. La captura de solicitud de credenciales Samba desde un cliente no unido al dominio no se utiliza como prueba de autenticación completada.
