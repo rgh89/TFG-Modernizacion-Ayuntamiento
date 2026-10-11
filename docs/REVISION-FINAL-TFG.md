@@ -179,5 +179,17 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] No atribuir a un ayuntamiento real características no verificadas.
 - [ ] Revisar tablas, figuras, fuentes, bibliografía y URLs.
 - [ ] Comprobar acceso a GitHub/Drive.
+- [ ] **Campaña final de reproducibilidad del laboratorio antes de desmontar/modificar el entorno:** recoger una fotografía final de VMware y de la configuración real para que el tribunal pueda comprender, reconstruir y probar el laboratorio.
+  - [ ] VMware: inventario de VMs, versiones, estado final y capturas de adaptadores de red.
+  - [ ] Documentar cada vNIC → VMnet/LAN Segment → interfaz/puerto lógico → VLAN/red → IP → función.
+  - [ ] Documentar VMnet y LAN Segments, incluidos los segmentos separados de impresoras.
+  - [ ] OPNsense: export/configuración relevante de interfaces, VLAN, aliases, reglas, NAT, gateways/WAN_FAILOVER, Kea DHCP, Unbound y WireGuard, eliminando claves/secretos.
+  - [ ] AOS-CX: conservar configuración final de VLAN, puertos access/trunk, gestión y LLDP; guardar con `write memory` antes de la captura/exportación.
+  - [ ] Windows Server: evidencias/configuración reproducible de AD DS, DNS, dominio, OU/grupos/usuarios representativos y equipos unidos; GPO solo si están realmente implementadas y probadas.
+  - [ ] Linux: documentar configuración relevante de Samba/Winbind, CUPS/IPP y Apache/WEB01.
+  - [ ] Crear `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md` con requisitos, versiones, orden de construcción, direccionamiento, redes VMware, configuración de equipos y procedimiento para ejecutar P01-P19.
+  - [ ] Separar claramente evidencias de funcionamiento P01-P19 de evidencias de construcción/reproducibilidad.
+  - [ ] P19 debe cerrar persistencia y reproducibilidad, comprobando que el estado documentado coincide con el laboratorio final.
+  - [ ] No incluir contraseñas, claves privadas de WireGuard ni otros secretos en Git.
 - [ ] Comprobar que la memoria coincide con el commit final.
 - [ ] Conservar copia de memoria, repositorio, configuraciones, evidencias y VM.
