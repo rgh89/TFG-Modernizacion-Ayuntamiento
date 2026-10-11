@@ -37,7 +37,9 @@ Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, p
 
 ## Estado de ejecución a 2026-10-11
 
-P01-P13 se encuentran cerradas con resultado PASS. P14-P19 permanecen pendientes.
+P01-P13 se encuentran cerradas con resultado PASS. P14 está en ejecución y P15-P19 permanecen pendientes.
+
+Durante P14, PC-WIFI-PUBLICO recibió correctamente por DHCP `192.168.90.50/24`, con gateway, servidor DHCP y DNS `192.168.90.1`. El cliente mantiene conectividad IP hacia Internet (respuesta de `8.8.8.8`), pero la resolución DNS mediante `192.168.90.1` no está operativa. La desviación queda en diagnóstico y P14 no se declarará PASS hasta resolverla y completar las pruebas de navegación/HTTPS y aislamiento interno.
 
 Para P07-P13 se consolidaron los siguientes criterios:
 - P07 usa DNS/SRV, puertos funcionales de AD y localización del DC; ICMP no es requisito.
