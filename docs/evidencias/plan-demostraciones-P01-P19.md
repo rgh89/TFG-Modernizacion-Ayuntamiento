@@ -88,7 +88,9 @@ Usarlo solo donde aporte evidencia adicional: una captura representativa de trun
 - P01-P04: cerradas y superadas con evidencia de topología, VLAN y trunks.
 - P05: cerrada y superada; PC-IT autorizado a SW-CPD 192.168.70.10 y clientes Intervención/Urbanismo bloqueados.
 - P06: cerrada y superada; DHCP de VLAN80/VLAN90 correlacionado entre clientes y leases de Kea.
-- P07-P19: pendientes de cierre formal.
+- P07-P13: cerradas y superadas con las evidencias funcionales consolidadas en el registro maestro.
+- P14: en ejecución. DHCP de WIFI_PUBLICA correcto y conectividad IP exterior observada; resolución DNS mediante 192.168.90.1 no operativa y en diagnóstico. No declarar PASS hasta completar DNS, navegación/HTTPS y aislamiento interno.
+- P15-P19: pendientes de cierre formal.
 
 ## Resultados ya validados durante la implementación
 
