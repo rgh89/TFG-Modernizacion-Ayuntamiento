@@ -28,10 +28,11 @@ Objetivo: Internet únicamente; ningún acceso a infraestructura municipal.
 
 | # | Estado | Acción | Protocolo | Origen | Destino | Puerto | Descripción |
 |---|---|---|---|---|---|---|---|
-| 1 | PENDIENTE | Block | IPv4 any | WIFI_PUBLICA net | REDES_INTERNAS | any | Aislar red pública de redes municipales |
-| 2 | PENDIENTE | Pass | IPv4 any | WIFI_PUBLICA net | any | any | Internet |
+| 1 | CREADA/VALIDADA | Pass | TCP/UDP | WIFI_PUBLICA net | WIFI_PUBLICA address | 53 | DNS mediante OPNsense; debe preceder al bloqueo general |
+| 2 | CREADA/VALIDADA | Block | IPv4 any | WIFI_PUBLICA net | REDES_INTERNAS | any | Aislar red pública de redes municipales |
+| 3 | CREADA/VALIDADA | Pass | IPv4 any | WIFI_PUBLICA net | any | any | Internet |
 
-DHCP se presta mediante Kea en la propia interfaz. El DNS de WIFI_PUBLICA se definirá/validará como DNS externo o servicio del firewall sin conceder acceso al DNS corporativo.
+DHCP se presta mediante Kea en la propia interfaz y anuncia `192.168.90.1` como gateway/DNS. P14 detectó que el bloqueo general interceptaba inicialmente UDP/53 hacia el propio firewall; la precedencia se corrigió y DNS, HTTPS/navegación e aislamiento quedaron validados. Véase INC-10.
 
 ## VLAN30 — PLANTA_2
 Contiene Urbanismo e Informática. Los dos equipos de Informática tendrán permisos de administración mediante alias INFORMATICA_ADMIN.
