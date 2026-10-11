@@ -129,3 +129,9 @@ PC-IT había accedido correctamente a SRV-WEB01, pero el acceso web dejó de fun
 Se comprobó que VLAN100 (192.168.100.0/24) no estaba incluida en el alias IP_VLAN. Tras incorporarla, el tráfico hacia DMZ volvió a clasificarse como tráfico interno y quedó sujeto al bloqueo inter-VLAN. Se añadió una excepción explícita para el servicio web y posteriormente se centralizó el permiso desde las redes corporativas autorizadas mediante una Floating Rule.
 
 Se validó de nuevo el acceso HTTP y HTTPS desde PC-IT a SRV-WEB01. La incidencia muestra que las reglas con gateway explícito para multi-WAN deben excluir correctamente los destinos internos y que los aliases utilizados por la política deben mantenerse completos.
+
+## INC-09 — Resolución DNS de WIFI_PUBLICA durante P14
+
+Durante P14, PC-WIFI-PUBLICO obtuvo correctamente por Kea DHCP `192.168.90.50/24`, gateway `192.168.90.1`, servidor DHCP `192.168.90.1` y DNS `192.168.90.1`. El cliente alcanzó `8.8.8.8` por ICMP, por lo que la conectividad IP y la salida básica hacia Internet estaban operativas, pero no disponía de resolución DNS mediante el servicio anunciado por DHCP.
+
+La incidencia queda abierta para diagnóstico de Unbound y de la atención DNS sobre VLAN90. No se modificará la política hasta comprobar la causa. P14 no se cerrará hasta validar resolución DNS, navegación/HTTPS y aislamiento de las redes internas.
