@@ -67,7 +67,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P11 administración autorizada: PC-IT 192.168.30.10 validó administración de OPNsense por TCP/80, SW-CPD por 443, FS01 por SSH/SMB y WEB01 por SSH/HTTPS; accesos SSH funcionales comprobados.
 - [x] P12 default-deny: PC-Urbanismo 192.168.30.20 no alcanza gestión OPNsense/SW-CPD ni SSH de FS01/WEB01, pero conserva SMB autorizado a FS01. Comparación especialmente significativa al compartir VLAN30 con PC-IT.
 - [x] P13 impresión segmentada: PC-IT instaló la cola IPP de PRN-01 192.168.60.10:631; CUPS procesó `PDF-4` de `informatica.TFG` y CUPS-PDF generó el `job_4.pdf` correspondiente.
-- [ ] P14 WiFi pública aislada + Internet.
+- [ ] P14 WiFi pública aislada + Internet. **En ejecución:** DHCP correcto (192.168.90.50/24; gateway/DHCP/DNS 192.168.90.1) y conectividad IP exterior validada con 8.8.8.8; resolución DNS mediante 192.168.90.1 pendiente de diagnóstico antes de completar navegación y aislamiento.
 - [ ] P15 WiFi corporativa.
 - [ ] P16 DMZ.
 - [ ] P17 WireGuard.
