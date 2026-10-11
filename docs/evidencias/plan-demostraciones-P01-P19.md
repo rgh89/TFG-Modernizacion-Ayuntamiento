@@ -72,7 +72,7 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 - P11: `P11_EV-16_ssh-fs01`, `P11_EV-18_rdp-dc01`.
 - P12: `P12_EV-24_default-deny`, `P12_EV-25_log-block`.
 - P13: `P13_EV-23_impresion-autorizada`.
-- P14: `P14_EV-20_publica-bloqueo-interno`, `P14_EV-21_publica-internet`.
+- P14: `P14_EV01_identidad_wifi_publica.png`, `P14_EV02_dns_internet_wifi_publica.png`, `P14_EV03_bloqueo_redes_internas_01.png`, `P14_EV03_bloqueo_redes_internas_02.png`, `P14_EV04_bloqueo_dmz_wifi_publica.png`, `P14_EV05_navegacion_internet_wifi_publica.png`, `P14_EV06_bloqueo_web_dmz_navegador.png`; incidente DNS asociado a INC-10.
 - P15: `P15_EV-22_wifi-corp-servicios`.
 - P16: `P16_EV-29_web01`, `P16_EV-30_dmz-bloqueo-interno`, `P16_EV-31_corp-web`.
 - P17: `P17_EV-41_handshake`, `P17_EV-42_smb-fs01`, `P17_EV-43_bloqueo-gestion`, `P17_EV-44_bloqueo-dc`, `P17_EV-45_internet`.
@@ -89,7 +89,7 @@ Usarlo solo donde aporte evidencia adicional: una captura representativa de trun
 - P05: cerrada y superada; PC-IT autorizado a SW-CPD 192.168.70.10 y clientes Intervención/Urbanismo bloqueados.
 - P06: cerrada y superada; DHCP de VLAN80/VLAN90 correlacionado entre clientes y leases de Kea.
 - P07-P13: cerradas y superadas con las evidencias funcionales consolidadas en el registro maestro.
-- P14: en ejecución. DHCP de WIFI_PUBLICA correcto y conectividad IP exterior observada; resolución DNS mediante 192.168.90.1 no operativa y en diagnóstico. No declarar PASS hasta completar DNS, navegación/HTTPS y aislamiento interno.
+- P14: cerrada y superada. WIFI_PUBLICA obtiene 192.168.90.50/24, resuelve mediante 192.168.90.1, navega por Internet y queda aislada de DC01, FS01, gestión y DMZ. La incidencia de precedencia de la regla DNS se resolvió y queda documentada como INC-10.
 - P15-P19: pendientes de cierre formal.
 
 ## Resultados ya validados durante la implementación
@@ -131,7 +131,7 @@ Estas propuestas quedan registradas para revisión conjunta antes de modificar e
 
 Se realizó una revisión crítica externa de la arquitectura ya implementada con el objetivo exclusivo de detectar incoherencias que obligasen a modificar el laboratorio antes de congelarlo. La primera revisión planteó como posibles problemas el esquema DNS, el policy routing Multi-WAN, la continuidad de WireGuard durante failover, el descubrimiento de impresoras entre VLAN, el enrutamiento inter-VLAN centralizado en OPNsense y el tratamiento de la VLAN nativa. Tras contrastar esas observaciones con la configuración real, se obtuvo la siguiente decisión de trabajo:
 
-- **DNS — pendiente únicamente de verificación final:** no se acepta como error demostrado. DHCP solo está activo en VLAN80 WIFI_CORP y VLAN90 WIFI_PUBLICA; las VLAN corporativas cableadas no disponen de scopes DHCP de OPNsense. Antes del cierre se comprobará el DNS realmente utilizado por los clientes/servidores representativos. El criterio previsto es que los equipos que dependan del dominio utilicen SRV-DC01 (192.168.50.10), mientras WIFI_PUBLICA y WEB01/DMZ no dependan del DNS de Active Directory. No se documentará la cadena exacta de reenviadores hasta comprobarla en el laboratorio.
+- **DNS — verificación parcial consolidada:** DHCP solo está activo en VLAN80 WIFI_CORP y VLAN90 WIFI_PUBLICA. P14 confirmó que WIFI_PUBLICA utiliza OPNsense `192.168.90.1` como DNS y no el DNS de Active Directory; tras corregir la precedencia de reglas, la resolución externa quedó validada. WEB01/DMZ utiliza Unbound en `192.168.100.1`. Los equipos dependientes del dominio mantienen SRV-DC01 `192.168.50.10` como DNS. P15 completará la validación específica de WIFI_CORP.
 - **Policy routing hacia DMZ — incidencia ya corregida y validada:** VLAN100 fue incorporada a `IP_VLAN` tras detectar el problema de policy routing. El acceso corporativo HTTP/HTTPS a WEB01 y el comportamiento de aislamiento posterior quedaron validados. No se modifica de nuevo sin una evidencia de fallo.
 - **Red WireGuard en el alias — sin cambio automático:** no se considera necesario añadir 10.10.100.0/24 al alias por mera precaución. Las reglas se evaluarán según el flujo real y solo se cambiará la configuración si una prueba demuestra un problema.
 - **WireGuard y failover — limitación documentable, no requisito bloqueante:** P18 valida continuidad básica de conectividad mediante WAN principal/respaldo; no exige migración transparente de una sesión VPN establecida entre dos direcciones públicas. Una renegociación/reconexión tras el cambio de WAN no invalida el objetivo actual.
