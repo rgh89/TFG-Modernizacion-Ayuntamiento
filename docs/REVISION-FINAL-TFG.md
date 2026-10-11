@@ -67,7 +67,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P11 administración autorizada: PC-IT 192.168.30.10 validó administración de OPNsense por TCP/80, SW-CPD por 443, FS01 por SSH/SMB y WEB01 por SSH/HTTPS; accesos SSH funcionales comprobados.
 - [x] P12 default-deny: PC-Urbanismo 192.168.30.20 no alcanza gestión OPNsense/SW-CPD ni SSH de FS01/WEB01, pero conserva SMB autorizado a FS01. Comparación especialmente significativa al compartir VLAN30 con PC-IT.
 - [x] P13 impresión segmentada: PC-IT instaló la cola IPP de PRN-01 192.168.60.10:631; CUPS procesó `PDF-4` de `informatica.TFG` y CUPS-PDF generó el `job_4.pdf` correspondiente.
-- [ ] P14 WiFi pública aislada + Internet. **En ejecución:** DHCP correcto (192.168.90.50/24; gateway/DHCP/DNS 192.168.90.1) y conectividad IP exterior validada con 8.8.8.8; resolución DNS mediante 192.168.90.1 pendiente de diagnóstico antes de completar navegación y aislamiento.
+- [x] P14 WiFi pública aislada + Internet: PC-WIFI-PUBLICO 192.168.90.50/24 usa gateway/DNS 192.168.90.1; DNS e Internet HTTPS/navegación validados; DC01:53, FS01:445, SW-CPD:443 y WEB01:443 bloqueados. Durante la prueba se corrigió la precedencia de la regla DNS de WIFI_PUBLICA (INC-10).
 - [ ] P15 WiFi corporativa.
 - [ ] P16 DMZ.
 - [ ] P17 WireGuard.
@@ -90,6 +90,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P06: `P06_EV01_dhcp_wifi_corporativa.png` (192.168.80.50); `P06_EV03_dhcp_wifi_publica.png` (192.168.90.50); `P06_EV05_leases_dhcp_opnsense.png` (Kea confirma ambas concesiones dinámicas). Conservar `P06_EV02_gateway_wifi_corporativa.png` y `P06_EV04_gateway_wifi_publica.png` como observación complementaria de ICMP bloqueado, no como fallo de P06.
 - [x] P07: conservar como evidencia positiva resolución DNS/SRV, identidad de dominio, pruebas TCP 53/88/389/445 y `nltest`; no usar el ICMP bloqueado como prueba principal.
 - [x] No considerar incidencia el timeout previo producido porque DC01 estaba apagado.
+- [x] P14: evidencias finales obtenidas: `P14_EV01_identidad_wifi_publica.png`; `P14_EV02_dns_internet_wifi_publica.png`; `P14_EV03_bloqueo_redes_internas_01.png`; `P14_EV03_bloqueo_redes_internas_02.png`; `P14_EV04_bloqueo_dmz_wifi_publica.png`; `P14_EV05_navegacion_internet_wifi_publica.png`; `P14_EV06_bloqueo_web_dmz_navegador.png`; incidencia DNS antes/después documentada como INC-10.
 - [ ] Evitar capturas redundantes.
 - [ ] Wireshark solo cuando aporte evidencia.
 - [ ] Sanear información sensible en capturas y exports.
