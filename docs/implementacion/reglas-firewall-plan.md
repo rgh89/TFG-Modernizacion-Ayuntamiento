@@ -15,13 +15,13 @@ OPNsense procesa las reglas de arriba abajo. Las excepciones específicas deben 
 ## VLAN80 — WIFI_CORP
 | # | Estado | Acción | Protocolo | Origen | Destino | Puerto | Descripción |
 |---|---|---|---|---|---|---|---|
-| 1 | CREADA | Pass | TCP/UDP | WIFI_CORP net | 192.168.50.10 | 53 | DNS corporativo |
-| 2 | CREADA | Pass | TCP | WIFI_CORP net | 192.168.50.11 | 445 | SMB servidor de ficheros |
-| 3 | CREADA | Pass | TCP | WIFI_CORP net | IMPRESORAS | 9100 | Impresión RAW |
-| 4 | PENDIENTE | Block | IPv4 any | WIFI_CORP net | REDES_INTERNAS | any | Bloquear resto de redes internas |
-| 5 | PENDIENTE | Pass | IPv4 any | WIFI_CORP net | any | any | Salida a Internet |
+| 1 | CREADA/VALIDADA | Pass | TCP/UDP | WIFI_CORP net | 192.168.50.10 | 53 | DNS corporativo |
+| 2 | CREADA/VALIDADA | Pass | TCP | WIFI_CORP net | 192.168.50.11 | 445 | SMB servidor de ficheros |
+| 3 | CREADA/VALIDADA | Pass | TCP | WIFI_CORP net | IMPRESORAS | 631 | Impresión IPP/CUPS |
+| 4 | CREADA/VALIDADA | Block | IPv4 any | WIFI_CORP net | REDES_INTERNAS | any | Bloquear resto de redes internas salvo excepciones explícitas |
+| 5 | CREADA/VALIDADA | Pass | IPv4 any | WIFI_CORP net | any | any | Salida a Internet |
 
-Nota: si se decide validar IPP u otro protocolo de impresión, se añadirá solo tras justificarlo y probarlo.
+P15 validó desde `192.168.80.50` DNS corporativo, SMB/445, IPP/CUPS/631 y salida HTTPS. El acceso a SW-CPD `192.168.70.10:443` permaneció bloqueado. WEB01 `192.168.100.10:443` resultó accesible conforme a la excepción web corporativa hacia DMZ. La impresión efectiva del laboratorio usa IPP/TCP 631; RAW/9100 no se presenta como mecanismo final.
 
 ## VLAN90 — WIFI_PUBLICA
 Objetivo: Internet únicamente; ningún acceso a infraestructura municipal.
