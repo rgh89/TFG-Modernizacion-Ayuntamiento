@@ -67,7 +67,7 @@ El laboratorio utiliza máquinas cliente para representar los segmentos funciona
 
 Las VLAN80 y 90 representan respectivamente los SSID corporativo y público. AOS-CX reproduce el transporte de VLAN y los puertos asociados, pero no emula el funcionamiento completo de los AP Aruba Instant On. Esta limitación se tendrá en cuenta al interpretar los resultados.
 
-La implementación y las comprobaciones representativas de VLAN60, WIFI_CORP y WIFI_PUBLICA se consideran cerradas. La campaña P01-P19 conservará únicamente las evidencias finales necesarias para demostrar asignación, acceso autorizado y aislamiento.
+La implementación de VLAN60, WIFI_CORP y WIFI_PUBLICA está realizada. En la campaña formal, P14 cerró WIFI_PUBLICA: el cliente `192.168.90.50/24` utiliza OPNsense `192.168.90.1` como gateway/DNS, dispone de navegación a Internet y queda aislado de las redes internas y de la DMZ. Durante la validación se detectó que la regla general `WIFI_PUBLICA BLOQ_IP VLAN` interceptaba inicialmente las consultas DNS al propio firewall; se priorizó el permiso DNS específico antes del bloqueo general y se validó de nuevo el comportamiento. WIFI_CORP conserva su validación formal específica en P15.
 
 ## 6.10 Incidencias y trazabilidad
 
