@@ -1,8 +1,6 @@
 # 7. Experimentos y resultados
 
-> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P13 se encuentran cerradas, P14 está en ejecución y P15-P19 permanecen pendientes de cierre formal.
-
-Durante la ejecución de P14, PC-WIFI-PUBLICO obtuvo por DHCP `192.168.90.50/24`, con gateway y DNS `192.168.90.1`. La conectividad IP exterior se comprobó mediante respuesta de `8.8.8.8`, pero la resolución DNS a través de OPNsense no resultó operativa. La prueba permanece abierta mientras se diagnostica Unbound y su atención a VLAN90; no se considera todavía un resultado PASS de P14.
+> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P14 se encuentran cerradas y P15-P19 permanecen pendientes de cierre formal.
 
 ## 7.1 Criterio de registro
 
@@ -79,9 +77,9 @@ Se comprobó que la red VLAN100 no estaba incluida en el alias IP_VLAN. Al incor
 
 El acceso HTTP y HTTPS desde PC-IT quedó validado. Este incidente demuestra la importancia de excluir destinos internos de las reglas con policy-routing y de mantener completos los aliases usados por la política default-deny.
 
-## 7.6 Campaña formal P01-P19: resultados consolidados hasta P13
+## 7.6 Campaña formal P01-P19: resultados consolidados hasta P14
 
-La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. Hasta el momento se han cerrado P01-P13:
+La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. Hasta el momento se han cerrado P01-P14:
 
 - **P01 — PASS:** conectividad básica de gestión, acceso a OPNsense y topología LLDP del SW-CPD verificados.
 - **P02 — PASS:** despliegue de VLAN10-100 y asignaciones estructurales verificadas en switching y OPNsense.
@@ -95,7 +93,7 @@ La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.m
 - **P10 — PASS:** `aytoriesgosa\\intervencion.tfg` alcanza SRV-FS01 por TCP/445, pero el recurso `Policia` y el fichero creado en P09 devuelven acceso denegado. Se separa así conectividad de red de autorización a nivel de servicio.
 - **P11 — PASS:** PC-IT (192.168.30.10) alcanza los servicios administrativos previstos: OPNsense por TCP/80, SW-CPD por TCP/443, SRV-FS01 por SSH/SMB y SRV-WEB01 por SSH/HTTPS. Los accesos SSH a ambos servidores fueron comprobados funcionalmente.
 - **P12 — PASS:** PC-Urbanismo (192.168.30.20), aun compartiendo VLAN30 con PC-IT, no alcanza OPNsense:80, SW-CPD:443, SRV-FS01:22 ni SRV-WEB01:22, mientras conserva acceso TCP/445 a SRV-FS01. El resultado evidencia una política selectiva por origen y servicio, no una autorización general por pertenencia a VLAN.
-- **P13 — PASS:** PC-IT instaló mediante IPP la cola `PDF` publicada por CUPS en PRN-01 (192.168.60.10, VLAN60). TCP/631 resultó alcanzable. El trabajo `PDF-4`, asociado a `informatica.TFG`, fue procesado por CUPS y CUPS-PDF generó el fichero correspondiente `job_4.pdf`. TCP/9100 no dispone de servicio escuchando en PRN-01, por lo que su conexión fallida no se interpreta como bloqueo del firewall.
+- **P14 — PASS:** PC-WIFI-PUBLICO obtuvo `192.168.90.50/24` con gateway/DNS `192.168.90.1`; tras corregir la precedencia de la regla DNS, resolvió `google.com`, estableció TCP/443 y navegó por Internet. Se verificó el aislamiento de DC01:53, FS01:445, SW-CPD:443 y WEB01:443; el acceso HTTPS a WEB01 desde navegador terminó en timeout. La desviación DNS y su corrección se documentan como INC-10.\n- **P13 — PASS:** PC-IT instaló mediante IPP la cola `PDF` publicada por CUPS en PRN-01 (192.168.60.10, VLAN60). TCP/631 resultó alcanzable. El trabajo `PDF-4`, asociado a `informatica.TFG`, fue procesado por CUPS y CUPS-PDF generó el fichero correspondiente `job_4.pdf`. TCP/9100 no dispone de servicio escuchando en PRN-01, por lo que su conexión fallida no se interpreta como bloqueo del firewall.
 
 P14-P19 permanecen pendientes de cierre formal. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
 
