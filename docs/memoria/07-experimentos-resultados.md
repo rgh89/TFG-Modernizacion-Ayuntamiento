@@ -1,6 +1,8 @@
 # 7. Experimentos y resultados
 
-> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P13 se encuentran cerradas y P14-P19 permanecen pendientes de cierre formal.
+> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P13 se encuentran cerradas, P14 está en ejecución y P15-P19 permanecen pendientes de cierre formal.
+
+Durante la ejecución de P14, PC-WIFI-PUBLICO obtuvo por DHCP `192.168.90.50/24`, con gateway y DNS `192.168.90.1`. La conectividad IP exterior se comprobó mediante respuesta de `8.8.8.8`, pero la resolución DNS a través de OPNsense no resultó operativa. La prueba permanece abierta mientras se diagnostica Unbound y su atención a VLAN90; no se considera todavía un resultado PASS de P14.
 
 ## 7.1 Criterio de registro
 
