@@ -1,6 +1,6 @@
 # 7. Experimentos y resultados
 
-> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P06 se encuentran cerradas con evidencia y P07-P19 permanecen pendientes de cierre formal.
+> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P13 se encuentran cerradas y P14-P19 permanecen pendientes de cierre formal.
 
 ## 7.1 Criterio de registro
 
@@ -77,9 +77,9 @@ Se comprobó que la red VLAN100 no estaba incluida en el alias IP_VLAN. Al incor
 
 El acceso HTTP y HTTPS desde PC-IT quedó validado. Este incidente demuestra la importancia de excluir destinos internos de las reglas con policy-routing y de mantener completos los aliases usados por la política default-deny.
 
-## 7.6 Campaña formal P01-P19: resultados consolidados hasta P06
+## 7.6 Campaña formal P01-P19: resultados consolidados hasta P13
 
-La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. Hasta el momento se han cerrado P01-P06:
+La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. Hasta el momento se han cerrado P01-P13:
 
 - **P01 — PASS:** conectividad básica de gestión, acceso a OPNsense y topología LLDP del SW-CPD verificados.
 - **P02 — PASS:** despliegue de VLAN10-100 y asignaciones estructurales verificadas en switching y OPNsense.
@@ -87,8 +87,15 @@ La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.m
 - **P04 — PASS:** trunks SW-CPD hacia SW-PB, SW-P1 y SW-P2 operativos a 1 Gb/s y con las VLAN previstas.
 - **P05 — PASS:** PC-IT (192.168.30.10) accede por HTTPS a SW-CPD (192.168.70.10), mientras PC-Intervención (192.168.20.10) y PC-Urbanismo (192.168.30.20) no alcanzan 192.168.70.10 por ICMP. La comparación PC-IT/PC-Urbanismo muestra que pertenecer a VLAN30 no concede por sí mismo acceso de administración.
 - **P06 — PASS:** PC-WIFI-CORPORATIVO obtuvo 192.168.80.50/24 y PC-WIFI-PUBLICO 192.168.90.50/24 por DHCP. En ambos casos el gateway, servidor DHCP y DNS corresponden a la interfaz .1 de su red. Kea DHCP confirmó simultáneamente ambas concesiones como dinámicas y asignadas. El ICMP hacia 192.168.80.1 y 192.168.90.1 no respondió; se registra como observación de política y no como fallo de DHCP.
+- **P07 — PASS:** PC-POL-01 (192.168.40.10) utiliza SRV-DC01 (192.168.50.10) como DNS, resuelve el dominio y el registro SRV LDAP, alcanza TCP/53, 88, 389 y 445 y `nltest /dsgetdc` localiza correctamente el controlador de dominio. El ICMP hacia DC01 permanece bloqueado por política y no se considera fallo de AD/DNS.
+- **P08 — PASS:** SRV-FS01 (192.168.50.11) mantiene integración funcional con AYTORIESGOSA.LOCAL. `net ads testjoin` devuelve `Join is OK`, winbind y smbd están activos y las consultas `wbinfo`/`getent` resuelven identidades del dominio.
+- **P09 — PASS:** el usuario `aytoriesgosa\\policia.tfg` accede al recurso Samba `Policia`, crea el fichero de prueba y puede leer posteriormente su contenido.
+- **P10 — PASS:** `aytoriesgosa\\intervencion.tfg` alcanza SRV-FS01 por TCP/445, pero el recurso `Policia` y el fichero creado en P09 devuelven acceso denegado. Se separa así conectividad de red de autorización a nivel de servicio.
+- **P11 — PASS:** PC-IT (192.168.30.10) alcanza los servicios administrativos previstos: OPNsense por TCP/80, SW-CPD por TCP/443, SRV-FS01 por SSH/SMB y SRV-WEB01 por SSH/HTTPS. Los accesos SSH a ambos servidores fueron comprobados funcionalmente.
+- **P12 — PASS:** PC-Urbanismo (192.168.30.20), aun compartiendo VLAN30 con PC-IT, no alcanza OPNsense:80, SW-CPD:443, SRV-FS01:22 ni SRV-WEB01:22, mientras conserva acceso TCP/445 a SRV-FS01. El resultado evidencia una política selectiva por origen y servicio, no una autorización general por pertenencia a VLAN.
+- **P13 — PASS:** PC-IT instaló mediante IPP la cola `PDF` publicada por CUPS en PRN-01 (192.168.60.10, VLAN60). TCP/631 resultó alcanzable. El trabajo `PDF-4`, asociado a `informatica.TFG`, fue procesado por CUPS y CUPS-PDF generó el fichero correspondiente `job_4.pdf`. TCP/9100 no dispone de servicio escuchando en PRN-01, por lo que su conexión fallida no se interpreta como bloqueo del firewall.
 
-P07-P19 permanecen pendientes de cierre formal. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
+P14-P19 permanecen pendientes de cierre formal. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
 
 ## 7.7 Incidencia INC-01: conectividad L2 no prevista en VMware
 
