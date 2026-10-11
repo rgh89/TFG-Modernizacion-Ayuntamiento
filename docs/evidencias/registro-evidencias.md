@@ -23,8 +23,8 @@
 | EV-17 | Origen no autorizado → SSH SRV-FS01 bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
 | EV-18 | Administración autorizada de infraestructura/servidores | Obtenida en P11; no se fuerza RDP/RSAT como requisito adicional | Administración |
 | EV-19 | Usuario normal → GESTION bloqueado | Obtenida en P12 desde PC-Urbanismo | Firewall |
-| EV-20 | WIFI_PUBLICA → redes internas bloqueado | P14 en ejecución; aislamiento interno aún pendiente de completar | Aislamiento |
-| EV-21 | WIFI_PUBLICA → Internet permitido | P14 en ejecución: conectividad IP a Internet validada mediante ICMP a 8.8.8.8, pero la resolución DNS mediante 192.168.90.1 no funciona; no declarar PASS hasta resolver y repetir navegación/HTTPS | Aislamiento |
+| EV-20 | WIFI_PUBLICA → redes internas bloqueado | Obtenida en P14: DC01:53, FS01:445, SW-CPD:443 y WEB01:443 bloqueados; navegador a WEB01 termina en timeout | Aislamiento |
+| EV-21 | WIFI_PUBLICA → Internet permitido | Obtenida en P14: DNS mediante 192.168.90.1, TCP/443 a Internet y navegación HTTPS validados | Aislamiento |
 | EV-22 | WIFI_CORP → DNS/SMB/impresión permitido | Pendiente final | Política |
 | EV-23 | VLAN de usuario → impresora permitida | Obtenida en P13: PC-IT → PRN-01 por IPP/TCP 631 y trabajo procesado | Impresión |
 | EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Obtenida en P12 para accesos administrativos desde Urbanismo | Default-deny |
@@ -87,7 +87,7 @@ La guía de ejecución, nombres de archivo y ubicación de cada evidencia se man
 | ID | Incidencia | Estado | Evidencia/uso |
 |---|---|---|---|
 | INC-01 | Bucle L2 por LAN Segment compartido entre interfaces de impresora de SW-PB/SW-P1/SW-P2; STP estaba deshabilitado y LLDP reveló vecinos cruzados no previstos | Corregida separando IMPRESORA_PB, IMPRESORA_P1 e IMPRESORA_P2; topología LLDP normalizada | Documentar síntoma, diagnóstico, corrección y validación; no presentar STP como corrección aplicada |
-| INC-02 | Durante P14, PC-WIFI-PUBLICO obtiene por DHCP 192.168.90.50/24, gateway/DHCP/DNS 192.168.90.1 y alcanza 8.8.8.8 por ICMP, pero no recibe resolución DNS operativa a través de 192.168.90.1 | En diagnóstico; revisar Unbound/interfaz VLAN90 y reglas DNS antes de modificar configuración | Evidencia útil para P14; demuestra que DHCP/routing básico funcionan y acota la incidencia a DNS |
+| INC-10 | Durante P14, las consultas UDP/53 de PC-WIFI-PUBLICO 192.168.90.50 hacia 192.168.90.1 coincidían con `WIFI_PUBLICA BLOQ_IP VLAN` y eran bloqueadas | Resuelta: se priorizó el permiso DNS al propio firewall antes del bloqueo general; resolución posterior validada | `INC09_EV01_dns_wifi_publica_bloqueado_firewall.png` y `INC09_EV02_dns_wifi_publica_permitido.png` conservan el nombre físico recibido; documentalmente la incidencia se normaliza como INC-10 para evitar colisión con INC-09 |
 
 
 ## Evidencias formales P07-P13
@@ -99,3 +99,8 @@ La guía de ejecución, nombres de archivo y ubicación de cada evidencia se man
 - **P11:** PC-IT 192.168.30.10 valida administración autorizada: OPNsense TCP/80, SW-CPD TCP/443, FS01 SSH/SMB y WEB01 SSH/HTTPS; SSH funcional a FS01 y WEB01.
 - **P12:** PC-Urbanismo 192.168.30.20, en la misma VLAN30 que PC-IT, no alcanza los servicios administrativos probados (OPNsense 80, SW-CPD 443, FS01 22, WEB01 22), pero sí FS01 TCP/445. Demuestra autorización por origen/servicio y no por mera pertenencia a VLAN30.
 - **P13:** `P13_EV01_identidad_pcit.png`; `P13_EV01_prn01_cups_servicio_impresion.png`; `P13_EV02_conectividad_pcit_prn01_ipp.png`; `P13_EV03a_impresora_instalada_pcit.png`; `P13_EV03b_acceso_cups_desde_pcit.png`; `P13_EV04_trabajo_pcit_procesado_prn01.png`. PRN-01 es Debian 192.168.60.10/VLAN60, CUPS escucha en TCP/631 y publica la cola `PDF` mediante CUPS-PDF. PC-IT instala la cola IPP y el trabajo `PDF-4` de `informatica.TFG` genera el fichero `job_4.pdf`. TCP/9100 devuelve conexión fallida porque PRN-01 no tiene servicio escuchando en ese puerto; no se atribuye ese resultado al firewall.
+
+
+## Evidencias formales P14
+
+- **P14 — PASS:** `P14_EV01_identidad_wifi_publica.png` acredita PC-WIFI-PUBLICO en 192.168.90.50/24 con gateway 192.168.90.1; `P14_EV02_dns_internet_wifi_publica.png` demuestra resolución de google.com mediante 192.168.90.1 y TCP/443 a Internet; `P14_EV03_bloqueo_redes_internas_01.png` y `_02.png` demuestran bloqueo hacia DC01, FS01 y SW-CPD; `P14_EV04_bloqueo_dmz_wifi_publica.png` y `P14_EV06_bloqueo_web_dmz_navegador.png` demuestran bloqueo de WEB01; `P14_EV05_navegacion_internet_wifi_publica.png` acredita navegación pública real. La incidencia DNS previa queda asociada a INC-10.
