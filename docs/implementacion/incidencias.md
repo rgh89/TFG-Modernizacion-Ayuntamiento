@@ -130,8 +130,17 @@ Se comprobó que VLAN100 (192.168.100.0/24) no estaba incluida en el alias IP_VL
 
 Se validó de nuevo el acceso HTTP y HTTPS desde PC-IT a SRV-WEB01. La incidencia muestra que las reglas con gateway explícito para multi-WAN deben excluir correctamente los destinos internos y que los aliases utilizados por la política deben mantenerse completos.
 
-## INC-09 — Resolución DNS de WIFI_PUBLICA durante P14
+## INC-10 — Regla de aislamiento bloqueaba DNS de WIFI_PUBLICA durante P14
 
-Durante P14, PC-WIFI-PUBLICO obtuvo correctamente por Kea DHCP `192.168.90.50/24`, gateway `192.168.90.1`, servidor DHCP `192.168.90.1` y DNS `192.168.90.1`. El cliente alcanzó `8.8.8.8` por ICMP, por lo que la conectividad IP y la salida básica hacia Internet estaban operativas, pero no disponía de resolución DNS mediante el servicio anunciado por DHCP.
+**Fecha:** 11/10/2026  
+**Estado:** Resuelta.
 
-La incidencia queda abierta para diagnóstico de Unbound y de la atención DNS sobre VLAN90. No se modificará la política hasta comprobar la causa. P14 no se cerrará hasta validar resolución DNS, navegación/HTTPS y aislamiento de las redes internas.
+Durante P14, PC-WIFI-PUBLICO obtuvo correctamente por Kea DHCP `192.168.90.50/24`, gateway y DNS `192.168.90.1`. La conectividad IP exterior estaba operativa, pero la resolución DNS fallaba.
+
+Live View permitió identificar la causa: las consultas UDP/53 desde `192.168.90.50` hacia `192.168.90.1` coincidían con la regla `WIFI_PUBLICA BLOQ_IP VLAN` y aparecían como `block`. Por tanto, no se trataba de un fallo de Unbound, sino del orden/alcance de la política de firewall.
+
+Se corrigió la precedencia de reglas para permitir DNS TCP/UDP 53 desde `WIFI_PUBLICA net` hacia la dirección de la propia interfaz WIFI_PUBLICA antes del bloqueo general de redes internas. Tras el cambio, `nslookup google.com` y la consulta explícita a `192.168.90.1` resolvieron correctamente; `Test-NetConnection google.com -Port 443` resultó `True` y la navegación web pública funcionó.
+
+P14 confirmó además que WIFI_PUBLICA no alcanza DC01 `192.168.50.10:53`, FS01 `192.168.50.11:445`, SW-CPD `192.168.70.10:443` ni WEB01 `192.168.100.10:443`; el intento HTTPS a WEB01 desde navegador terminó en timeout.
+
+Las capturas físicas del incidente recibidas conservan los nombres `INC09_EV01_dns_wifi_publica_bloqueado_firewall.png` e `INC09_EV02_dns_wifi_publica_permitido.png`; el identificador documental se normaliza como INC-10 porque INC-09 ya corresponde al incidente de policy-routing hacia DMZ.
