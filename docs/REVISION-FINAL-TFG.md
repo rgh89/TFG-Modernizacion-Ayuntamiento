@@ -68,7 +68,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P12 default-deny: PC-Urbanismo 192.168.30.20 no alcanza gestión OPNsense/SW-CPD ni SSH de FS01/WEB01, pero conserva SMB autorizado a FS01. Comparación especialmente significativa al compartir VLAN30 con PC-IT.
 - [x] P13 impresión segmentada: PC-IT instaló la cola IPP de PRN-01 192.168.60.10:631; CUPS procesó `PDF-4` de `informatica.TFG` y CUPS-PDF generó el `job_4.pdf` correspondiente.
 - [x] P14 WiFi pública aislada + Internet: PC-WIFI-PUBLICO 192.168.90.50/24 usa gateway/DNS 192.168.90.1; DNS e Internet HTTPS/navegación validados; DC01:53, FS01:445, SW-CPD:443 y WEB01:443 bloqueados. Durante la prueba se corrigió la precedencia de la regla DNS de WIFI_PUBLICA (INC-10).
-- [ ] P15 WiFi corporativa.
+- [x] P15 WiFi corporativa: PC-WIFI-CORPORATIVO 192.168.80.50/24; DNS corporativo/DC01 y DNS externo validados; FS01 SMB/445 e impresión IPP/CUPS/631 alcanzables; CUPS accesible funcionalmente por navegador; SW-CPD/gestión 192.168.70.10:443 bloqueado; WEB01/DMZ:443 e Internet:443 permitidos. La solicitud de credenciales Samba desde un cliente no unido al dominio no se usa como evidencia de autenticación funcional.
 - [ ] P16 DMZ.
 - [ ] P17 WireGuard.
 - [ ] P18 failover/failback.
@@ -91,6 +91,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P07: conservar como evidencia positiva resolución DNS/SRV, identidad de dominio, pruebas TCP 53/88/389/445 y `nltest`; no usar el ICMP bloqueado como prueba principal.
 - [x] No considerar incidencia el timeout previo producido porque DC01 estaba apagado.
 - [x] P14: evidencias finales obtenidas: `P14_EV01_identidad_wifi_publica.png`; `P14_EV02_dns_internet_wifi_publica.png`; `P14_EV03_bloqueo_redes_internas_01.png`; `P14_EV03_bloqueo_redes_internas_02.png`; `P14_EV04_bloqueo_dmz_wifi_publica.png`; `P14_EV05_navegacion_internet_wifi_publica.png`; `P14_EV06_bloqueo_web_dmz_navegador.png`; incidencia DNS antes/después documentada como INC-10.
+- [x] P15: evidencias obtenidas: `P15_EV01_identidad_wifi_corporativa.png`; `P15_EV02_dns_corporativo_wifi.png`; `P15_EV03_servicios_corporativos_wifi.png` (captura definitiva con FS01:445 y PRN-01:631 True); `P15_EV04_bloqueo_gestion_wifi.png`; `P15_EV05_dmz_wifi_corporativa.png`; `P15_EV06_internet_wifi_corporativa.png`; `P15_EV08_acceso_cups_wifi_corporativa.png`. La captura de solicitud de credenciales Samba se conserva solo como complementaria, no como autenticación demostrada.
 - [ ] Evitar capturas redundantes.
 - [ ] Wireshark solo cuando aporte evidencia.
 - [ ] Sanear información sensible en capturas y exports.
