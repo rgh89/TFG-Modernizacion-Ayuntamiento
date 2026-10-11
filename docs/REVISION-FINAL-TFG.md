@@ -41,7 +41,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] No introducir SW-PL.
 - [ ] PC-IT .30.10; DC01 .50.10; FS01 .50.11; WEB01 .100.10.
 - [ ] WEB01 debe aparecer en DMZ/VLAN100.
-- [ ] Confirmar el mecanismo real de impresión antes de nombrar CUPS/RAW/LPR/GPO.
+- [x] Impresión verificada: PRN-01 Debian 192.168.60.10/VLAN60 ejecuta CUPS; cola `PDF` mediante `cups-pdf:/`; IPP/TCP 631 es el servicio usado. TCP/9100 no tiene servicio escuchando y no se atribuye su fallo al firewall.
 - [ ] Documentar DHCP y DNS solo según configuración comprobada.
 - [ ] Mantener router-on-a-stick como decisión de diseño y explicar el trade-off.
 - [ ] Documentar SPOF de OPNsense/SW-CPD como limitación.
@@ -60,13 +60,13 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P04 trunks a plantas: extremos PB/P1/P2 verificados UP, 1 Gb/s y VLAN permitidas coherentes.
 - [x] P05 gestión VLAN70: PC-IT 192.168.30.10 autorizado a administrar SW-CPD 192.168.70.10 por HTTPS; PC-Intervención 192.168.20.10 y PC-Urbanismo 192.168.30.20 verificados como orígenes no autorizados. Evidencias negativas definitivas obtenidas con ping directo a SW-CPD 192.168.70.10: PC-Intervención 192.168.20.10 y PC-Urbanismo 192.168.30.20, ambos con 4/4 timeouts (100 % pérdida).
 - [x] P06 DHCP WiFi: WIFI_CORP recibió 192.168.80.50/24 y WIFI_PUBLICA 192.168.90.50/24 mediante Kea; gateway/DHCP/DNS .80.1 y .90.1 respectivamente. Leases dinámicos confirmados en OPNsense. ICMP a los gateways no respondió y se conserva como observación complementaria, no como criterio de fallo de DHCP.
-- [ ] P07 AD/DNS.
-- [ ] P08 Debian integrado en AD.
-- [ ] P09 Samba autorizado.
-- [ ] P10 Samba denegado/permisos.
-- [ ] P11 administración autorizada.
-- [ ] P12 default-deny.
-- [ ] P13 impresión segmentada.
+- [x] P07 AD/DNS: PC-POL-01 192.168.40.10 usa DNS 192.168.50.10; resolución de dominio/SRV, TCP 53/88/389/445 y `nltest /dsgetdc` validados. ICMP al DC permanece bloqueado por política y no se usa como criterio de fallo.
+- [x] P08 Debian integrado en AD: SRV-FS01 192.168.50.11 validado con `net ads testjoin`, winbind/smbd activos, resolución de usuarios/grupos y conexión al dominio AYTORIESGOSA.
+- [x] P09 Samba autorizado: `aytoriesgosa\\policia.tfg` accede a `\\192.168.50.11\\Policia`, crea y lee el fichero de prueba.
+- [x] P10 Samba denegado/permisos: `aytoriesgosa\\intervencion.tfg` alcanza TCP/445 pero recibe acceso denegado al recurso `Policia` y al fichero creado en P09.
+- [x] P11 administración autorizada: PC-IT 192.168.30.10 validó administración de OPNsense por TCP/80, SW-CPD por 443, FS01 por SSH/SMB y WEB01 por SSH/HTTPS; accesos SSH funcionales comprobados.
+- [x] P12 default-deny: PC-Urbanismo 192.168.30.20 no alcanza gestión OPNsense/SW-CPD ni SSH de FS01/WEB01, pero conserva SMB autorizado a FS01. Comparación especialmente significativa al compartir VLAN30 con PC-IT.
+- [x] P13 impresión segmentada: PC-IT instaló la cola IPP de PRN-01 192.168.60.10:631; CUPS procesó `PDF-4` de `informatica.TFG` y CUPS-PDF generó el `job_4.pdf` correspondiente.
 - [ ] P14 WiFi pública aislada + Internet.
 - [ ] P15 WiFi corporativa.
 - [ ] P16 DMZ.
@@ -85,10 +85,11 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Guardar interfaces/VLAN, aliases, reglas representativas, gateways/WAN_FAILOVER, WireGuard y DNS cuando sean evidencia.
 - [x] Guardar VLAN/trunks y configuración relevante de Aruba para P01-P04.
 - [ ] Conservar nombres de evidencias P01-P04 y revisar selección final evitando duplicados.
+- [x] P13: evidencias obtenidas: `P13_EV01_identidad_pcit.png`; `P13_EV01_prn01_cups_servicio_impresion.png`; `P13_EV02_conectividad_pcit_prn01_ipp.png`; `P13_EV03a_impresora_instalada_pcit.png`; `P13_EV03b_acceso_cups_desde_pcit.png`; `P13_EV04_trabajo_pcit_procesado_prn01.png`. Renumerar en el inventario final si se desea evitar dos EV01.
 - [x] P05: evidencias definitivas: `P05_EV01_configuracion_pcit.png`; `P05_EV02_acceso_gestion_sw-cpd.png`; `P05_EV03_bloqueo_acceso_gestion_desde_usuario_01.png` (Intervención VLAN20 -> 192.168.70.10 bloqueado); `P05_EV03_bloqueo_acceso_gestion_desde_usuario_02.png` (Urbanismo VLAN30 -> 192.168.70.10 bloqueado).
 - [x] P06: `P06_EV01_dhcp_wifi_corporativa.png` (192.168.80.50); `P06_EV03_dhcp_wifi_publica.png` (192.168.90.50); `P06_EV05_leases_dhcp_opnsense.png` (Kea confirma ambas concesiones dinámicas). Conservar `P06_EV02_gateway_wifi_corporativa.png` y `P06_EV04_gateway_wifi_publica.png` como observación complementaria de ICMP bloqueado, no como fallo de P06.
-- [ ] Incorporar capturas PC-IT→DC01 como candidata P07 tras asignar EV correcto.
-- [ ] No considerar incidencia el timeout producido porque DC01 estaba apagado.
+- [x] P07: conservar como evidencia positiva resolución DNS/SRV, identidad de dominio, pruebas TCP 53/88/389/445 y `nltest`; no usar el ICMP bloqueado como prueba principal.
+- [x] No considerar incidencia el timeout previo producido porque DC01 estaba apagado.
 - [ ] Evitar capturas redundantes.
 - [ ] Wireshark solo cuando aporte evidencia.
 - [ ] Sanear información sensible en capturas y exports.
