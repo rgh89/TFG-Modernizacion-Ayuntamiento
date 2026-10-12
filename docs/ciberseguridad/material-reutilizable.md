@@ -10,7 +10,7 @@ El objetivo es evitar reconstruir el escenario desde cero. El TFG actual sigue c
 
 El escenario municipal ya proporciona activos susceptibles de inventario y clasificación:
 - firewall OPNsense;
-- switches gestionados SW-CPD, SW-PB, SW-P1 y SW-P2;
+- switches gestionados SW-CPD, SW-PBJ, SW-P1 y SW-P2;
 - puntos de acceso;
 - servidor de dominio/DNS SRV-DC01;
 - servidor de ficheros SRV-FS01;
