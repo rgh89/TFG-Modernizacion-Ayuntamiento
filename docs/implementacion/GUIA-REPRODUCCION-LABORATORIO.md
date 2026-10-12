@@ -23,9 +23,9 @@ Esta guía resume los elementos mínimos necesarios para reconstruir el escenari
 | VMnet1 | auxiliar | red OOB/auxiliar del laboratorio |
 | TRUNK-FW-SWCPD | LAN Segment | trunk 802.1Q FW-CPD ↔ SW-CPD |
 | WAN_BACKUP | Bridged | WAN de respaldo sobre adaptador Wi-Fi físico |
-| TRUNK-CPD-PBJ | LAN Segment | SW-CPD ↔ SW-PBJ |
-| TRUNK-CPD-P1 | LAN Segment | SW-CPD ↔ SW-P1 |
-| TRUNK-CPD-P2 | LAN Segment | SW-CPD ↔ SW-P2 |
+| TRUNK-SWCPD-SWPBJ | LAN Segment | SW-CPD ↔ SW-PBJ |
+| TRUNK-SWCPD-SWP1 | LAN Segment | SW-CPD ↔ SW-P1 |
+| TRUNK-SWCPD-SWP2 | LAN Segment | SW-CPD ↔ SW-P2 |
 
 Los segmentos de impresora deben permanecer separados por planta para evitar reproducir el bucle L2 documentado en INC-01.
 
