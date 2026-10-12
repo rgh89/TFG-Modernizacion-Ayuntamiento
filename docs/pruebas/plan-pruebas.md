@@ -37,7 +37,7 @@ Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, p
 
 ## Estado de ejecución a 2026-10-12
 
-P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17 y P18 quedan cerradas con resultado PASS. P19 permanece pendiente.
+P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17, P18 y P19 quedan cerradas con resultado PASS. La campaña P01-P19 queda finalizada: P01-P15 PASS, P16 PARCIAL, P17-P19 PASS.
 
 P14 validó PC-WIFI-PUBLICO en `192.168.90.50/24`, con gateway y DNS `192.168.90.1`. Tras corregir la precedencia de la regla DNS documentada en INC-10, el cliente resolvió `google.com` mediante OPNsense, estableció HTTPS a Internet y navegó correctamente. Se verificó además el aislamiento: DC01 `192.168.50.10:53`, FS01 `192.168.50.11:445`, SW-CPD `192.168.70.10:443` y WEB01 `192.168.100.10:443` resultaron inaccesibles; el intento HTTPS a WEB01 desde navegador terminó en timeout.
 
@@ -76,3 +76,12 @@ P18 se cierra como **PASS**. `WAN_FAILOVER` se verificó con `WAN_DHCP` Tier 1, 
 No se registra tiempo de conmutación/recuperación porque no se midió de forma reproducible. P18 demuestra continuidad básica de salida y failback automático al Tier 1; no demuestra continuidad transparente de sesiones WireGuard establecidas.
 
 Evidencias: `P18_EV01_gateways_estado_inicial.png`, `P18_EV02_grupo_gateway_failover.png`, `P18_EV03_conectividad_wan_principal.png`, `P18_EV04_failover_wan_principal_caida.png`, `P18_EV05_conectividad_wan_backup.png`, `P18_EV06_failback_wan_principal_recuperada.png` y `P18_EV07_conectividad_tras_failback.png`.
+
+
+## Cierre P19 — Persistencia y reproducibilidad (2026-10-12)
+
+P19 se cierra como **PASS**. Se documentaron el inventario final de VMware Workstation Pro 26H1, VMnet8 NAT, WAN_BACKUP bridged, el LAN Segment `TRUNK-FW-SWCPD`, los cuatro adaptadores de FW-CPD, la correspondencia em0-em3, wg0 y VLAN10-100. Se obtuvieron evidencias de versión y backup/exportación de OPNsense. En los cuatro switches AOS-CX se ejecutó `write memory` y en SW-CPD se contrastó la configuración persistente mediante `show startup-config`.
+
+El XML completo de OPNsense no se versiona sin saneado cuando contiene secretos. La reproducibilidad se refiere al escenario virtual documentado y no garantiza direcciones DHCP externas idénticas en otro anfitrión.
+
+Evidencias principales: `P19_EV01_inventario_vmware_laboratorio.png`, `P19_EV02_redes_vmware_vmnet.png`, `P19_EV03_adaptadores_vmware_opnsense.png`, `P19_EV04_asignacion_interfaces_opnsense.png`, `P19_EV05_vlans_opnsense.png`, capturas de persistencia de los cuatro switches, `P19_EV07_version_opnsense.png`, `P19_EV08_backup_configuracion_opnsense.png` y `P19_EV09_startup_config_sw_cpd.png`.
