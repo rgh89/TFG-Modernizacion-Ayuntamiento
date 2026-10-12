@@ -6,7 +6,7 @@ Los planos son **orientativos y no están a escala**. Su finalidad es relacionar
 
 ## Figuras previstas
 
-- `planta-baja.png`: Registro, Tributos/Recaudación, atención al ciudadano y Policía Local; armario SW-PB, AP-01 y AP-04 e impresoras de la planta.
+- `planta-baja.png`: Registro, Tributos/Recaudación, atención al ciudadano y Policía Local; armario SW-PBJ, AP-01 y AP-04 e impresoras de la planta.
 - `planta-1.png`: Secretaría/Alcaldía, Intervención/Tesorería y RRHH; armario SW-P1, AP-02 e impresora.
 - `planta-2.png`: Urbanismo, Informática y CPD; armario SW-P2, AP-03, impresora y elementos principales del CPD.
 - `policia-local.png`: detalle ampliado de la zona de Policía Local y su infraestructura.
