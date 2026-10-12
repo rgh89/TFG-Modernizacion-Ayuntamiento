@@ -91,7 +91,9 @@ Usarlo solo donde aporte evidencia adicional: una captura representativa de trun
 - P07-P13: cerradas y superadas con las evidencias funcionales consolidadas en el registro maestro.
 - P14: cerrada y superada. WIFI_PUBLICA obtiene 192.168.90.50/24, resuelve mediante 192.168.90.1, navega por Internet y queda aislada de DC01, FS01, gestión y DMZ. La incidencia de precedencia de la regla DNS se resolvió y queda documentada como INC-10.
 - P15: cerrada y superada. WIFI_CORP obtiene 192.168.80.50/24, resuelve el dominio mediante DC01 y nombres externos mediante OPNsense; alcanza FS01/SMB y PRN-01/IPP-CUPS, accede funcionalmente a CUPS, mantiene bloqueada la gestión y dispone de acceso HTTPS a WEB01/DMZ e Internet.
-- P16-P19: pendientes de cierre formal.
+- P16: cerrada como PARCIAL por limitación experimental de la topología WAN simulada; DNAT, llegada del SYN y aislamiento DMZ demostrados, sin handshake externo completo.
+- P17: cerrada y superada. WireGuard activo; SMB a FS01 permitido; DC01 y Gestión bloqueados; DNS e Internet por el túnel validados y correlacionados con reglas/Live View.
+- P18-P19: pendientes de cierre formal.
 
 ## Resultados ya validados durante la implementación
 
@@ -154,3 +156,12 @@ Esta revisión se conserva como **control de calidad y preparación de defensa**
 - **Google Drive:** se prevé mantener una copia de las VM del laboratorio en Google Drive como material complementario para revisión/reproducción, siempre que las condiciones de licencia de cada sistema permitan su redistribución. GitHub continuará almacenando documentación, configuraciones saneadas y evidencias, no las VM completas.
 - **Saneamiento y licencias:** antes de compartir una VM se revisarán credenciales, claves privadas, secretos de WireGuard, tokens y cualquier otro dato sensible. También se comprobarán las condiciones de redistribución de Windows Server, Aruba y del resto de imágenes/software empleados. Si una licencia no permite compartir una VM, se conservará para uso propio y se facilitarán únicamente la configuración y el procedimiento de reconstrucción permitidos.
 - **P19 / reproducibilidad:** comprobar antes del cierre que existen configuraciones finales saneadas de OPNsense y Aruba, documentación de versiones y redes VMware, y una estrategia de conservación que permita reconstruir el entorno aunque la evaluación de Windows Server haya expirado.
+
+
+### P16 — cierre PARCIAL (2026-10-12)
+
+Se verificaron WEB01/HTTPS, acceso desde red autorizada, DNAT `WAN_BACKUP:443 → 192.168.100.10:443`, PASS de firewall, llegada del SYN a WEB01 (`SYN-RECV`) y aislamiento DMZ hacia los destinos internos probados. El three-way handshake desde el cliente externo simulado no se completó. Se documenta como limitación experimental de la topología WAN simulada, sin afirmar una causa exacta no capturada extremo a extremo.
+
+### P17 — cierre PASS (2026-10-12)
+
+PC-VPN-01 estableció WireGuard como `10.10.100.2/32` con DNS `10.10.100.1`, full tunnel, handshake reciente y tráfico bidireccional. FS01:445 resultó permitido; DC01:53 y Gestión:443 bloqueados; `google.com:443` resultó accesible mediante la interfaz VPN. Live View correlacionó SMB con `VPN_SMB` y DNS/Internet con `VPN_INTERNET`; la política conserva `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET`. Evidencias: `P17_EV01_identidad_estado_wireguard_01.png`, `P17_EV02_acceso_smb_vpn_01.png`, `P17_EV03_bloqueo_redes_vpn_01.png`, `P17_EV04_internet_dns_vpn.png`, `P17_EV05_politica_firewall_wireguard.png`, `P17_EV06_Live View.png`.
