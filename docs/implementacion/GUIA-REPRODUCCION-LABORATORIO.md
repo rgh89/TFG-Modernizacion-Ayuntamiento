@@ -12,7 +12,7 @@ Esta guía resume los elementos mínimos necesarios para reconstruir el escenari
 - SRV-DC01: Windows Server 2022, AD DS y DNS.
 - SRV-FS01: Debian 13, Samba/Winbind.
 - SRV-WEB01: Debian 13, Apache.
-- PRN-01: Debian, CUPS.
+- PRN-01: Debian 13, CUPS.
 - Clientes Windows representativos para VLAN cableadas, Wi-Fi y WireGuard.
 
 ## 3. Redes VMware
