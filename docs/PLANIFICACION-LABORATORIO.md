@@ -165,3 +165,8 @@ Las secciones anteriores se conservan como bitácora histórica y no representan
 4. Completar capítulo 7 de la memoria.
 5. Desarrollar estado del arte y referencias.
 6. Redactar discusión y conclusiones a partir de resultados reales.
+
+
+## Cierre definitivo de laboratorio — 12/10/2026
+
+La bitácora anterior se conserva como histórico. La implementación y la campaña experimental están cerradas. Resultado consolidado: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P19 acredita inventario, persistencia y reproducibilidad; no quedan pruebas técnicas obligatorias. La fase siguiente es la redacción y revisión académica de la memoria, discusión, conclusiones, anexos y referencias. El switch de planta baja se denomina definitivamente **SW-PBJ**.
