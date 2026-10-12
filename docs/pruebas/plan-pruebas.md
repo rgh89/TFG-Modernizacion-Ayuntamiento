@@ -37,7 +37,7 @@ Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, p
 
 ## Estado de ejecución a 2026-10-12
 
-P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17-P19 permanecen pendientes.
+P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17 queda cerrada con resultado PASS. P18-P19 permanecen pendientes.
 
 P14 validó PC-WIFI-PUBLICO en `192.168.90.50/24`, con gateway y DNS `192.168.90.1`. Tras corregir la precedencia de la regla DNS documentada en INC-10, el cliente resolvió `google.com` mediante OPNsense, estableció HTTPS a Internet y navegó correctamente. Se verificó además el aislamiento: DC01 `192.168.50.10:53`, FS01 `192.168.50.11:445`, SW-CPD `192.168.70.10:443` y WEB01 `192.168.100.10:443` resultaron inaccesibles; el intento HTTPS a WEB01 desde navegador terminó en timeout.
 
@@ -60,3 +60,10 @@ P16 se cierra como **PARCIAL**. Se verificaron WEB01 `192.168.100.10/24`, Apache
 No se consiguió completar el three-way handshake TCP desde el cliente externo simulado. El resultado se atribuye a una **limitación del entorno experimental/topología WAN simulada**, sin afirmar una causa exacta del camino de retorno al no haberse capturado el SYN-ACK extremo a extremo. Para una reproducción completa sería necesario un segmento externo con separación L3 más fiel, por ejemplo mediante un router externo físico o virtual. Se decide no introducir esa complejidad únicamente para forzar un PASS ni alterar la arquitectura estable ya validada.
 
 Evidencias a conservar: `P16_EV01_identidad_servicios_web01.png`, `P16_EV02_aislamiento_dmz_red_interna.png`, `P16_EV03_acceso_https_web01_desde_red_autorizada.png`, `P16_EV04_dnat_https_web01_firewall.png` y `P16_DIAG01_web01_syn_recv_dnat_https.png`.
+
+
+## Cierre P17 — WireGuard y mínimo privilegio (2026-10-12)
+
+P17 se cierra como **PASS**. PC-VPN-01 estableció el túnel WireGuard con dirección `10.10.100.2/32`, DNS `10.10.100.1`, `AllowedIPs 0.0.0.0/0, ::/0`, handshake reciente y transferencia bidireccional. El servicio autorizado SMB hacia SRV-FS01 `192.168.50.11:445` devolvió `TcpTestSucceeded: True`. Los accesos a SRV-DC01 `192.168.50.10:53` y Gestión `192.168.70.10:443` devolvieron `False`, conforme a la política de mínimo privilegio. `google.com` resolvió mediante `10.10.100.1` tras un timeout inicial del resolvedor y HTTPS a `google.com:443` devolvió `True` usando `InterfaceAlias VPN` y origen `10.10.100.2`. Live View confirmó el flujo SMB bajo `VPN_SMB` y el tráfico DNS/Internet bajo `VPN_INTERNET`. La política observada mantiene el orden `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET`.
+
+Evidencias finales: `P17_EV01_identidad_estado_wireguard_01.png` (estado del túnel), `P17_EV02_acceso_smb_vpn_01.png` (SMB autorizado), `P17_EV03_bloqueo_redes_vpn_01.png` (DC01 y Gestión bloqueados), `P17_EV04_internet_dns_vpn.png` (DNS e Internet por VPN), `P17_EV05_politica_firewall_wireguard.png` (reglas) y `P17_EV06_Live View.png` (correlación de tráfico y reglas). La captura previa de SMB con resultado `False`, obtenida mientras FS01 no estaba disponible, no se usa como evidencia final ni se registra como incidencia.
