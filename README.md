@@ -7,7 +7,7 @@ El proyecto diseña, implementa y valida experimentalmente una arquitectura de r
 ## Solución implementada
 
 - OPNsense como gateway, firewall inter-VLAN y punto de control.
-- AOS-CX Switch Simulator para SW-CPD, SW-PB, SW-P1 y SW-P2.
+- AOS-CX Switch Simulator para SW-CPD, SW-PBJ, SW-P1 y SW-P2.
 - VLAN 10, 20, 30, 40, 50, 60, 70, 80, 90 y 100.
 - VLAN70 para gestión de infraestructura.
 - VLAN80 WIFI_CORP y VLAN90 WIFI_PUBLICA con DHCP.
@@ -22,7 +22,7 @@ FortiGate-VM fue evaluado inicialmente, pero se descartó para la validación pr
 
 ## Validación
 
-La campaña experimental se estructura mediante P01-P19. Cada prueba debe vincular resultado esperado, resultado observado y evidencia. Las pruebas y evidencias finales se mantienen en `docs/pruebas/` y `docs/evidencias/`.
+La campaña experimental P01-P19 está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P16 conserva como limitación experimental la imposibilidad de completar el handshake externo de la publicación DMZ en la topología WAN simulada, sin convertir esa limitación en un resultado positivo. Las pruebas y evidencias finales se mantienen en `docs/pruebas/` y `docs/evidencias/`.
 
 ## Alcance
 
