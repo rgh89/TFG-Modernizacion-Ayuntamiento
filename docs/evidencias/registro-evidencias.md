@@ -109,3 +109,10 @@ La guía de ejecución, nombres de archivo y ubicación de cada evidencia se man
 ## Evidencias formales P15
 
 - **P15 — PASS:** `P15_EV01_identidad_wifi_corporativa.png` acredita PC-WIFI-CORPORATIVO en 192.168.80.50/24; `P15_EV02_dns_corporativo_wifi.png` demuestra resolución de `aytoriesgosa.local` mediante SRV-DC01 y resolución externa mediante 192.168.80.1, además de DC01:53 permitido; `P15_EV03_servicios_corporativos_wifi.png` demuestra FS01:445 y PRN-01:631 permitidos; `P15_EV04_bloqueo_gestion_wifi.png` demuestra SW-CPD:443 bloqueado; `P15_EV05_dmz_wifi_corporativa.png` demuestra WEB01/DMZ:443 permitido; `P15_EV06_internet_wifi_corporativa.png` demuestra HTTPS a Internet; `P15_EV08_acceso_cups_wifi_corporativa.png` demuestra acceso funcional a CUPS. La captura de solicitud de credenciales Samba desde un cliente no unido al dominio no se utiliza como prueba de autenticación completada.
+
+
+### Cierre de evidencias P16-P17 — 2026-10-12
+
+P16 queda cerrada como **PARCIAL** por limitación experimental de la topología WAN simulada. Se conservan como evidencia WEB01/HTTPS, aislamiento DMZ, acceso autorizado, DNAT/PASS y `SYN-RECV`. No se afirma una causa exacta del retorno no capturada extremo a extremo.
+
+P17 queda cerrada con **PASS**. Las evidencias muestran túnel WireGuard activo, `10.10.100.2/32`, DNS `10.10.100.1`, handshake y tráfico; SMB a FS01:445 permitido; DC01:53 y Gestión:443 bloqueados; DNS e Internet HTTPS por la VPN; política de firewall y Live View. La captura de SMB fallida tomada con FS01 no disponible se descarta como evidencia final y no constituye incidencia.
