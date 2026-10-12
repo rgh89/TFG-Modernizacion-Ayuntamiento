@@ -1,19 +1,18 @@
 # Borrador vivo de la memoria del TFG
 
-> **Área de trabajo temporal — TFG Tipo B: Investigación aplicada.** Estos documentos sirven para redactar y revisar progresivamente los apartados de la memoria antes de trasladarlos al documento académico definitivo.
+> **Área de trabajo — TFG Tipo B: Investigación aplicada.** Estos documentos sirven para consolidar la memoria académica definitiva a partir del laboratorio y de la campaña P01-P19 ya finalizados.
 
 ## Criterio de trabajo
 
-- El trabajo se redactará y evaluará como **investigación aplicada**, no como un TFG Tipo A de desarrollo técnico.
+- El trabajo se redacta y evalúa como **investigación aplicada**, no como una simple descripción de infraestructura.
 - El laboratorio municipal constituye el entorno experimental sobre el que se contrastan las preguntas de investigación y las hipótesis.
 - GitHub actúa como borrador vivo, repositorio técnico y soporte de reproducibilidad.
 - La documentación técnica detallada permanece en `docs/implementacion`, `docs/arquitectura` y el resto de carpetas técnicas.
-- Los resultados se completarán únicamente con pruebas realmente ejecutadas.
-- P01-P19 constituye la batería experimental principal y ha generado el conjunto estructurado de resultados.
-- Cada conclusión deberá poder trazarse hasta una pregunta/hipótesis, una prueba y una evidencia.
-- Las referencias bibliográficas y figuras se adaptarán al formato exigido por la plantilla definitiva.
+- P01-P19 constituye la batería experimental principal y ya está cerrada.
+- Cada conclusión debe poder trazarse hasta una pregunta/hipótesis, una prueba y una evidencia.
+- Las referencias, figuras y tablas se adaptarán al formato exigido por la plantilla definitiva.
 
-## Estructura de trabajo
+## Estructura canónica
 
 1. Introducción y motivación.
 2. Estado del arte / marco tecnológico.
@@ -47,34 +46,53 @@ Discusión y conclusiones
 Memoria Word definitiva
 ```
 
-La finalidad es mantener alineados el trabajo técnico y la metodología de investigación exigida para la tipología B, evitando convertir la memoria en una simple descripción de infraestructura.
+## Estado de consolidación — 12/10/2026
 
-
-## Estado de revisión — 08/10/2026
-
-La estructura canónica de la memoria es la numerada 00-13 descrita en este README. Existen archivos históricos con numeración duplicada (`02-preguntas-investigacion-hipotesis.md`, `03-metodologia.md`, `05-discusion.md`, `07-conclusiones-trabajo-futuro.md`, `08-referencias.md` y `09-declaracion-ia.md`) que deben considerarse borradores anteriores y no capítulos canónicos.
+La campaña experimental está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P16 permanece como resultado parcial documentado por limitación del entorno experimental; no se fuerza su conversión a PASS.
 
 ### Estado por capítulo
 
-- 00 Resumen/Abstract: base válida; completar al final con resultados reales.
-- 01 Introducción: base sólida y alineada con investigación aplicada.
-- 02 Estado del arte: pendiente de desarrollo bibliográfico; es el mayor vacío actual.
-- 03 RQ/H/objetivos: estructura válida; campaña P01-P19 ya disponible para cerrar trazabilidad.
-- 04 Metodología: suficientemente desarrollada para iniciar la campaña experimental.
-- 05 Diseño: actualizado con VLAN100 DMZ, WireGuard y doble WAN.
-- 06 Implementación: actualizado al estado funcional final del laboratorio.
-- 07 Experimentos/resultados: campaña P01-P19 consolidada; revisar únicamente coherencia editorial y trazabilidad.
-- 08 Discusión: P01-P19 ya disponible; pendiente consolidar la discusión final.
-- 09 Reproducibilidad: base válida; completar dataset/artefactos finales.
-- 10 Conclusiones: no cerrar antes del contraste de H1-H3.
-- 11 Referencias: pendiente de poblar en paralelo al desarrollo del estado del arte.
-- 12 Declaración IA: revisar contra la normativa/plantilla final de Mundae antes de entrega.
-- 13 Anexos: completar con matriz, plan P01-P19, configuraciones y evidencias finales.
+- **00 Resumen/Abstract:** base existente; revisar al final cuando el texto definitivo esté estabilizado.
+- **01 Introducción:** base válida; revisión editorial final pendiente.
+- **02 Estado del arte:** principal vacío de contenido; requiere desarrollo y bibliografía realmente consultada.
+- **03 RQ/H/objetivos:** capítulo canónico `03-preguntas-hipotesis-objetivos.md`.
+- **04 Metodología:** capítulo canónico `04-metodologia.md`.
+- **05 Diseño:** base desarrollada y alineada con la arquitectura final.
+- **06 Implementación:** base desarrollada; requiere revisión editorial y selección de figuras.
+- **07 Experimentos/resultados:** P01-P19 consolidados; requiere maquetación y referencias cruzadas.
+- **08 Discusión:** consolidada a partir de los resultados finales; pendiente contraste bibliográfico tras cerrar capítulo 2.
+- **09 Reproducibilidad:** base desarrollada; revisar coherencia con P19 y anexos.
+- **10 Conclusiones:** primera versión final redactada a partir de P01-P19; revisar después del estado del arte/discusión bibliográfica.
+- **11 Referencias:** pendiente de poblar con fuentes realmente consultadas.
+- **12 Declaración IA:** pendiente de adaptar exactamente a la plantilla/normativa de Mundae.
+- **13 Anexos:** estructura A-D definida; selección de evidencias controlada por la matriz maestra de maquetación.
 
-### Prioridades
+## Archivos históricos no canónicos
 
-1. Consolidar discusión, conclusiones, anexos y referencias a partir de P01-P19 ya ejecutada.
-2. Desarrollar capítulo 2 con bibliografía realmente consultada.
-3. Poblar referencias conforme se redacta el marco tecnológico.
-4. Completar capítulo 7 prueba a prueba.
-5. Redactar discusión y conclusiones solo cuando exista evidencia suficiente.
+Se conservan por trazabilidad, pero **no deben incorporarse directamente al documento final**:
+
+- `02-preguntas-investigacion-hipotesis.md`
+- `03-metodologia.md`
+- `05-discusion.md`
+- `07-conclusiones-trabajo-futuro.md`
+- `08-referencias.md`
+- `09-declaracion-ia.md`
+- `borrador-memoria.md`
+
+Su contenido útil se integra, cuando procede, en los capítulos canónicos. No se eliminan a ciegas para conservar el historial del trabajo.
+
+## Maquetación y evidencias
+
+`MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md` define qué evidencias son candidatas para el cuerpo, cuáles se trasladan al Anexo A y cuáles pueden permanecer únicamente como material complementario en Git.
+
+La numeración de figuras y tablas no se fijará manualmente en Markdown. Se generará en el documento final mediante captions y referencias cruzadas para permitir índice general, índice de figuras, índice de tablas y relación de anexos.
+
+## Prioridades actuales
+
+1. Desarrollar el estado del arte con bibliografía académica/oficial verificable.
+2. Consolidar referencias y citas.
+3. Revisar discusión frente al marco tecnológico.
+4. Revisar implementación y reproducibilidad para eliminar texto provisional.
+5. Seleccionar físicamente las evidencias/figuras del cuerpo y anexos.
+6. Revisar Resumen/Abstract al final.
+7. Trasladar la estructura consolidada a la plantilla Word definitiva.
