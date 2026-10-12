@@ -189,8 +189,8 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
   - [ ] AOS-CX: conservar configuración final de VLAN, puertos access/trunk, gestión y LLDP; guardar con `write memory` antes de la captura/exportación.
   - [ ] Windows Server: evidencias/configuración reproducible de AD DS, DNS, dominio, OU/grupos/usuarios representativos y equipos unidos; GPO solo si están realmente implementadas y probadas.
   - [ ] Linux: documentar configuración relevante de Samba/Winbind, CUPS/IPP y Apache/WEB01.
-  - [ ] Crear `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md` con requisitos, versiones, orden de construcción, direccionamiento, redes VMware, configuración de equipos y procedimiento para ejecutar P01-P19.
-  - [ ] Separar claramente evidencias de funcionamiento P01-P19 de evidencias de construcción/reproducibilidad.
+  - [x] Crear `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md` con requisitos, versiones, orden de construcción, direccionamiento, redes VMware, configuración de equipos y procedimiento para ejecutar P01-P19.
+  - [x] Separar evidencias de funcionamiento P01-P19 de evidencias de construcción/reproducibilidad mediante plan/registro de evidencias y guía P19.
   - [x] P19 cierra persistencia y reproducibilidad y contrasta el estado documentado con el laboratorio final.
   - [ ] No incluir contraseñas, claves privadas de WireGuard ni otros secretos en Git.
 - [ ] Comprobar que la memoria coincide con el commit final.
