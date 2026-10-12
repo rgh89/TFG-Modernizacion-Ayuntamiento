@@ -1,3 +1,5 @@
+> **Documento histórico.** Refleja el estado y diagnóstico del laboratorio a 29/09 y sus actualizaciones de transición. No debe utilizarse como estado final. La referencia vigente es la campaña P01-P19 cerrada y `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md`. La nomenclatura final del switch de planta baja es `SW-PBJ`.
+
 # Estado del laboratorio — 29/09/2026
 
 ## Objetivo de la sesión
