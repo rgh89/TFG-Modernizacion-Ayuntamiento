@@ -34,7 +34,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] No usar revisiones externas de IA como fuente académica.
 
 ## 4. Coherencia técnica
-- [ ] OPNsense: em0 WAN/VMnet8; em1 LAN auxiliar/VMnet1; em2 trunk SW-CPD; em3 WAN_BACKUP/VMnet9.
+- [ ] OPNsense: em0 WAN/VMnet8; em1 LAN auxiliar/VMnet1; em2 trunk `TRUNK-FW-SWCPD`; em3 WAN_BACKUP sobre red VMware `WAN_BACKUP` en puente Wi-Fi.
 - [ ] No describir em3 como VLAN70.
 - [ ] Revisar VLAN10-100, gateways y direccionamiento final.
 - [ ] Gestión: SW-CPD .70.10; SW-PB .70.11; SW-P1 .70.12; SW-P2 .70.13.
@@ -72,7 +72,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P16 DMZ — PARCIAL: WEB01/HTTPS, DNAT, paso por firewall, llegada del SYN (`SYN-RECV`) y aislamiento DMZ demostrados; no se completó el handshake externo por limitación experimental de la topología WAN simulada, sin atribuir una causa exacta no capturada extremo a extremo.
 - [x] P17 WireGuard — PASS: túnel activo `10.10.100.2/32`, DNS `10.10.100.1`, handshake y tráfico RX/TX; SMB a FS01:445 permitido; DC01:53 y Gestión:443 bloqueados; resolución DNS e Internet HTTPS por el túnel validados; reglas `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET` y Live View correlacionados.
 - [x] P18 failover/failback — PASS: WAN_DHCP Tier 1 y WAN_BACKUP_DHCP Tier 2; IP pública 2.155.114.153 en estado normal, 77.211.5.162 durante caída de WAN principal y retorno a 2.155.114.153 tras recuperación; DNS y HTTPS permanecieron operativos. Sin tiempo de recuperación declarado al no haberse medido de forma reproducible.
-- [ ] P19 persistencia/reproducibilidad.
+- [x] P19 persistencia/reproducibilidad — PASS: inventario VMware, redes virtuales, vNIC de FW-CPD, asignación em0-em3/wg0, VLAN10-100, versión/backup OPNsense, `write memory` en los cuatro AOS-CX y `startup-config` de SW-CPD evidenciados.
 - [ ] Para cada PXX registrar esperado, observado, PASS/FAIL, evidencia y RQ/H cuando proceda.
 - [ ] No repetir pruebas ya validadas salvo necesidad de evidencia.
 - [ ] Nmap solo focalizado si refuerza verificación de exposición.
@@ -105,7 +105,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] RQ2/H2: P07-P13 y P16-P17 cuando corresponda.
 - [ ] RQ3/H3: P06, P14, P15.
 - [ ] P18 sigue como disponibilidad complementaria.
-- [ ] P19 cubre persistencia/reproducibilidad.
+- [x] P19 cubre persistencia/reproducibilidad.
 - [ ] Discusión: esperado frente a observado, desviaciones y limitaciones.
 - [ ] Conclusiones solo tras resolver H1-H3.
 - [ ] Revisar Resumen/Abstract al final.
