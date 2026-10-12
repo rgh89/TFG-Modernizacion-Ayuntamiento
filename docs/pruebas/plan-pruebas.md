@@ -80,8 +80,8 @@ Evidencias: `P18_EV01_gateways_estado_inicial.png`, `P18_EV02_grupo_gateway_fail
 
 ## Cierre P19 — Persistencia y reproducibilidad (2026-10-12)
 
-P19 se cierra como **PASS**. Se documentaron el inventario final de VMware Workstation Pro 26H1, VMnet8 NAT, WAN_BACKUP bridged, el LAN Segment `TRUNK-FW-SWCPD`, los cuatro adaptadores de FW-CPD, la correspondencia em0-em3, wg0 y VLAN10-100. Se obtuvieron evidencias de versión y backup/exportación de OPNsense. En los cuatro switches AOS-CX se ejecutó `write memory` y en SW-CPD se contrastó la configuración persistente mediante `show startup-config`.
+P19 se cierra como **PASS**. Se documentaron el inventario final de VMware Workstation Pro 26H1, VMnet8 NAT, WAN_BACKUP bridged, el LAN Segment `TRUNK-FW-SWCPD`, los cuatro adaptadores de FW-CPD, la correspondencia em0-em3, wg0 y VLAN10-100. Se obtuvieron evidencias de versión y backup/exportación de OPNsense. En los cuatro switches AOS-CX se ejecutó `write memory` y se contrastaron `running-config` y `startup-config`, sin diferencias relevantes en la configuración documentada.
 
 El XML completo de OPNsense no se versiona sin saneado cuando contiene secretos. La reproducibilidad se refiere al escenario virtual documentado y no garantiza direcciones DHCP externas idénticas en otro anfitrión.
 
-Evidencias principales: `P19_EV01_inventario_vmware_laboratorio.png`, `P19_EV02_redes_vmware_vmnet.png`, `P19_EV03_adaptadores_vmware_opnsense.png`, `P19_EV04_asignacion_interfaces_opnsense.png`, `P19_EV05_vlans_opnsense.png`, capturas de persistencia de los cuatro switches, `P19_EV07_version_opnsense.png`, `P19_EV08_backup_configuracion_opnsense.png` y `P19_EV09_startup_config_sw_cpd.png`.
+Evidencias principales: `P19_EV01_inventario_vmware_laboratorio.png`, `P19_EV02_redes_vmware_vmnet.png`, `P19_EV03_adaptadores_vmware_opnsense.png`, `P19_EV04_asignacion_interfaces_opnsense.png`, `P19_EV05_vlans_opnsense.png`, capturas de persistencia de los cuatro switches, versión y backup de OPNsense, y evidencias finales de servidores y clientes representativos.
