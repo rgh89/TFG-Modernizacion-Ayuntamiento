@@ -19,7 +19,7 @@ El objetivo no es crear tutoriales extensos, sino registrar para cada VM:
 |---|---|---|
 | FW-CPD | Firewall OPNsense | `fw-cpd-opnsense.md` |
 | SW-CPD | Switching AOS-CX | Pendiente |
-| SW-PB | Switching AOS-CX | Pendiente |
+| SW-PBJ | Switching AOS-CX | Pendiente |
 | SW-P1 | Switching AOS-CX | Pendiente |
 | SW-P2 | Switching AOS-CX | Pendiente |
 | SRV-DC01 | AD DS + DNS | Pendiente |
