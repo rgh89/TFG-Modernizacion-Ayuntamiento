@@ -1,6 +1,6 @@
 # 7. Experimentos y resultados
 
-> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P15 se encuentran cerradas y P16-P19 permanecen pendientes de cierre formal.
+> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P15 y P17 se encuentran cerradas con PASS, P16 se cierra como PARCIAL por limitación experimental documentada y P18-P19 permanecen pendientes de cierre formal.
 
 ## 7.1 Criterio de registro
 
@@ -96,7 +96,7 @@ La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.m
 - **P14 — PASS:** PC-WIFI-PUBLICO obtuvo `192.168.90.50/24` con gateway/DNS `192.168.90.1`; tras corregir la precedencia de la regla DNS, resolvió `google.com`, estableció TCP/443 y navegó por Internet. Se verificó el aislamiento de DC01:53, FS01:445, SW-CPD:443 y WEB01:443; el acceso HTTPS a WEB01 desde navegador terminó en timeout. La desviación DNS y su corrección se documentan como INC-10.\n- **P13 — PASS:** PC-IT instaló mediante IPP la cola `PDF` publicada por CUPS en PRN-01 (192.168.60.10, VLAN60). TCP/631 resultó alcanzable. El trabajo `PDF-4`, asociado a `informatica.TFG`, fue procesado por CUPS y CUPS-PDF generó el fichero correspondiente `job_4.pdf`. TCP/9100 no dispone de servicio escuchando en PRN-01, por lo que su conexión fallida no se interpreta como bloqueo del firewall.
 - **P15 — PASS:** PC-WIFI-CORPORATIVO obtuvo `192.168.80.50/24`; resolvió `aytoriesgosa.local` mediante SRV-DC01 y nombres externos mediante OPNsense. Se verificaron DC01:53, FS01:445 y PRN-01:631 permitidos, acceso funcional a CUPS, SW-CPD/gestión:443 bloqueado, y WEB01/DMZ:443 e Internet:443 permitidos. La solicitud de credenciales Samba desde este cliente no unido al dominio no se usa como evidencia de autenticación completada, ya cubierta funcionalmente por P09/P10.
 
-P14-P19 permanecen pendientes de cierre formal. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
+P18-P19 permanecen pendientes de cierre formal. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
 
 ## 7.7 Incidencia INC-01: conectividad L2 no prevista en VMware
 
@@ -107,3 +107,18 @@ La causa fue la asociación de las interfaces virtuales de impresora de los tres
 La activación de STP no se presenta como corrección de esta incidencia: el problema era una topología virtual incorrecta. STP podrá evaluarse separadamente como mecanismo de protección.
 
 Los resultados agregados se calcularán únicamente a partir de pruebas realmente documentadas.
+
+
+### P16 — PARCIAL: publicación HTTPS en DMZ
+
+SRV-WEB01 (`192.168.100.10`) mantuvo Apache operativo en TCP/443 y el acceso desde una red interna expresamente autorizada resultó funcional. La publicación sobre WAN_BACKUP aplicó DNAT hacia `192.168.100.10:443` y Live View confirmó el paso permitido por OPNsense. En WEB01 se observaron conexiones en estado `SYN-RECV` procedentes del cliente externo simulado, demostrando que el SYN alcanzó el servidor. Desde WEB01 se verificó además el aislamiento hacia SRV-DC01, SRV-FS01 y Gestión.
+
+El cliente externo simulado no completó el three-way handshake TCP. La prueba se cierra como **PARCIAL** por una limitación del entorno experimental/topología WAN simulada. Las evidencias sitúan la desviación en el camino de retorno, pero no permiten atribuir de forma concluyente una causa concreta al no haberse capturado el SYN-ACK extremo a extremo. Una reproducción completa requeriría una separación L3 externa más fiel, por ejemplo mediante un router externo físico o virtual. No se introduce esa complejidad únicamente para forzar un PASS.
+
+### P17 — PASS: WireGuard y mínimo privilegio
+
+PC-VPN-01 estableció correctamente el túnel WireGuard con dirección `10.10.100.2/32`, DNS `10.10.100.1`, rutas permitidas de túnel completo y handshake reciente con transferencia bidireccional. El acceso autorizado a SRV-FS01 `192.168.50.11:445` devolvió `TcpTestSucceeded: True`. Los accesos a SRV-DC01 `192.168.50.10:53` y Gestión `192.168.70.10:443` devolvieron `False`, conforme a la política de mínimo privilegio.
+
+La resolución de `google.com` mediante `10.10.100.1` presentó un timeout inicial de dos segundos, tras el cual devolvió respuesta válida. La prueba HTTPS a `google.com:443` resultó `True` con `InterfaceAlias VPN` y origen `10.10.100.2`, por lo que la salida a Internet a través del túnel quedó demostrada. Live View mostró el flujo SMB bajo la regla `VPN_SMB` y tráfico DNS/Internet bajo `VPN_INTERNET`; la política observada conserva el orden `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET`.
+
+La captura previa en la que SMB resultó `False` mientras SRV-FS01 no estaba disponible no se considera incidencia ni evidencia final. P17 se cierra como **PASS**.
