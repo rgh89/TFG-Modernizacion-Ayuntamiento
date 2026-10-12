@@ -6,7 +6,7 @@ El escenario representa un ayuntamiento ficticio de aproximadamente 45 empleados
 
 ## 5.2 Arquitectura propuesta
 
-La solución sitúa OPNsense como gateway y punto de control inter-VLAN. Un switch principal, SW-CPD, concentra el trunk hacia OPNsense, los enlaces a servidores y los trunks hacia SW-PB, SW-P1 y SW-P2.
+La solución sitúa OPNsense como gateway y punto de control inter-VLAN. Un switch principal, SW-CPD, concentra el trunk hacia OPNsense, los enlaces a servidores y los trunks hacia SW-PBJ, SW-P1 y SW-P2.
 
 Los servidores se conectan directamente a SW-CPD. Por este motivo, VLAN50 SERVIDORES no necesita transportarse hacia los switches de planta.
 
@@ -35,7 +35,7 @@ El trunk OPNsense-SW-CPD transporta las VLAN funcionales del escenario, incluida
 
 | Enlace | VLAN previstas |
 |---|---|
-| SW-CPD → SW-PB | 10, 40, 60, 70, 80, 90 |
+| SW-CPD → SW-PBJ | 10, 40, 60, 70, 80, 90 |
 | SW-CPD → SW-P1 | 20, 60, 70, 80, 90 |
 | SW-CPD → SW-P2 | 30, 60, 70, 80, 90 |
 
