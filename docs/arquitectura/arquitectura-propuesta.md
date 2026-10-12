@@ -31,7 +31,7 @@ No forman parte del alcance la migración completa de Active Directory, GPO, cop
 
 El CPD se encuentra en la planta segunda. En él se sitúan los equipos de los operadores, el firewall OPNsense sobre plataforma dedicada, SW-CPD y el servidor físico corporativo reutilizado para servicios virtualizados.
 
-Desde SW-CPD parten tres enlaces Ethernet sobre cableado Cat 6 existente hacia SW-PB, SW-P1 y SW-P2. Estos enlaces se configuran como trunks IEEE 802.1Q y transportan únicamente las VLAN necesarias en cada planta.
+Desde SW-CPD parten tres enlaces Ethernet sobre cableado Cat 6 existente hacia SW-PBJ, SW-P1 y SW-P2. Estos enlaces se configuran como trunks IEEE 802.1Q y transportan únicamente las VLAN necesarias en cada planta.
 
 El OPNsense se conecta a SW-CPD mediante un trunk 802.1Q y dispone de una interfaz lógica para cada VLAN. Las direcciones `.1` de cada subred actúan como gateway.
 
