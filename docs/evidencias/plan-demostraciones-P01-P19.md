@@ -55,7 +55,7 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 | P16 | DMZ | HTTP/HTTPS permitido + aislamiento interno | RQ2/H2 |
 | P17 | WireGuard | handshake + SMB permitido + bloqueos | RQ2/H2 |
 | P18 | Failover/failback WAN | estados antes/durante/después + tiempo de recuperación si puede medirse de forma reproducible | Disponibilidad |
-| P19 | Persistencia | funcionamiento tras reinicio controlado | Reproducibilidad |
+| P19 | Persistencia y reproducibilidad | configuración persistente, inventario y reconstrucción documentada | Reproducibilidad |
 
 ## Evidencias concretas recomendadas
 
@@ -77,7 +77,7 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 - P16: `P16_EV-29_web01`, `P16_EV-30_dmz-bloqueo-interno`, `P16_EV-31_corp-web`.
 - P17: `P17_EV-41_handshake`, `P17_EV-42_smb-fs01`, `P17_EV-43_bloqueo-gestion`, `P17_EV-44_bloqueo-dc`, `P17_EV-45_internet`.
 - P18: `P18_EV-35_wan1-caida`, `P18_EV-36_salida-backup`, `P18_EV-37_wan1-recuperada`, `P18_EV-38_failback`.
-- P19: `P19_EV-26_persistencia`.
+- P19: inventario VMware/OPNsense/AOS-CX, `startup-config`/`running-config`, backup OPNsense, servicios y clientes representativos.
 
 ## Wireshark
 
@@ -145,7 +145,7 @@ Se realizó una revisión crítica externa de la arquitectura ya implementada co
 
 ### Criterio de congelación
 
-La revisión no ha identificado, con la información actualmente validada, un error técnico demostrado que obligue a rediseñar el laboratorio. Antes de declararlo definitivamente congelado se realizarán únicamente verificaciones de cierre sobre la configuración real —especialmente DNS por segmento— y se completará la campaña P01-P19. Cualquier discrepancia se tratará una a una: error demostrado → corregir; limitación → documentar; mejora opcional → evaluar; Ciberseguridad/Telemática → reservar; recomendación genérica sin impacto → descartar.
+La revisión no ha identificado, con la información actualmente validada, un error técnico demostrado que obligue a rediseñar el laboratorio. La campaña P01-P19 ha quedado completada; cualquier revisión posterior será editorial o de coherencia documental, no una ampliación automática del laboratorio. Cualquier discrepancia se tratará una a una: error demostrado → corregir; limitación → documentar; mejora opcional → evaluar; Ciberseguridad/Telemática → reservar; recomendación genérica sin impacto → descartar.
 
 Esta revisión se conserva como **control de calidad y preparación de defensa**, no como fuente académica. Las afirmaciones de la memoria deberán apoyarse en configuración/evidencia propia y, cuando corresponda, documentación oficial o bibliografía verificable.
 
