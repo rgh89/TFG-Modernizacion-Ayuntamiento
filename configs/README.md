@@ -1,23 +1,18 @@
 # Configuraciones
 
-Este directorio almacenará configuraciones **sanitizadas** obtenidas del laboratorio.
+Este directorio reúne documentación y configuraciones **sanitizadas y reproducibles** del laboratorio final.
 
 ## Estructura
 
-- `aos-cx/`: configuraciones verificadas de switching.
-- `fortigate/`: configuración exportada o fragmentos relevantes del firewall.
-- `windows-server/`: comandos o configuración reproducible de servicios auxiliares.
-- `linux/`: configuración reproducible del servidor Linux.
+- `opnsense/`: firewall, VLAN, WAN, WireGuard y criterios de exportación segura.
+- `aos-cx/`: switching virtual SW-CPD, SW-PBJ, SW-P1 y SW-P2.
+- `windows-server/`: SRV-DC01 y clientes Windows representativos.
+- `linux/`: SRV-FS01, SRV-WEB01 y PRN-01.
 
-## Seguridad
+FortiGate no forma parte de la configuración final. Su evaluación inicial se conserva únicamente en la documentación histórica del proyecto y no en `configs/`.
 
-No se publicarán:
-- contraseñas;
-- claves privadas;
-- tokens;
-- licencias;
-- secretos precompartidos;
-- datos personales;
-- configuraciones que contengan información sensible sin anonimizar.
+## Criterio de publicación
 
-Las configuraciones se incorporarán únicamente después de haber sido probadas.
+No se publican contraseñas, claves privadas, tokens, licencias, PSK, hashes sensibles, datos personales, XML completos de OPNsense sin sanear, ISO/OVA ni discos de máquinas virtuales.
+
+Las capturas constituyen evidencia; `configs/` se reserva para información útil para reconstruir el laboratorio sin exponer secretos.
