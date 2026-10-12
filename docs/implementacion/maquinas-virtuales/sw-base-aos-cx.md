@@ -1,7 +1,7 @@
 # SW base — AOS-CX Switch Simulator
 
 ## Objetivo
-Procedimiento base para desplegar un switch virtual AOS-CX. Una vez validado, podrá clonarse y adaptarse como SW-CPD, SW-PB, SW-P1 y SW-P2.
+Procedimiento base para desplegar un switch virtual AOS-CX. Una vez validado, podrá clonarse y adaptarse como SW-CPD, SW-PBJ, SW-P1 y SW-P2.
 
 ## Recursos
 - AOS-CX Switch Simulator 10.18.0001.
@@ -28,7 +28,7 @@ Procedimiento base para desplegar un switch virtual AOS-CX. Una vez validado, po
 
 ## Particularización
 - SW-CPD: distribución y trunks hacia firewall y switches de planta.
-- SW-PB: VLAN10, 40, 60, 70, 80 y 90.
+- SW-PBJ: VLAN10, 40, 60, 70, 80 y 90.
 - SW-P1: VLAN20, 60, 70, 80 y 90.
 - SW-P2: VLAN30, 60, 70, 80 y 90.
 
