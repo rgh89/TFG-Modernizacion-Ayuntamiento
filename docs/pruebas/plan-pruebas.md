@@ -37,7 +37,7 @@ Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, p
 
 ## Estado de ejecución a 2026-10-12
 
-P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17 queda cerrada con resultado PASS. P18-P19 permanecen pendientes.
+P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17 y P18 quedan cerradas con resultado PASS. P19 permanece pendiente.
 
 P14 validó PC-WIFI-PUBLICO en `192.168.90.50/24`, con gateway y DNS `192.168.90.1`. Tras corregir la precedencia de la regla DNS documentada en INC-10, el cliente resolvió `google.com` mediante OPNsense, estableció HTTPS a Internet y navegó correctamente. Se verificó además el aislamiento: DC01 `192.168.50.10:53`, FS01 `192.168.50.11:445`, SW-CPD `192.168.70.10:443` y WEB01 `192.168.100.10:443` resultaron inaccesibles; el intento HTTPS a WEB01 desde navegador terminó en timeout.
 
@@ -67,3 +67,12 @@ Evidencias a conservar: `P16_EV01_identidad_servicios_web01.png`, `P16_EV02_aisl
 P17 se cierra como **PASS**. PC-VPN-01 estableció el túnel WireGuard con dirección `10.10.100.2/32`, DNS `10.10.100.1`, `AllowedIPs 0.0.0.0/0, ::/0`, handshake reciente y transferencia bidireccional. El servicio autorizado SMB hacia SRV-FS01 `192.168.50.11:445` devolvió `TcpTestSucceeded: True`. Los accesos a SRV-DC01 `192.168.50.10:53` y Gestión `192.168.70.10:443` devolvieron `False`, conforme a la política de mínimo privilegio. `google.com` resolvió mediante `10.10.100.1` tras un timeout inicial del resolvedor y HTTPS a `google.com:443` devolvió `True` usando `InterfaceAlias VPN` y origen `10.10.100.2`. Live View confirmó el flujo SMB bajo `VPN_SMB` y el tráfico DNS/Internet bajo `VPN_INTERNET`. La política observada mantiene el orden `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET`.
 
 Evidencias finales: `P17_EV01_identidad_estado_wireguard_01.png` (estado del túnel), `P17_EV02_acceso_smb_vpn_01.png` (SMB autorizado), `P17_EV03_bloqueo_redes_vpn_01.png` (DC01 y Gestión bloqueados), `P17_EV04_internet_dns_vpn.png` (DNS e Internet por VPN), `P17_EV05_politica_firewall_wireguard.png` (reglas) y `P17_EV06_Live View.png` (correlación de tráfico y reglas). La captura previa de SMB con resultado `False`, obtenida mientras FS01 no estaba disponible, no se usa como evidencia final ni se registra como incidencia.
+
+
+## Cierre P18 — Failover/failback WAN (2026-10-12)
+
+P18 se cierra como **PASS**. `WAN_FAILOVER` se verificó con `WAN_DHCP` Tier 1, `WAN_BACKUP_DHCP` Tier 2 y disparo por miembro caído. En estado normal PC-IT (`192.168.30.10`) mantuvo DNS, HTTPS e IP pública `2.155.114.153`. Tras la caída controlada de la WAN principal, Tier 1 apareció caído, Tier 2 permaneció operativo y la IP pública cambió a `77.211.5.162`, manteniéndose DNS y HTTPS. Al recuperar WAN principal, ambos miembros volvieron a estar disponibles y la IP pública regresó a `2.155.114.153`, con DNS y HTTPS operativos.
+
+No se registra tiempo de conmutación/recuperación porque no se midió de forma reproducible. P18 demuestra continuidad básica de salida y failback automático al Tier 1; no demuestra continuidad transparente de sesiones WireGuard establecidas.
+
+Evidencias: `P18_EV01_gateways_estado_inicial.png`, `P18_EV02_grupo_gateway_failover.png`, `P18_EV03_conectividad_wan_principal.png`, `P18_EV04_failover_wan_principal_caida.png`, `P18_EV05_conectividad_wan_backup.png`, `P18_EV06_failback_wan_principal_recuperada.png` y `P18_EV07_conectividad_tras_failback.png`.
