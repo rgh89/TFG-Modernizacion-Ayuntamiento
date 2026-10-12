@@ -21,7 +21,7 @@ Se ha desplegado `SW-CPD` utilizando AOS-CX Switch Simulator 10.18.0001.
 - AOS-CX importado y arrancado correctamente.
 - Acceso a consola verificado.
 - Versión del simulador comprobada.
-- Interfaz de datos conectada al segmento `TFG-TRUNK`.
-- Identificación del puerto AOS-CX correspondiente al adaptador VMware: pendiente.
+- Interfaz de datos conectada al segmento `TRUNK-FW-SWCPD`.
+- Puerto AOS-CX validado para el trunk principal: `1/1/1`.
 
 Las configuraciones verificadas se almacenarán de forma sanitizada en `configs/aos-cx/`.
