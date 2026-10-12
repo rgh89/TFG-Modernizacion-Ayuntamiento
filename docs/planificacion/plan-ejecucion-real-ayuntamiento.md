@@ -170,8 +170,8 @@ Duración estimada: **1 semana**.
 La migración se realizará por bloques para reducir el impacto.
 
 ### Bloque A — Planta Baja
-- instalar/conectar SW-PB;
-- trunk SW-CPD ↔ SW-PB;
+- instalar/conectar SW-PBJ;
+- trunk SW-CPD ↔ SW-PBJ;
 - activar VLAN necesarias;
 - migrar puertos;
 - validar DNS, ficheros, impresión e Internet.
