@@ -37,7 +37,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] OPNsense: em0 WAN/VMnet8; em1 LAN auxiliar/VMnet1; em2 trunk `TRUNK-FW-SWCPD`; em3 WAN_BACKUP sobre red VMware `WAN_BACKUP` en puente Wi-Fi.
 - [ ] No describir em3 como VLAN70.
 - [ ] Revisar VLAN10-100, gateways y direccionamiento final.
-- [ ] Gestión: SW-CPD .70.10; SW-PB .70.11; SW-P1 .70.12; SW-P2 .70.13.
+- [ ] Gestión: SW-CPD .70.10; SW-PBJ .70.11; SW-P1 .70.12; SW-P2 .70.13.
 - [ ] No introducir SW-PL.
 - [ ] PC-IT .30.10; DC01 .50.10; FS01 .50.11; WEB01 .100.10.
 - [ ] WEB01 debe aparecer en DMZ/VLAN100.
