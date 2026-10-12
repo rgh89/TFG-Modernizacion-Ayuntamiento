@@ -52,7 +52,7 @@ Zona principalmente orientada a la atención al ciudadano y que incluye también
 - Tributos y Recaudación.
 - Puestos de atención al ciudadano.
 - Zona de Policía Local.
-- Switch de acceso de planta baja (SW-PB).
+- Switch de acceso de planta baja (SW-PBJ).
 - AP-01 para la zona general.
 - AP-04 para la zona de Policía Local.
 - Una impresora general de planta.
@@ -96,7 +96,7 @@ Desde el switch del CPD partirán los enlaces troncales hacia los tres switches 
 
 ### Zona de Policía Local
 
-La Policía Local se ubicará físicamente en una zona diferenciada de la planta baja y sus equipos se conectarán al SW-PB. A pesar de compartir switch físico con Registro, Tributos/Recaudación y los puestos de atención al ciudadano, los equipos de Policía pertenecerán a la VLAN 40 - POLICIA.
+La Policía Local se ubicará físicamente en una zona diferenciada de la planta baja y sus equipos se conectarán al SW-PBJ. A pesar de compartir switch físico con Registro, Tributos/Recaudación y los puestos de atención al ciudadano, los equipos de Policía pertenecerán a la VLAN 40 - POLICIA.
 
 La zona dispondrá de AP-04 y de una impresora propia. Esta distribución permite representar de forma práctica la independencia entre ubicación física y segmentación lógica: diferentes servicios conectados al mismo switch pueden permanecer separados mediante VLAN.
 
