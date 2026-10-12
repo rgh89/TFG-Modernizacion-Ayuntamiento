@@ -89,7 +89,7 @@ Se prevé inicialmente el siguiente direccionamiento:
 | Dispositivo | Dirección IP |
 | --- | --- |
 | SW-CPD | 192.168.70.10 |
-| SW-PB | 192.168.70.11 |
+| SW-PBJ | 192.168.70.11 |
 | SW-P1 | 192.168.70.12 |
 | SW-P2 | 192.168.70.13 |
 | AP-01 | 192.168.70.20 |
