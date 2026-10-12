@@ -57,7 +57,7 @@ Los servidores, impresoras, switches y puntos de acceso dispondrán de direccion
 | Equipo | Dirección IP | VLAN |
 | --- | --- | ---: |
 | SW-CPD | 192.168.70.10 | 70 |
-| SW-PB | 192.168.70.11 | 70 |
+| SW-PBJ | 192.168.70.11 | 70 |
 | SW-P1 | 192.168.70.12 | 70 |
 | SW-P2 | 192.168.70.13 | 70 |
 | AP-01 | 192.168.70.20 | 70 |
@@ -78,7 +78,7 @@ Estas direcciones podrán agruparse en el firewall dentro de un objeto o grupo d
 
 ### Impresoras
 
-Las cinco impresoras utilizarán direccionamiento fijo dentro de la VLAN 60:
+El diseño contempla direccionamiento fijo dentro de VLAN60. En el laboratorio final, el servicio representativo validado es `PRN-01` con `192.168.60.10/24`; el resto de direcciones siguientes pertenecen al diseño lógico y no implican que se hayan desplegado cinco impresoras virtuales:
 
 | Equipo | Dirección IP |
 | --- | --- |
@@ -121,6 +121,6 @@ Este plan de direccionamiento, junto con la matriz de comunicaciones y la topolo
 Además del direccionamiento municipal se utilizan redes que no deben confundirse con las VLAN de producción:
 
 - WAN principal de laboratorio: 172.16.250.0/24 mediante VMnet8.
-- WAN de respaldo observada durante la validación: 10.99.28.0/24 mediante VMnet9 en puente.
+- WAN de respaldo observada durante la validación: 10.99.28.0/24 mediante la red VMware `WAN_BACKUP`, configurada en puente sobre el adaptador Wi-Fi físico del anfitrión.
 - WireGuard: 10.10.100.0/24, con OPNsense 10.10.100.1 y cliente representativo 10.10.100.2.
 - VMnet1 se utiliza como red auxiliar de laboratorio y queda separada conceptualmente de VLAN70 GESTION.
