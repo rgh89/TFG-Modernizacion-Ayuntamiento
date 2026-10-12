@@ -1,6 +1,6 @@
 # 7. Experimentos y resultados
 
-> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 está en ejecución; P01-P15 y P17 se encuentran cerradas con PASS, P16 se cierra como PARCIAL por limitación experimental documentada y P18-P19 permanecen pendientes de cierre formal.
+> Los resultados se incorporan únicamente cuando han sido observados. La campaña formal P01-P19 ha finalizado: P01-P15 y P17-P19 se cierran con PASS; P16 se cierra como PARCIAL por limitación experimental documentada.
 
 ## 7.1 Criterio de registro
 
@@ -77,7 +77,7 @@ Se comprobó que la red VLAN100 no estaba incluida en el alias IP_VLAN. Al incor
 
 El acceso HTTP y HTTPS desde PC-IT quedó validado. Este incidente demuestra la importancia de excluir destinos internos de las reglas con policy-routing y de mantener completos los aliases usados por la política default-deny.
 
-## 7.6 Campaña formal P01-P19: resultados consolidados hasta P15
+## 7.6 Campaña formal P01-P19: resultados consolidados
 
 La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. Hasta el momento se han cerrado P01-P15:
 
@@ -129,3 +129,12 @@ La captura previa en la que SMB resultó `False` mientras SRV-FS01 no estaba dis
 La campaña formal confirmó `WAN_DHCP` como Tier 1 y `WAN_BACKUP_DHCP` como Tier 2. En estado normal, PC-IT (`192.168.30.10`) presentó IP pública `2.155.114.153`, DNS operativo y HTTPS funcional. Al desconectar controladamente en VMware la WAN principal, OPNsense mostró Tier 1 caído y Tier 2 operativo; PC-IT pasó a presentar la IP pública `77.211.5.162`, manteniendo DNS y `google.com:443` con resultado `True`. Tras reconectar WAN principal, ambos miembros recuperaron estado operativo y la IP pública volvió a `2.155.114.153`, manteniéndose DNS y HTTPS.
 
 La secuencia `2.155.114.153 → 77.211.5.162 → 2.155.114.153` demuestra failover al enlace de respaldo y failback automático al enlace prioritario. No se informa de un tiempo de recuperación porque no se midió mediante un procedimiento reproducible. La prueba acredita continuidad básica de salida a Internet, no continuidad transparente de sesiones WireGuard durante el cambio de WAN. P18 se cierra como **PASS**.
+
+
+### P19 — PASS: persistencia y reproducibilidad
+
+La prueba final documentó el inventario del laboratorio sobre VMware Workstation Pro 26H1 y sus redes externas/virtuales relevantes. Se verificó VMnet8 como NAT sobre 172.16.250.0/24, WAN_BACKUP en puente con el adaptador Wi-Fi físico y el segmento `TRUNK-FW-SWCPD` para el enlace 802.1Q entre FW-CPD y SW-CPD. En OPNsense se contrastó la correspondencia em0 WAN, em1 LAN auxiliar, em2 padre de VLAN10-100, em3 WAN_BACKUP y wg0 VPN_REMOTA, junto con los gateways .1/24 de cada VLAN.
+
+La persistencia de switching se comprobó ejecutando `write memory` en SW-CPD, SW-PBJ, SW-P1 y SW-P2 y revisando `show startup-config` en SW-CPD. También se registraron la versión de OPNsense y el mecanismo de exportación/backup de su configuración. El backup completo se conserva fuera del repositorio cuando contiene secretos; Git solo debe almacenar una versión saneada.
+
+Con estas evidencias, P19 se cierra como **PASS**. La reproducibilidad se limita al experimento virtual documentado: bridges físicos, DHCP externo y versiones pueden variar entre anfitriones. La campaña P01-P19 queda finalizada con **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**.
