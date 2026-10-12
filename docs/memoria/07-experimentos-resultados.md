@@ -79,7 +79,7 @@ El acceso HTTP y HTTPS desde PC-IT quedó validado. Este incidente demuestra la 
 
 ## 7.6 Campaña formal P01-P19: resultados consolidados
 
-La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. Hasta el momento se han cerrado P01-P15:
+La batería se ejecutó conforme a `docs/evidencias/plan-demostraciones-P01-P19.md`. La campaña está cerrada: P01-P15 PASS, P16 PARCIAL y P17-P19 PASS.
 
 - **P01 — PASS:** conectividad básica de gestión, acceso a OPNsense y topología LLDP del SW-CPD verificados.
 - **P02 — PASS:** despliegue de VLAN10-100 y asignaciones estructurales verificadas en switching y OPNsense.
@@ -96,7 +96,7 @@ La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.m
 - **P14 — PASS:** PC-WIFI-PUBLICO obtuvo `192.168.90.50/24` con gateway/DNS `192.168.90.1`; tras corregir la precedencia de la regla DNS, resolvió `google.com`, estableció TCP/443 y navegó por Internet. Se verificó el aislamiento de DC01:53, FS01:445, SW-CPD:443 y WEB01:443; el acceso HTTPS a WEB01 desde navegador terminó en timeout. La desviación DNS y su corrección se documentan como INC-10.\n- **P13 — PASS:** PC-IT instaló mediante IPP la cola `PDF` publicada por CUPS en PRN-01 (192.168.60.10, VLAN60). TCP/631 resultó alcanzable. El trabajo `PDF-4`, asociado a `informatica.TFG`, fue procesado por CUPS y CUPS-PDF generó el fichero correspondiente `job_4.pdf`. TCP/9100 no dispone de servicio escuchando en PRN-01, por lo que su conexión fallida no se interpreta como bloqueo del firewall.
 - **P15 — PASS:** PC-WIFI-CORPORATIVO obtuvo `192.168.80.50/24`; resolvió `aytoriesgosa.local` mediante SRV-DC01 y nombres externos mediante OPNsense. Se verificaron DC01:53, FS01:445 y PRN-01:631 permitidos, acceso funcional a CUPS, SW-CPD/gestión:443 bloqueado, y WEB01/DMZ:443 e Internet:443 permitidos. La solicitud de credenciales Samba desde este cliente no unido al dominio no se usa como evidencia de autenticación completada, ya cubierta funcionalmente por P09/P10.
 
-P18 queda cerrada formalmente con resultado PASS y P19 permanece pendiente. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
+P18 y P19 quedan cerradas formalmente con resultado PASS. No se repiten validaciones previas cuando existe evidencia suficiente; las evidencias finales se seleccionan por su valor probatorio y reproducibilidad.
 
 ## 7.7 Incidencia INC-01: conectividad L2 no prevista en VMware
 
