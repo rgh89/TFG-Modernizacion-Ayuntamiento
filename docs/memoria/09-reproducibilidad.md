@@ -67,7 +67,7 @@ Sobre em2 se verificaron las VLAN 10 PLANTA_BAJA, 20 PLANTA_1, 30 PLANTA_2, 40 P
 | PC-WIFI-PUBLICO | VLAN90 | DHCP / cliente público |
 | PC-VPN-01 | WireGuard | 10.10.100.2/32 / cliente VPN |
 
-La configuración de los cuatro switches AOS-CX se guardó mediante `write memory`. En SW-CPD se comprobó además la configuración persistente mediante `show startup-config`, contrastándola con la configuración activa. OPNsense dispone de exportación de su configuración final; el backup completo se conserva fuera del repositorio cuando contiene secretos o credenciales y solo deben versionarse exports saneados.
+La configuración de los cuatro switches AOS-CX se guardó mediante `write memory`. Posteriormente se contrastaron `running-config` y `startup-config` en SW-CPD, SW-PBJ, SW-P1 y SW-P2, sin diferencias relevantes en la configuración documentada. OPNsense dispone de exportación de su configuración final; el backup completo se conserva fuera del repositorio cuando contiene secretos o credenciales y solo deben versionarse exports saneados.
 
 ### Evidencias P19
 
@@ -82,3 +82,12 @@ La configuración de los cuatro switches AOS-CX se guardó mediante `write memor
 - `P19_EV09_startup_config_sw_cpd.png`.
 
 La reproducibilidad se limita al escenario virtual documentado. La dependencia de bridges, adaptadores físicos, DHCP de redes externas y versiones de software puede producir direcciones o comportamiento externo distintos en otro anfitrión, sin alterar el diseño lógico del experimento.
+
+
+### Evidencia ampliada de servicios y clientes
+
+P19 incorporó además evidencias finales de los servicios representativos y de los extremos utilizados en las pruebas. SRV-DC01 se observó en `192.168.50.10/24` con roles AD DS/DNS; SRV-FS01 en `192.168.50.11/24`, con `smbd` activo y `net ads testjoin` = `Join is OK`; SRV-WEB01 en `192.168.100.10/24`, con Apache activo y sockets TCP/80 y TCP/443; y PRN-01 en `192.168.60.10/24`, con CUPS activo en TCP/631.
+
+Los clientes representativos confirmaron PC-IT-01 `192.168.30.10/24`, PC-POL-01 `192.168.40.10/24`, PC-WIFI-CORPORATIVO `192.168.80.50/24`, PC-WIFI-PUBLICO `192.168.90.50/24` y PC-VPN-01 con red externa observada `10.99.28.173/24` y túnel WireGuard `10.10.100.2/32`. Estas evidencias documentan el escenario final sin sustituir las pruebas funcionales P07-P18.
+
+El backup XML real de OPNsense se generó al cierre de P19. Debe conservarse como copia privada si contiene claves, hashes o credenciales; el repositorio solo debe incorporar una versión saneada.
