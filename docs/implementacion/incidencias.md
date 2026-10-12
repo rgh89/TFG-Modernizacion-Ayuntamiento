@@ -64,16 +64,16 @@ Se configuró temporalmente `8.8.8.8` en SRV-WEB01. Con DNS externo la resoluci�
 ### Cierre
 El diagnóstico continuó posteriormente y la causa funcional quedó resuelta mediante Query Forwarding de Unbound. La resolución definitiva y sus comprobaciones se recogen en INC-08.
 
-## INC-04 — Anomalía transitoria de gestión en SW-PB
+## INC-04 — Anomalía transitoria de gestión en SW-PBJ
 
 **Fecha:** 2026  
 **Estado:** Recuperada sin causa raíz confirmada.
 
-SW-PB llegó a no responder desde la VLAN70 pese a disponer de SVI, ruta por defecto y trunk aparentemente correctos. Se realizaron comprobaciones de ARP, MAC, trunk y conectividad sin identificar una modificación concreta que explicara la recuperación. Posteriormente los cuatro switches volvieron a ser accesibles simultáneamente desde PC-IT.
+SW-PBJ llegó a no responder desde la VLAN70 pese a disponer de SVI, ruta por defecto y trunk aparentemente correctos. Se realizaron comprobaciones de ARP, MAC, trunk y conectividad sin identificar una modificación concreta que explicara la recuperación. Posteriormente los cuatro switches volvieron a ser accesibles simultáneamente desde PC-IT.
 
 No se atribuye la resolución a un cambio no demostrado. Se conserva como limitación/incidencia del simulador virtual.
 
-## INC-05 — WAN de respaldo sin DHCP por configuración inicial de VMnet9
+## INC-05 — WAN de respaldo sin DHCP por configuración inicial de red VMware
 
 **Fecha:** 08/10/2026  
 **Estado:** Resuelta.
@@ -82,7 +82,7 @@ No se atribuye la resolución a un cambio no demostrado. Se conserva como limita
 La interfaz `WAN_BACKUP` (`em3`) de OPNsense no obtenía dirección mediante DHCP.
 
 ### Causa de laboratorio
-VMnet9 no estaba proporcionando inicialmente el enlace externo esperado. Se configuró como red puenteada específicamente al adaptador Wi-Fi del anfitrión, en lugar de selección automática.
+La red de respaldo no estaba proporcionando inicialmente el enlace externo esperado. La configuración final utiliza la red VMware `WAN_BACKUP`, puenteada específicamente al adaptador Wi-Fi del anfitrión.
 
 ### Resultado
 `WAN_BACKUP` obtuvo por DHCP `10.99.28.218/24`, gateway `10.99.28.217`, y se validó conectividad a Internet mediante ping a `8.8.8.8`.
