@@ -84,7 +84,7 @@ La batería se ejecutó conforme a `docs/evidencias/plan-demostraciones-P01-P19.
 - **P01 — PASS:** conectividad básica de gestión, acceso a OPNsense y topología LLDP del SW-CPD verificados.
 - **P02 — PASS:** despliegue de VLAN10-100 y asignaciones estructurales verificadas en switching y OPNsense.
 - **P03 — PASS:** trunk OPNsense-SW-CPD operativo, con enlace UP a 1 Gb/s y etiquetado VLAN sobre em2.
-- **P04 — PASS:** trunks SW-CPD hacia SW-PB, SW-P1 y SW-P2 operativos a 1 Gb/s y con las VLAN previstas.
+- **P04 — PASS:** trunks SW-CPD hacia SW-PBJ, SW-P1 y SW-P2 operativos a 1 Gb/s y con las VLAN previstas.
 - **P05 — PASS:** PC-IT (192.168.30.10) accede por HTTPS a SW-CPD (192.168.70.10), mientras PC-Intervención (192.168.20.10) y PC-Urbanismo (192.168.30.20) no alcanzan 192.168.70.10 por ICMP. La comparación PC-IT/PC-Urbanismo muestra que pertenecer a VLAN30 no concede por sí mismo acceso de administración.
 - **P06 — PASS:** PC-WIFI-CORPORATIVO obtuvo 192.168.80.50/24 y PC-WIFI-PUBLICO 192.168.90.50/24 por DHCP. En ambos casos el gateway, servidor DHCP y DNS corresponden a la interfaz .1 de su red. Kea DHCP confirmó simultáneamente ambas concesiones como dinámicas y asignadas. El ICMP hacia 192.168.80.1 y 192.168.90.1 no respondió; se registra como observación de política y no como fallo de DHCP.
 - **P07 — PASS:** PC-POL-01 (192.168.40.10) utiliza SRV-DC01 (192.168.50.10) como DNS, resuelve el dominio y el registro SRV LDAP, alcanza TCP/53, 88, 389 y 445 y `nltest /dsgetdc` localiza correctamente el controlador de dominio. El ICMP hacia DC01 permanece bloqueado por política y no se considera fallo de AD/DNS.
@@ -100,7 +100,7 @@ P18 y P19 quedan cerradas formalmente con resultado PASS. No se repiten validaci
 
 ## 7.7 Incidencia INC-01: conectividad L2 no prevista en VMware
 
-Durante la estabilización de la topología se observó que la red funcionaba con dos de los tres switches de planta activos, pero fallaba al arrancar simultáneamente SW-PB, SW-P1 y SW-P2. `show spanning-tree` mostró STP deshabilitado. La revisión LLDP confirmó los trunks esperados desde SW-CPD, pero en los switches de planta aparecían vecinos cruzados a través de los puertos destinados a impresoras.
+Durante la estabilización de la topología se observó que la red funcionaba con dos de los tres switches de planta activos, pero fallaba al arrancar simultáneamente SW-PBJ, SW-P1 y SW-P2. `show spanning-tree` mostró STP deshabilitado. La revisión LLDP confirmó los trunks esperados desde SW-CPD, pero en los switches de planta aparecían vecinos cruzados a través de los puertos destinados a impresoras.
 
 La causa fue la asociación de las interfaces virtuales de impresora de los tres switches al mismo LAN Segment de VMware, que actuaba como un segmento Ethernet compartido y creaba conectividad L2 entre las plantas no prevista en el diseño. La corrección consistió en separar esos enlaces en segmentos independientes —IMPRESORA_PB, IMPRESORA_P1 e IMPRESORA_P2— manteniendo las impresoras en VLAN60. Tras la corrección, LLDP volvió a mostrar en cada switch de planta únicamente el trunk esperado hacia SW-CPD y la red recuperó su funcionamiento con los tres switches activos.
 
