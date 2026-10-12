@@ -36,7 +36,7 @@ Los resultados se expresarán principalmente como **cumple / no cumple**, acompa
 
 La construcción del laboratorio se realiza de forma incremental para aislar fallos y conservar trazabilidad. Antes de evaluar la política final se comprueba por separado la conectividad de capa 2, los trunks 802.1Q, las puertas de enlace, el encaminamiento y los servicios necesarios.
 
-La batería definitiva P01-P19 constituye el instrumento de validación. Para cada prueba se registrarán:
+La batería definitiva P01-P19 constituye el instrumento de validación. Para cada prueba se registraron:
 
 1. objetivo y RQ/H relacionada;
 2. condiciones iniciales;
@@ -51,7 +51,7 @@ Las reglas temporales empleadas exclusivamente para diagnóstico no formarán pa
 
 ## 4.5 Recogida de datos y evidencias
 
-Los resultados de P01-P19 formarán el conjunto de datos experimental del TFG. Se conservarán en formato estructurado y trazable, enlazando cada registro con las evidencias disponibles: capturas, salidas de comandos, configuraciones, registros del firewall o comprobaciones de servicios.
+Los resultados de P01-P19 forman el conjunto de datos experimental del TFG. Se conservarán en formato estructurado y trazable, enlazando cada registro con las evidencias disponibles: capturas, salidas de comandos, configuraciones, registros del firewall o comprobaciones de servicios.
 
 Cada evidencia deberá demostrar una afirmación concreta. Las capturas meramente decorativas no se considerarán resultado experimental.
 
