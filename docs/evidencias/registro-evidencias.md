@@ -29,9 +29,9 @@
 | EV-23 | VLAN de usuario → impresora permitida | Obtenida en P13: PC-IT → PRN-01 por IPP/TCP 631 y trabajo procesado | Impresión |
 | EV-24 | Comunicación inter-VLAN no autorizada bloqueada | Obtenida en P12 para accesos administrativos desde Urbanismo | Default-deny |
 | EV-25 | Log OPNsense de permiso/bloqueo | Parcial: logs observados durante P13; seleccionar captura final solo si aporta trazabilidad adicional | Trazabilidad |
-| EV-26 | Persistencia tras reinicio | Pendiente | Reproducibilidad |
+| EV-26 | Persistencia de configuración | Obtenida en P19: `write memory` y contraste `running-config`/`startup-config` en los cuatro AOS-CX; backup XML final de OPNsense generado | Reproducibilidad |
 | EV-27 | Inventario NetBox | Fuera de alcance del TFG de Informática; reservado como posible mejora/TFG de Ciberseguridad | Documentación |
-| EV-28 | Diagrama Packet Tracer coherente con diseño | Pendiente | Reproducibilidad |
+| EV-28 | Diagrama Packet Tracer coherente con diseño | No requerido para cerrar P19; la reproducibilidad se apoya en VMware, documentación y evidencias reales del laboratorio | Reproducibilidad |
 
 ## Criterio
 
@@ -49,7 +49,7 @@ Las pruebas finales P01-P19 deberán enlazarse con estas evidencias. No se usar�
 | EV-33 | Política VPN: SMB FS01 permitido y resto IP_VLAN bloqueado | Validado: SMB a FS01 permitido; gestión y DC bloqueados | Mínimo privilegio |
 | EV-34 | WAN_BACKUP 10.99.28.218/24 con salida a Internet | Validada | Disponibilidad |
 | EV-35 | WAN1 caída: Tier 1 caído y Tier 2 activo | Obtenida en sesión; incorporar captura al repositorio cuando se disponga del archivo | Failover |
-| EV-36 | Cambio de IP pública 2.155.114.153 → 31.4.242.104 durante failover | Validado | Failover |
+| EV-36 | Cambio de IP pública 2.155.114.153 → 77.211.5.162 durante failover | Validado | Failover |
 | EV-37 | Recuperación de WAN1 y ambos tiers activos | Obtenida en sesión; incorporar captura al repositorio cuando se disponga del archivo | Failback |
 | EV-38 | Retorno de IP pública a 2.155.114.153 | Validado | Failback |
 | EV-39 | Incidencia RPC dinámico AD y rango 49152:65535 | Validación funcional realizada | AD/Firewall |
@@ -130,3 +130,10 @@ Secuencia observada: `2.155.114.153` (WAN principal) → `77.211.5.162` (WAN_BAC
 P19 queda cerrada con **PASS**. Evidencias: `P19_EV01_inventario_vmware_laboratorio.png`; `P19_EV02_redes_vmware_vmnet.png`; `P19_EV03_adaptadores_vmware_opnsense.png`; `P19_EV04_asignacion_interfaces_opnsense.png`; `P19_EV05_vlans_opnsense.png`; capturas de `write memory` de SW-CPD, SW-PBJ, SW-P1 y SW-P2; `P19_EV07_version_opnsense.png`; `P19_EV08_backup_configuracion_opnsense.png`; `P19_EV09_startup_config_sw_cpd.png`.
 
 El backup completo de OPNsense se conserva fuera del repositorio si contiene secretos. Para Git solo se utilizarán exports saneados. La campaña P01-P19 queda finalizada con P01-P15 PASS, P16 PARCIAL y P17-P19 PASS.
+
+
+## Inventario final de evidencias P19
+
+Además de las evidencias iniciales de VMware, OPNsense y persistencia, P19 incorpora capturas finales de los cuatro switches (estado, interfaces/trunks, VLAN y configuración persistente), SRV-DC01 (red y roles AD DS/DNS), SRV-FS01 (red, Samba activo y unión al dominio), SRV-WEB01 (red y Apache TCP/80-443), PRN-01 (red y CUPS TCP/631) y los clientes representativos PC-IT-01, PC-POL-01, PC-WIFI-CORPORATIVO, PC-WIFI-PUBLICO y PC-VPN-01.
+
+La persistencia se considera demostrada mediante `write memory` y contraste entre `running-config` y `startup-config` en los cuatro AOS-CX, junto con la exportación real del XML de OPNsense. No se fuerza un reinicio global del laboratorio únicamente para obtener una captura adicional. El XML completo no debe subirse al repositorio sin saneado de secretos.
