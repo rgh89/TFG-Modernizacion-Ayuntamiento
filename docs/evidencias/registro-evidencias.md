@@ -123,3 +123,10 @@ P17 queda cerrada con **PASS**. Las evidencias muestran túnel WireGuard activo,
 P18 queda cerrada con **PASS**. Evidencias finales: `P18_EV01_gateways_estado_inicial.png`; `P18_EV02_grupo_gateway_failover.png`; `P18_EV03_conectividad_wan_principal.png`; `P18_EV04_failover_wan_principal_caida.png`; `P18_EV05_conectividad_wan_backup.png`; `P18_EV06_failback_wan_principal_recuperada.png`; `P18_EV07_conectividad_tras_failback.png`. Las capturas adicionales de gateways durante caída y recuperación se conservan como complementarias.
 
 Secuencia observada: `2.155.114.153` (WAN principal) → `77.211.5.162` (WAN_BACKUP durante caída de Tier 1) → `2.155.114.153` (failback). DNS y HTTPS permanecieron operativos. No se documenta tiempo de recuperación por no haberse medido de forma reproducible.
+
+
+### Cierre de evidencias P19 — 2026-10-12
+
+P19 queda cerrada con **PASS**. Evidencias: `P19_EV01_inventario_vmware_laboratorio.png`; `P19_EV02_redes_vmware_vmnet.png`; `P19_EV03_adaptadores_vmware_opnsense.png`; `P19_EV04_asignacion_interfaces_opnsense.png`; `P19_EV05_vlans_opnsense.png`; capturas de `write memory` de SW-CPD, SW-PBJ, SW-P1 y SW-P2; `P19_EV07_version_opnsense.png`; `P19_EV08_backup_configuracion_opnsense.png`; `P19_EV09_startup_config_sw_cpd.png`.
+
+El backup completo de OPNsense se conserva fuera del repositorio si contiene secretos. Para Git solo se utilizarán exports saneados. La campaña P01-P19 queda finalizada con P01-P15 PASS, P16 PARCIAL y P17-P19 PASS.
