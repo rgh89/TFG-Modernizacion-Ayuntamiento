@@ -1,6 +1,6 @@
 # 3. Preguntas de investigación, hipótesis y objetivos
 
-> Borrador de trabajo orientado a **TFG Tipo B — Investigación aplicada**. Las hipótesis se contrastarán únicamente con resultados obtenidos en el laboratorio y con las pruebas P01-P19.
+> Borrador de trabajo orientado a **TFG Tipo B — Investigación aplicada**. Las hipótesis se contrastan únicamente con resultados obtenidos en el laboratorio y con las pruebas P01-P19 ya ejecutadas.
 
 ## Pregunta principal
 
@@ -38,4 +38,4 @@ Diseñar, implementar y evaluar experimentalmente una arquitectura de red segmen
 
 ## Trazabilidad
 
-La correspondencia definitiva **RQ → hipótesis → objetivo → prueba P01-P19 → evidencia → resultado** se cerrará cuando se ejecute la batería final. No se considerará validada ninguna hipótesis a partir de resultados supuestos.
+La correspondencia definitiva **RQ → hipótesis → objetivo → prueba P01-P19 → evidencia → resultado** se cierra a partir de la batería final ejecutada. No se considera validada ninguna hipótesis a partir de resultados supuestos.
