@@ -22,7 +22,7 @@ Configuración inicial prevista:
 - 4 GB RAM.
 - 20 GB de disco.
 - NIC 1: VMnet8 — WAN.
-- NIC 2: TFG-TRUNK — enlace 802.1Q hacia SW-CPD.
+- NIC de datos `em2`: LAN Segment `TRUNK-FW-SWCPD` — enlace 802.1Q hacia SW-CPD.
 
 La configuración podrá ajustarse si las pruebas justifican otros recursos.
 
