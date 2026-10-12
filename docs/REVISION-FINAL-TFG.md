@@ -69,8 +69,8 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P13 impresión segmentada: PC-IT instaló la cola IPP de PRN-01 192.168.60.10:631; CUPS procesó `PDF-4` de `informatica.TFG` y CUPS-PDF generó el `job_4.pdf` correspondiente.
 - [x] P14 WiFi pública aislada + Internet: PC-WIFI-PUBLICO 192.168.90.50/24 usa gateway/DNS 192.168.90.1; DNS e Internet HTTPS/navegación validados; DC01:53, FS01:445, SW-CPD:443 y WEB01:443 bloqueados. Durante la prueba se corrigió la precedencia de la regla DNS de WIFI_PUBLICA (INC-10).
 - [x] P15 WiFi corporativa: PC-WIFI-CORPORATIVO 192.168.80.50/24; DNS corporativo/DC01 y DNS externo validados; FS01 SMB/445 e impresión IPP/CUPS/631 alcanzables; CUPS accesible funcionalmente por navegador; SW-CPD/gestión 192.168.70.10:443 bloqueado; WEB01/DMZ:443 e Internet:443 permitidos. La solicitud de credenciales Samba desde un cliente no unido al dominio no se usa como evidencia de autenticación funcional.
-- [ ] P16 DMZ.
-- [ ] P17 WireGuard.
+- [x] P16 DMZ — PARCIAL: WEB01/HTTPS, DNAT, paso por firewall, llegada del SYN (`SYN-RECV`) y aislamiento DMZ demostrados; no se completó el handshake externo por limitación experimental de la topología WAN simulada, sin atribuir una causa exacta no capturada extremo a extremo.
+- [x] P17 WireGuard — PASS: túnel activo `10.10.100.2/32`, DNS `10.10.100.1`, handshake y tráfico RX/TX; SMB a FS01:445 permitido; DC01:53 y Gestión:443 bloqueados; resolución DNS e Internet HTTPS por el túnel validados; reglas `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET` y Live View correlacionados.
 - [ ] P18 failover/failback.
 - [ ] P19 persistencia/reproducibilidad.
 - [ ] Para cada PXX registrar esperado, observado, PASS/FAIL, evidencia y RQ/H cuando proceda.
