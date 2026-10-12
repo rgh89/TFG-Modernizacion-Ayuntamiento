@@ -42,7 +42,7 @@ WAN_BACKUP utiliza `em3`, obtuvo `10.99.28.218/24` por DHCP y su salida a Intern
 1. Con ambas WAN disponibles, PC-IT navegó por la WAN principal. La IP pública observada fue **2.155.114.153**.
 2. Se simuló la caída física de WAN1 desconectando en VMware el adaptador asociado a VMnet8.
 3. OPNsense mostró `WAN_DHCP` (Tier 1) caída y `WAN_BACKUP_DHCP` (Tier 2) activa.
-4. PC-IT mantuvo acceso a Internet. La IP pública observada pasó a **31.4.242.104**, confirmando el uso de la salida de respaldo.
+4. PC-IT mantuvo acceso a Internet. La IP pública observada pasó a **77.211.5.162**, confirmando el uso de la salida de respaldo.
 5. Se reconectó WAN1.
 6. OPNsense volvió a mostrar ambos miembros disponibles.
 7. La IP pública de PC-IT regresó a **2.155.114.153**, confirmando el failback automático al Tier 1.
@@ -96,7 +96,7 @@ La batería se ejecuta conforme a `docs/evidencias/plan-demostraciones-P01-P19.m
 - **P14 — PASS:** PC-WIFI-PUBLICO obtuvo `192.168.90.50/24` con gateway/DNS `192.168.90.1`; tras corregir la precedencia de la regla DNS, resolvió `google.com`, estableció TCP/443 y navegó por Internet. Se verificó el aislamiento de DC01:53, FS01:445, SW-CPD:443 y WEB01:443; el acceso HTTPS a WEB01 desde navegador terminó en timeout. La desviación DNS y su corrección se documentan como INC-10.\n- **P13 — PASS:** PC-IT instaló mediante IPP la cola `PDF` publicada por CUPS en PRN-01 (192.168.60.10, VLAN60). TCP/631 resultó alcanzable. El trabajo `PDF-4`, asociado a `informatica.TFG`, fue procesado por CUPS y CUPS-PDF generó el fichero correspondiente `job_4.pdf`. TCP/9100 no dispone de servicio escuchando en PRN-01, por lo que su conexión fallida no se interpreta como bloqueo del firewall.
 - **P15 — PASS:** PC-WIFI-CORPORATIVO obtuvo `192.168.80.50/24`; resolvió `aytoriesgosa.local` mediante SRV-DC01 y nombres externos mediante OPNsense. Se verificaron DC01:53, FS01:445 y PRN-01:631 permitidos, acceso funcional a CUPS, SW-CPD/gestión:443 bloqueado, y WEB01/DMZ:443 e Internet:443 permitidos. La solicitud de credenciales Samba desde este cliente no unido al dominio no se usa como evidencia de autenticación completada, ya cubierta funcionalmente por P09/P10.
 
-P18-P19 permanecen pendientes de cierre formal. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
+P18 queda cerrada formalmente con resultado PASS y P19 permanece pendiente. No se repetirán validaciones previas cuando exista evidencia suficiente; se completarán únicamente las capturas, logs o comprobaciones necesarias.
 
 ## 7.7 Incidencia INC-01: conectividad L2 no prevista en VMware
 
@@ -122,3 +122,10 @@ PC-VPN-01 estableció correctamente el túnel WireGuard con dirección `10.10.10
 La resolución de `google.com` mediante `10.10.100.1` presentó un timeout inicial de dos segundos, tras el cual devolvió respuesta válida. La prueba HTTPS a `google.com:443` resultó `True` con `InterfaceAlias VPN` y origen `10.10.100.2`, por lo que la salida a Internet a través del túnel quedó demostrada. Live View mostró el flujo SMB bajo la regla `VPN_SMB` y tráfico DNS/Internet bajo `VPN_INTERNET`; la política observada conserva el orden `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET`.
 
 La captura previa en la que SMB resultó `False` mientras SRV-FS01 no estaba disponible no se considera incidencia ni evidencia final. P17 se cierra como **PASS**.
+
+
+### P18 — PASS: failover/failback WAN
+
+La campaña formal confirmó `WAN_DHCP` como Tier 1 y `WAN_BACKUP_DHCP` como Tier 2. En estado normal, PC-IT (`192.168.30.10`) presentó IP pública `2.155.114.153`, DNS operativo y HTTPS funcional. Al desconectar controladamente en VMware la WAN principal, OPNsense mostró Tier 1 caído y Tier 2 operativo; PC-IT pasó a presentar la IP pública `77.211.5.162`, manteniendo DNS y `google.com:443` con resultado `True`. Tras reconectar WAN principal, ambos miembros recuperaron estado operativo y la IP pública volvió a `2.155.114.153`, manteniéndose DNS y HTTPS.
+
+La secuencia `2.155.114.153 → 77.211.5.162 → 2.155.114.153` demuestra failover al enlace de respaldo y failback automático al enlace prioritario. No se informa de un tiempo de recuperación porque no se midió mediante un procedimiento reproducible. La prueba acredita continuidad básica de salida a Internet, no continuidad transparente de sesiones WireGuard durante el cambio de WAN. P18 se cierra como **PASS**.
