@@ -9,13 +9,13 @@ Este documento reúne las fuentes oficiales utilizadas durante la preparación, 
 | ID | Recurso | Fabricante / entidad | Finalidad en el TFG | Fuente oficial |
 |---|---|---|---|---|
 | F-01 | VMware Workstation Pro | Broadcom / VMware | Plataforma de virtualización utilizada para construir el laboratorio. | https://support.broadcom.com/ |
-| F-02 | Cisco Packet Tracer | Cisco Networking Academy | Herramienta auxiliar para representación y pruebas sencillas de topologías de red. | https://www.netacad.com/ |
+| F-02 | Cisco Packet Tracer | Cisco Networking Academy | Herramienta evaluada como apoyo de representación; no constituye evidencia de la campaña P01-P19. | https://www.netacad.com/ |
 | F-03 | AOS-CX Switch Simulator | HPE Networking | Simulación del switching gestionable y validación de VLAN y enlaces 802.1Q. | https://networkingsupport.hpe.com/ |
 | F-04 | OPNsense Community Edition | Deciso / OPNsense | Firewall virtual del laboratorio para interfaces VLAN, routing inter-VLAN, NAT, DHCP, políticas y logging. | https://opnsense.org/ |
 | F-05 | OPNsense Download | Deciso / OPNsense | Descarga oficial de la imagen de instalación utilizada en el laboratorio. Para VMware se empleará arquitectura amd64 e imagen DVD/ISO. | https://opnsense.org/download/ |
 | F-06 | Windows | Microsoft | Sistema operativo de clientes y Windows Server para servicios auxiliares del laboratorio. | https://www.microsoft.com/ |
 | F-07 | Debian | Debian Project | Servidor Linux utilizado para servicios auxiliares, principalmente SMB/Samba. | https://www.debian.org/ |
-| F-08 | Wireshark | Wireshark Foundation | Captura y análisis de tráfico para obtener evidencias técnicas cuando sea necesario. | https://www.wireshark.org/ |
+| F-08 | Wireshark | Wireshark Foundation | Herramienta auxiliar considerada para diagnóstico; no debe citarse como instrumento de una prueba salvo que exista evidencia de su uso. | https://www.wireshark.org/ |
 | F-09 | FortiGate / FortiOS | Fortinet | Plataforma inicialmente evaluada para el firewall virtual. Se conserva como antecedente de la decisión de diseño, pero no será la plataforma principal del laboratorio. | https://docs.fortinet.com/ |
 
 ## Documentación técnica HPE / AOS-CX
@@ -62,3 +62,23 @@ Este archivo funciona como registro de trabajo. Antes de entregar la memoria se 
 
 - **24/09/2026:** creación del registro a partir de las fuentes utilizadas durante la preparación inicial del laboratorio.
 - **27/09/2026:** incorporación de OPNsense como firewall principal del laboratorio y conservación de FortiGate-VM como antecedente de la decisión de diseño.
+
+
+## Fuentes que deben incorporarse al redactar la memoria
+
+El registro técnico todavía no equivale a la bibliografía académica final. Durante la redacción deberán incorporarse, únicamente cuando se utilicen en el texto, fuentes primarias para:
+
+- IEEE 802.1Q y conceptos de VLAN/trunk, usando documentación normativa o del fabricante;
+- Active Directory y DNS en Windows Server;
+- Samba e integración con Active Directory;
+- WireGuard;
+- DHCP/Kea utilizado por OPNsense;
+- NAT, filtrado stateful y multi-WAN de OPNsense;
+- CUPS/IPP cuando se describa la validación de impresión;
+- metodología experimental y reproducibilidad, si el marco académico lo requiere.
+
+No se añadirán referencias para “rellenar” la bibliografía. Cada entrada final deberá poder vincularse a una afirmación concreta de la memoria.
+
+## Separación de fuentes de producto y bibliografía
+
+Los enlaces de descarga o soporte utilizados para construir el laboratorio pueden permanecer en este registro aunque no se citen en la memoria. `docs/memoria/11-referencias.md` contendrá únicamente las referencias efectivamente citadas en el documento académico.
