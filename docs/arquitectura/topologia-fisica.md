@@ -21,7 +21,7 @@ El diseño utiliza un switch principal en el CPD y tres switches de acceso, uno 
                     /        |        \
                trunk       trunk       trunk
                  |           |           |
-               SW-PB       SW-P1       SW-P2
+               SW-PBJ       SW-P1       SW-P2
              Planta baja   Planta 1    Planta 2
 ```
 
@@ -32,11 +32,11 @@ El CPD se encuentra en la planta segunda, próximo al área de Informática. En 
 | Switch | Ubicación | Capacidad propuesta | Función principal |
 | --- | --- | --- | --- |
 | SW-CPD | CPD - Planta 2 | 24 puertos | Distribución, servidores y enlaces troncales |
-| SW-PB | Planta baja | 48 puertos PoE | Puestos de planta baja y Policía, tres impresoras y dos AP |
+| SW-PBJ | Planta baja | 48 puertos PoE | Puestos de planta baja y Policía, tres impresoras y dos AP |
 | SW-P1 | Planta 1 | 24 puertos PoE | Puestos de planta, una impresora y un AP |
 | SW-P2 | Planta 2 | 24 puertos PoE | Urbanismo, Informática, una impresora y un AP |
 
-Los switches de acceso dispondrán de capacidad PoE para alimentar directamente los nuevos puntos de acceso inalámbricos. Los AP existentes, con capacidades de configuración limitadas, serán sustituidos por equipos gestionables capaces de asociar los SSID corporativo y de invitados a sus VLAN correspondientes. SW-PB se dimensiona con 48 puertos debido a que concentra el mayor número de puestos y dispositivos de la sede, incluyendo la zona de Policía Local.
+Los switches de acceso dispondrán de capacidad PoE para alimentar directamente los nuevos puntos de acceso inalámbricos. Los AP existentes, con capacidades de configuración limitadas, serán sustituidos por equipos gestionables capaces de asociar los SSID corporativo y de invitados a sus VLAN correspondientes. SW-PBJ se dimensiona con 48 puertos debido a que concentra el mayor número de puestos y dispositivos de la sede, incluyendo la zona de Policía Local.
 
 Los enlaces entre el CPD y los armarios de planta reutilizarán el cableado estructurado **Cat 6** existente. Los trunks IEEE 802.1Q entre SW-CPD y los switches de acceso se establecerán sobre estos enlaces Ethernet de cobre. No se contempla la instalación de fibra óptica ni la adquisición de transceptores SFP/SFP+ dentro del alcance del proyecto.
 
@@ -50,13 +50,13 @@ Switch principal de distribución situado en el CPD.
 
 Conexiones principales:
 - OPNsense mediante trunk 802.1Q.
-- SW-PB mediante trunk 802.1Q.
+- SW-PBJ mediante trunk 802.1Q.
 - SW-P1 mediante trunk 802.1Q.
 - SW-P2 mediante trunk 802.1Q.
 - Host físico de virtualización.
 - SRV-DC01 y SRV-FS01 se conectarán lógicamente a VLAN 50 - SERVIDORES a través del host.
 
-### SW-PB
+### SW-PBJ
 
 Da servicio a:
 - Puestos de Registro, Tributos/Recaudación y atención al ciudadano: VLAN 10 - PLANTA_BAJA.
@@ -85,7 +85,7 @@ No se transportarán todas las VLAN por todos los enlaces de acceso. Cada trunk 
 | Enlace | VLAN transportadas |
 | --- | --- |
 | OPNsense ↔ SW-CPD | 10, 20, 30, 40, 50, 60, 70, 80, 90 |
-| SW-CPD ↔ SW-PB | 10, 40, 60, 70, 80, 90 |
+| SW-CPD ↔ SW-PBJ | 10, 40, 60, 70, 80, 90 |
 | SW-CPD ↔ SW-P1 | 20, 60, 70, 80, 90 |
 | SW-CPD ↔ SW-P2 | 30, 60, 70, 80, 90 |
 
@@ -129,12 +129,12 @@ La asignación de puertos se define como referencia de implantación. Los puerto
 | 1 | Host físico de virtualización | VLAN 50 / acceso |
 | 2-19 | Reserva CPD | — |
 | 20 | Firewall OPNsense | Trunk: 10,20,30,40,50,60,70,80,90 |
-| 21 | SW-PB | Trunk: 10,40,60,70,80,90 |
+| 21 | SW-PBJ | Trunk: 10,40,60,70,80,90 |
 | 22 | SW-P1 | Trunk: 20,60,70,80,90 |
 | 23 | SW-P2 | Trunk: 30,60,70,80,90 |
 | 24 | Reserva | — |
 
-### SW-PB — JL809A
+### SW-PBJ — JL809A
 
 | Puertos | Uso | VLAN / modo |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ En la instalación real no es necesario ocupar todos los puertos reservados para
 
 ## 9. Criterio de diseño
 
-La topología diferencia la distribución física de la segmentación lógica. Por ejemplo, SW-PB conecta simultáneamente puestos de planta baja, Policía, impresoras y puntos de acceso, pero cada tipo de dispositivo pertenece a la VLAN correspondiente.
+La topología diferencia la distribución física de la segmentación lógica. Por ejemplo, SW-PBJ conecta simultáneamente puestos de planta baja, Policía, impresoras y puntos de acceso, pero cada tipo de dispositivo pertenece a la VLAN correspondiente.
 
 Los enlaces troncales permiten extender estas VLAN hasta SW-CPD y el OPNsense. El firewall será el responsable de aplicar la matriz de comunicaciones definida para determinar qué tráfico puede pasar entre los diferentes segmentos.
 
@@ -186,7 +186,7 @@ Para mantener una solución homogénea y proporcionada al tamaño de la sede, se
 ### Switching
 
 - **SW-CPD:** HPE Networking Instant On 1960 **JL806A**, 24 puertos Gigabit, 2 puertos 10GBASE-T y 2 SFP+.
-- **SW-PB:** HPE Networking Instant On 1960 **JL809A**, 48 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
+- **SW-PBJ:** HPE Networking Instant On 1960 **JL809A**, 48 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
 - **SW-P1:** HPE Networking Instant On 1960 **JL807A**, 24 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
 - **SW-P2:** HPE Networking Instant On 1960 **JL807A**, 24 puertos Gigabit PoE, 2 puertos 10GBASE-T y 2 SFP+.
 
