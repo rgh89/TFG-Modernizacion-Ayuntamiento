@@ -21,6 +21,7 @@ Servicios Linux representativos desplegados y validados en el laboratorio.
 
 ## PRN-01
 
+- Debian 13.
 - IP: `192.168.60.10/24`.
 - CUPS activo.
 - TCP/631 en escucha.
