@@ -94,7 +94,7 @@ Usarlo solo donde aporte evidencia adicional: una captura representativa de trun
 - P16: cerrada como PARCIAL por limitación experimental de la topología WAN simulada; DNAT, llegada del SYN y aislamiento DMZ demostrados, sin handshake externo completo.
 - P17: cerrada y superada. WireGuard activo; SMB a FS01 permitido; DC01 y Gestión bloqueados; DNS e Internet por el túnel validados y correlacionados con reglas/Live View.
 - P18: cerrada y superada. Se validó WAN_DHCP Tier 1 → WAN_BACKUP_DHCP Tier 2 durante caída controlada → retorno automático a Tier 1, manteniendo DNS/HTTPS; IP públicas 2.155.114.153 → 77.211.5.162 → 2.155.114.153.
-- P19: pendiente de cierre formal.
+- P19: cerrada y superada. Inventario VMware, redes virtuales, interfaces/VLAN OPNsense, backup, persistencia AOS-CX y startup-config de SW-CPD evidenciados.
 
 ## Resultados ya validados durante la implementación
 
@@ -173,3 +173,10 @@ PC-VPN-01 estableció WireGuard como `10.10.100.2/32` con DNS `10.10.100.1`, ful
 `WAN_FAILOVER` mostró `WAN_DHCP` Tier 1 y `WAN_BACKUP_DHCP` Tier 2. PC-IT presentó IP pública `2.155.114.153` y HTTPS operativo en estado normal. Tras la caída controlada de WAN principal, Tier 1 apareció caído, Tier 2 permaneció disponible, la IP pública cambió a `77.211.5.162` y DNS/HTTPS siguieron operativos. Tras recuperar WAN principal, ambos miembros volvieron a estar disponibles y la IP pública regresó a `2.155.114.153`, con DNS/HTTPS operativos. P18 se cierra como **PASS**. No se asigna tiempo de recuperación al no haberse medido reproduciblemente ni se afirma continuidad transparente de WireGuard durante la conmutación.
 
 Evidencias: `P18_EV01_gateways_estado_inicial.png`, `P18_EV02_grupo_gateway_failover.png`, `P18_EV03_conectividad_wan_principal.png`, `P18_EV04_failover_wan_principal_caida.png`, `P18_EV05_conectividad_wan_backup.png`, `P18_EV06_failback_wan_principal_recuperada.png`, `P18_EV07_conectividad_tras_failback.png`.
+
+
+### P19 — cierre PASS (2026-10-12)
+
+Se documentó el inventario final de VMware Workstation Pro 26H1 y las redes VMnet8 NAT, WAN_BACKUP bridged y `TRUNK-FW-SWCPD`. FW-CPD quedó trazado desde sus vNIC VMware hasta em0-em3, wg0 y las VLAN10-100. Se registraron versión y mecanismo de backup de OPNsense. Los cuatro AOS-CX guardaron configuración mediante `write memory` y SW-CPD mostró su configuración persistente mediante `show startup-config`. P19 se cierra como **PASS**. Los secretos del backup de OPNsense quedan fuera de Git salvo copia saneada.
+
+Con P19 se da por finalizada la campaña: **P01-P15 PASS; P16 PARCIAL; P17-P19 PASS**.
