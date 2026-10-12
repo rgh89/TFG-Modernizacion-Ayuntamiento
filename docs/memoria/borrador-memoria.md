@@ -1,6 +1,6 @@
 # Borrador de memoria del TFG
 
-> **Documento de trabajo.** Este fichero sirve como borrador maestro para revisar el contenido antes de trasladarlo a la plantilla oficial en Word. Debe mantenerse coherente con la implementación real y no presentar como finalizadas las tareas todavía pendientes.
+> **Documento de trabajo.** Este fichero sirve como borrador maestro para revisar el contenido antes de trasladarlo a la plantilla oficial en Word. Debe mantenerse coherente con la implementación real y con la campaña experimental ya cerrada; cualquier apartado aún incompleto debe identificarse como trabajo de redacción, no como prueba técnica pendiente.
 
 ## Título provisional
 
@@ -36,7 +36,7 @@ OPNsense
 Trunk IEEE 802.1Q
    |
 SW-CPD
-   |------ SW-PB
+   |------ SW-PBJ
    |------ SW-P1
    |------ SW-P2
    |
@@ -85,7 +85,7 @@ Los servidores se conectan directamente a SW-CPD. Esta decisión evita transport
 En una implantación real se prevén cuatro switches gestionados:
 
 - SW-CPD, situado en el CPD.
-- SW-PB, para Planta Baja y Policía Local.
+- SW-PBJ, para Planta Baja y Policía Local.
 - SW-P1, para Planta 1.
 - SW-P2, para Planta 2.
 
@@ -124,7 +124,7 @@ Los trunks hacia las plantas se restringen a las VLAN necesarias:
 
 | Enlace | VLAN transportadas |
 |---|---|
-| SW-CPD → SW-PB | 10, 40, 60, 70, 80, 90 |
+| SW-CPD → SW-PBJ | 10, 40, 60, 70, 80, 90 |
 | SW-CPD → SW-P1 | 20, 60, 70, 80, 90 |
 | SW-CPD → SW-P2 | 30, 60, 70, 80, 90 |
 
@@ -151,7 +151,7 @@ VMnet1 se utiliza exclusivamente como red auxiliar de administración fuera de b
 
 ### 7.1. Switching
 
-Se han desplegado cuatro instancias del simulador AOS-CX: SW-CPD, SW-PB, SW-P1 y SW-P2.
+Se han desplegado cuatro instancias del simulador AOS-CX: SW-CPD, SW-PBJ, SW-P1 y SW-P2.
 
 Se ha validado experimentalmente el mapeo entre los adaptadores VMware y las interfaces del simulador. Durante estas pruebas se comprobó que el estado visual de una interfaz no era suficiente para deducir qué adaptador virtual le correspondía, por lo que se utilizaron tablas MAC, ARP y generación controlada de tráfico.
 
@@ -160,7 +160,7 @@ Los trunks entre SW-CPD y los switches de planta están configurados con las VLA
 Las direcciones de gestión previstas en VLAN70 son:
 
 - SW-CPD: 192.168.70.10.
-- SW-PB: 192.168.70.11.
+- SW-PBJ: 192.168.70.11.
 - SW-P1: 192.168.70.12.
 - SW-P2: 192.168.70.13.
 
@@ -268,3 +268,8 @@ Este borrador se completará progresivamente con:
 ### Nota de revisión para tutor
 
 La arquitectura y el laboratorio se encuentran suficientemente avanzados para revisar el enfoque general antes de cerrar la fase experimental. En particular, interesa confirmar con el tutor que el alcance, el nivel de detalle de los servicios auxiliares y la metodología de validación son adecuados para el TFG antes de desarrollar la redacción definitiva de resultados y conclusiones.
+
+
+## Estado editorial tras cierre experimental
+
+La campaña P01-P19 ha finalizado con **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. Este borrador pasa a ser material de apoyo; la redacción académica canónica se mantiene por capítulos en `docs/memoria/00-13`. P16 debe conservarse como limitación experimental y no reinterpretarse como PASS.
