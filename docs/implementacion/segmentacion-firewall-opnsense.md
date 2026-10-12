@@ -21,7 +21,7 @@ SW-CPD (AOS-CX)
     |
 Puerto trunk 802.1Q
     |
-TFG-TRUNK (VMware LAN Segment)
+TRUNK-FW-SWCPD (VMware LAN Segment)
     |
 em2 de OPNsense
     |
@@ -72,7 +72,7 @@ SW-CPD
   |
 1/1/3  TRUNK (VLAN30 etiquetada)
   |
-TFG-TRUNK
+TRUNK-FW-SWCPD
   |
 OPNsense em2
   |
@@ -279,7 +279,7 @@ SW-CPD 192.168.70.10
 VLAN70 -> 802.1Q tag 70
         |
         v
-1/1/3 -> TFG-TRUNK -> em2
+1/1/3 -> TRUNK-FW-SWCPD -> em2
         |
         v
 Interfaz GESTION
@@ -343,7 +343,7 @@ Para la memoria académica, este componente formativo puede reflejarse como una 
 La validación posterior corrigió el mapeo inicialmente documentado de las interfaces del simulador AOS-CX. La primera vNIC de VMware corresponde a la interfaz dedicada `mgmt`, no al puerto frontal `1/1/1`. El mapeo comprobado mediante tráfico y tablas MAC es:
 
 - VMware Adapter 1 -> `mgmt` -> VMnet1 (gestión OOB temporal).
-- VMware Adapter 2 -> `1/1/1` -> trunk `TFG-TRUNK` hacia OPNsense.
+- VMware Adapter 2 -> `1/1/1` -> trunk `TRUNK-FW-SWCPD` hacia OPNsense.
 - VMware Adapter 3 -> `1/1/2` -> access VLAN30.
 - VMware Adapter 4 -> `1/1/3` -> access VLAN80 durante la validación WIFI_CORP.
 
