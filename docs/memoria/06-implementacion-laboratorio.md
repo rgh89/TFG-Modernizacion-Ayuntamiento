@@ -6,15 +6,15 @@
 
 El laboratorio se ejecuta sobre VMware Workstation Pro en un equipo anfitrión Windows 11 Pro con 32 GB de RAM. Se utilizan redes virtuales VMware y LAN Segments para representar enlaces independientes, redes de administración y conexiones troncales.
 
-La WAN principal de OPNsense utiliza `em0` sobre VMnet8 y durante la validación dispone de `172.16.250.138/24`. Para representar un segundo operador se incorporó `em3` como `WAN_BACKUP`, conectada mediante VMnet9 en puente al adaptador Wi-Fi del anfitrión. Esta segunda interfaz obtuvo `10.99.28.218/24` con gateway `10.99.28.217`.
+La WAN principal de OPNsense utiliza `em0` sobre VMnet8 y durante la validación dispone de `172.16.250.138/24`. Para representar un segundo operador se incorporó `em3` como `WAN_BACKUP`, conectada mediante la red VMware `WAN_BACKUP`, configurada en puente al adaptador Wi-Fi Realtek del anfitrión. Esta segunda interfaz obtuvo `10.99.28.218/24` con gateway `10.99.28.217`.
 
 ## 6.2 Switching
 
-Se han desplegado cuatro instancias de AOS-CX Switch Simulator 10.18.0001: SW-CPD, SW-PB, SW-P1 y SW-P2. Se configuraron las VLAN necesarias, puertos de acceso y enlaces troncales.
+Se han desplegado cuatro instancias de AOS-CX Switch Simulator 10.18.0001: SW-CPD, SW-PBJ, SW-P1 y SW-P2. Se configuraron las VLAN necesarias, puertos de acceso y enlaces troncales.
 
-Las direcciones de gestión son SW-CPD 192.168.70.10, SW-PB 192.168.70.11, SW-P1 192.168.70.12 y SW-P2 192.168.70.13. Desde PC-IT se ha validado el acceso a OPNsense y a los cuatro switches a través de VLAN70.
+Las direcciones de gestión son SW-CPD 192.168.70.10, SW-PBJ 192.168.70.11, SW-P1 192.168.70.12 y SW-P2 192.168.70.13. Desde PC-IT se ha validado el acceso a OPNsense y a los cuatro switches a través de VLAN70.
 
-Se detectó que determinados apagados del simulador podían provocar pérdida de configuración. Por ello se incorporó la comprobación de persistencia y el guardado explícito al procedimiento del laboratorio. También se conserva como incidencia una pérdida transitoria de conectividad de gestión de SW-PB cuya causa raíz no pudo confirmarse.
+Se detectó que determinados apagados del simulador podían provocar pérdida de configuración. Por ello se incorporó el guardado explícito mediante `write memory` y la comprobación de persistencia al procedimiento del laboratorio. En P19 se contrastaron `running-config` y `startup-config` en los cuatro switches, sin diferencias relevantes en la configuración documentada.
 
 ## 6.3 OPNsense, segmentación y DMZ
 
@@ -61,7 +61,7 @@ Las reglas de salida a Internet utilizan el grupo `WAN_FAILOVER`. La validación
 
 ## 6.8 Clientes representativos
 
-El laboratorio utiliza máquinas cliente para representar los segmentos funcionales sin reproducir todos los puestos del escenario. PC-IT (`192.168.30.10`) representa el equipo autorizado de Informática. También se utiliza un cliente de Policía como muestra de incorporación al dominio y aplicación de políticas inter-VLAN.
+El laboratorio utiliza máquinas cliente para representar los segmentos funcionales sin reproducir todos los puestos del escenario. La fotografía final de P19 documenta PC-IT-01 (`192.168.30.10/24`, VLAN30), PC-POL-01 (`192.168.40.10/24`, VLAN40), PC-WIFI-CORPORATIVO (`192.168.80.50/24`, VLAN80), PC-WIFI-PUBLICO (`192.168.90.50/24`, VLAN90) y PC-VPN-01, que utiliza `10.99.28.173/24` en la red externa observada y `10.10.100.2/32` en WireGuard.
 
 ## 6.9 Wi-Fi e impresión
 
@@ -71,6 +71,11 @@ La implementación de VLAN60, WIFI_CORP y WIFI_PUBLICA está realizada. En la ca
 
 ## 6.10 Incidencias y trazabilidad
 
-Las incidencias técnicas se conservan cuando ayudan a explicar una decisión o mejoran la reproducibilidad. Entre ellas se incluyen el abandono de FortiGate-VM por las limitaciones de su licencia de evaluación, el mapeo empírico de interfaces AOS-CX, los problemas de persistencia tras determinados apagados, la necesidad de RPC dinámico para AD, la resolución DNS de la DMZ, la anomalía transitoria de SW-PB, la configuración del enlace WAN de respaldo, el diagnóstico de WireGuard y la interacción entre policy-routing multi-WAN y el acceso interno a la DMZ.
+Las incidencias técnicas se conservan cuando ayudan a explicar una decisión o mejoran la reproducibilidad. Entre ellas se incluyen el abandono de FortiGate-VM por las limitaciones de su licencia de evaluación, el mapeo empírico de interfaces AOS-CX, los problemas de persistencia tras determinados apagados, la necesidad de RPC dinámico para AD, la resolución DNS de la DMZ, la anomalía transitoria de SW-PBJ, la configuración del enlace WAN de respaldo, el diagnóstico de WireGuard y la interacción entre policy-routing multi-WAN y el acceso interno a la DMZ.
 
 Estas incidencias no se presentan como resultados de las hipótesis salvo cuando forman parte de una prueba explícita; se documentan como parte del proceso experimental y de las limitaciones del entorno.
+
+
+## 6.11 Persistencia y reconstrucción final
+
+P19 completó la fotografía final del laboratorio. VMware Workstation Pro 26H1, las redes virtuales y LAN Segments, las asignaciones de FW-CPD, las VLAN de OPNsense, los cuatro switches AOS-CX, los servicios principales y los clientes representativos quedaron documentados mediante capturas verificables. Los cuatro switches guardaron su configuración y se contrastaron `running-config` y `startup-config`. OPNsense dispone además de un XML de backup final; por contener potencialmente secretos, se conserva fuera de Git salvo que se genere una copia saneada.
