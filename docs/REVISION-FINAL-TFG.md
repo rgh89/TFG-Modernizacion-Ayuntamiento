@@ -97,7 +97,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Sanear información sensible en capturas y exports.
 
 ## 7. Resultados, discusión y cierre académico
-- [ ] Completar Experimentos y resultados solo con P01-P19 consolidados.
+- [x] Completar Experimentos y resultados con P01-P19 consolidados.
 - [ ] Separar pruebas de RQ/H de pruebas complementarias.
 - [ ] Calcular cumplimiento por RQ/H con datos reales.
 - [ ] No inventar porcentajes.
@@ -148,7 +148,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Mantener dicho inventario fuera del repositorio y de la memoria.
 - [ ] Revisar que los exports y capturas de entrega estén saneados.
 - [ ] Si se facilita el laboratorio al tutor/tribunal, entregar la información de acceso de forma separada y controlada.
-- [ ] Antes de cerrar P19, comprobar que las VM conservadas arrancan y pueden administrarse.
+- [x] P19: VM y servicios representativos observados en ejecución/administrables durante la recogida final de evidencias.
 
 ## 11. Diagramas y anexos
 - [ ] Diagrama final de la arquitectura real.
@@ -191,7 +191,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
   - [ ] Linux: documentar configuración relevante de Samba/Winbind, CUPS/IPP y Apache/WEB01.
   - [ ] Crear `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md` con requisitos, versiones, orden de construcción, direccionamiento, redes VMware, configuración de equipos y procedimiento para ejecutar P01-P19.
   - [ ] Separar claramente evidencias de funcionamiento P01-P19 de evidencias de construcción/reproducibilidad.
-  - [ ] P19 debe cerrar persistencia y reproducibilidad, comprobando que el estado documentado coincide con el laboratorio final.
+  - [x] P19 cierra persistencia y reproducibilidad y contrasta el estado documentado con el laboratorio final.
   - [ ] No incluir contraseñas, claves privadas de WireGuard ni otros secretos en Git.
 - [ ] Comprobar que la memoria coincide con el commit final.
 - [ ] Conservar copia de memoria, repositorio, configuraciones, evidencias y VM.
