@@ -35,9 +35,9 @@ La versión inicial de este archivo contenía una numeración P01-P19 anterior a
 Cada ejecución debe registrar RQ/H relacionada, condiciones, origen, destino, procedimiento, resultado esperado, resultado observado, cumplimiento y evidencia.
 
 
-## Estado de ejecución a 2026-10-11
+## Estado de ejecución a 2026-10-12
 
-P01-P15 se encuentran cerradas con resultado PASS. P16-P19 permanecen pendientes.
+P01-P15 se encuentran cerradas con resultado PASS. P16 queda cerrada como PARCIAL por una limitación experimental documentada. P17-P19 permanecen pendientes.
 
 P14 validó PC-WIFI-PUBLICO en `192.168.90.50/24`, con gateway y DNS `192.168.90.1`. Tras corregir la precedencia de la regla DNS documentada en INC-10, el cliente resolvió `google.com` mediante OPNsense, estableció HTTPS a Internet y navegó correctamente. Se verificó además el aislamiento: DC01 `192.168.50.10:53`, FS01 `192.168.50.11:445`, SW-CPD `192.168.70.10:443` y WEB01 `192.168.100.10:443` resultaron inaccesibles; el intento HTTPS a WEB01 desde navegador terminó en timeout.
 
@@ -51,3 +51,12 @@ Para P07-P13 se consolidaron los siguientes criterios:
 P15 validó WIFI_CORP desde `192.168.80.50/24`: resolución corporativa mediante DC01 y externa mediante OPNsense, SMB a FS01, IPP/CUPS a PRN-01, acceso HTTPS a WEB01/DMZ e Internet; el acceso a gestión SW-CPD:443 quedó bloqueado. El acceso web a CUPS confirmó funcionalmente el servicio de impresión. La solicitud de credenciales Samba desde un cliente no unido al dominio no se considera evidencia de autenticación completada; la autorización Samba permanece demostrada por P09/P10.
 
 Los resultados observados y las referencias de evidencia se mantienen en `docs/pruebas/resultados.csv` y `docs/evidencias/registro-evidencias.md`.
+
+
+## Cierre P16 — DMZ (2026-10-12)
+
+P16 se cierra como **PARCIAL**. Se verificaron WEB01 `192.168.100.10/24`, Apache en TCP/80 y TCP/443, el acceso HTTPS desde una red interna expresamente autorizada, el DNAT `WAN_BACKUP:443 → 192.168.100.10:443`, el paso permitido por OPNsense y la llegada del SYN a WEB01, observada como `SYN-RECV`. También se validó el aislamiento de la DMZ hacia SRV-DC01, SRV-FS01 y Gestión.
+
+No se consiguió completar el three-way handshake TCP desde el cliente externo simulado. El resultado se atribuye a una **limitación del entorno experimental/topología WAN simulada**, sin afirmar una causa exacta del camino de retorno al no haberse capturado el SYN-ACK extremo a extremo. Para una reproducción completa sería necesario un segmento externo con separación L3 más fiel, por ejemplo mediante un router externo físico o virtual. Se decide no introducir esa complejidad únicamente para forzar un PASS ni alterar la arquitectura estable ya validada.
+
+Evidencias a conservar: `P16_EV01_identidad_servicios_web01.png`, `P16_EV02_aislamiento_dmz_red_interna.png`, `P16_EV03_acceso_https_web01_desde_red_autorizada.png`, `P16_EV04_dnat_https_web01_firewall.png` y `P16_DIAG01_web01_syn_recv_dnat_https.png`.
