@@ -20,7 +20,7 @@ Evaluar y mejorar la seguridad de una infraestructura municipal ficticia pero t√
 
 El escenario base deber√° conservar:
 - OPNsense;
-- SW-CPD, SW-PB, SW-P1 y SW-P2;
+- SW-CPD, SW-PBJ, SW-P1 y SW-P2;
 - VLAN 10/20/30/40/50/60/70/80/90/100;
 - SRV-DC01 con AD DS y DNS;
 - SRV-FS01 con Debian/Samba integrado con el dominio;
