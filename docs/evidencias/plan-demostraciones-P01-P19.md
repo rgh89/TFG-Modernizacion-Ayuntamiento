@@ -54,7 +54,7 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 | P15 | WIFI_CORP | servicios corporativos previstos | RQ3/H3 |
 | P16 | DMZ | HTTP/HTTPS permitido + aislamiento interno | RQ2/H2 |
 | P17 | WireGuard | handshake + SMB permitido + bloqueos | RQ2/H2 |
-| P18 | Failover/failback WAN | estados antes/durante/después + tiempo de recuperación si puede medirse de forma reproducible | Disponibilidad |
+| P18 | Failover/failback WAN | estados antes/durante/después; DNS/HTTPS y retorno a Tier 1 | RQ4/H4 |
 | P19 | Persistencia y reproducibilidad | configuración persistente, inventario y reconstrucción documentada | Reproducibilidad |
 
 ## Evidencias concretas recomendadas
@@ -110,8 +110,8 @@ Tras cada PXX: guardar la evidencia, actualizar el registro maestro, trasladar e
 Como segunda opinión se han considerado pruebas adicionales. No se incorporarán automáticamente: solo aquellas que refuercen una RQ/H o una característica ya incluida en el alcance.
 
 - **P12/P14/P16/P17 — Nmap selectivo:** una enumeración controlada de puertos desde orígenes representativos puede reforzar la evidencia de servicios expuestos frente a servicios bloqueados. No se plantea como pentesting, sino como verificación de la política de comunicaciones.
-- **P18 — tiempo de recuperación:** además del cambio de WAN e IP pública, registrar el tiempo aproximado desde la caída de WAN1 hasta la recuperación de conectividad por WAN_BACKUP y, si es reproducible, el failback.
-- **P18 — extensión opcional PBR:** sin modificar la arquitectura final, puede realizarse una demostración temporal en la que un flujo/origen de prueba use WAN_BACKUP mientras otro mantiene WAN1. Se verificaría la salida simultánea por ambos operadores y después se restauraría la configuración de referencia. Solo se ejecutará si aporta evidencia clara sin comprometer el cierre del TFG; no se considerará SD-WAN.
+- **P18 — tiempo de recuperación:** no se incorpora una métrica temporal porque no fue medida de forma reproducible; RQ4/H4 se contrasta con el mantenimiento de DNS/HTTPS, el cambio al Tier 2 y el failback al Tier 1.
+- **P18 — PBR/SD-WAN:** fuera del alcance de RQ4/H4. El experimento valida Multi-WAN activo/pasivo; políticas avanzadas de encaminamiento y SD-WAN se reservan como trabajo futuro.
 - **Matriz origen-destino:** resumir varios PASS/BLOCK en una matriz final permite demostrar de forma compacta el comportamiento default-deny.
 - **HTTPS:** conservar evidencia de negociación/acceso HTTPS y explicar el certificado autofirmado; desplegar PKI queda fuera del alcance.
 - **Rendimiento/iperf3:** no se añade por defecto porque las RQ/H actuales no evalúan throughput ni latencia. Solo tendría sentido si se reformula explícitamente una pregunta de investigación.
@@ -127,9 +127,9 @@ Estas propuestas quedan registradas para revisión conjunta antes de modificar e
 - **Impresión:** revisar P13 para demostrar que VLAN60 aísla los dispositivos sin imponer una asociación rígida impresora-departamento. Valorar acceso transversal controlado desde redes corporativas y bloqueo desde orígenes no autorizados, permitiendo contingencia operativa ante averías.
 - **VLSM:** no redireccionar el laboratorio. Añadir, si aporta claridad, un dimensionamiento teórico breve que demuestre cómo podrían ajustarse las subredes en producción.
 - **Nmap:** incorporar únicamente escaneos focalizados como verificación de exposición en pruebas de red; el escaneo de vulnerabilidades y pentesting quedan para Ciberseguridad.
-- **P18 cuantitativo:** medir, si resulta reproducible, tiempo de recuperación y/o paquetes perdidos durante failover/failback.
+- **P18 cuantitativo:** no se declaran tiempo de recuperación ni paquetes perdidos al no haberse medido mediante un procedimiento reproducible.
 - **Testbed y continuidad académica:** describir la infraestructura final como banco de pruebas y línea base funcional y segmentada reutilizable para investigación posterior. Evitar denominarla de antemano «línea base segura», ya que el TFG de Ciberseguridad deberá evaluar su postura de seguridad.
-- **RQ actuales:** no reformularlas automáticamente. En particular, conservar la RQ relativa a WIFI_CORP/WIFI_PUBLICA mientras P06, P14 y P15 formen parte del diseño experimental. P18 continúa como prueba complementaria de disponibilidad salvo decisión metodológica posterior.
+- **RQ definitivas:** RQ1/H1 segmentación; RQ2/H2 control de comunicaciones; RQ3/H3 separación Wi-Fi; RQ4/H4 disponibilidad de conectividad exterior mediante Multi-WAN. P18 es la prueba principal de RQ4/H4 y P19 permanece como prueba metodológica de reproducibilidad.
 
 ## Revisión técnica final previa a la congelación del laboratorio
 
