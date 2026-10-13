@@ -28,7 +28,8 @@ Como resultados observables se registrarán, según la prueba:
 - transporte de las VLAN previstas por los enlaces troncales;
 - asignación de direccionamiento cuando proceda;
 - registro del tráfico permitido o bloqueado cuando exista evidencia en firewall;
-- persistencia de la configuración necesaria para repetir la prueba.
+- persistencia de la configuración necesaria para repetir la prueba;
+- mantenimiento de conectividad exterior y retorno al enlace prioritario en la prueba de failover/failback asociada a RQ4/H4.
 
 Los resultados se expresarán principalmente como **cumple / no cumple**, acompañados del dato técnico observado y de su evidencia. No se introducirán métricas que no hayan sido realmente medidas.
 
@@ -60,7 +61,7 @@ Cada evidencia deberá demostrar una afirmación concreta. Las capturas merament
 El análisis se realizará en dos niveles:
 
 - **por prueba**, comparando resultado esperado y observado;
-- **por RQ/H**, agregando las pruebas relacionadas y determinando si la evidencia disponible apoya o no la hipótesis correspondiente.
+- **por RQ/H**, agregando las pruebas relacionadas y determinando si la evidencia disponible apoya o no la hipótesis correspondiente. P18 se utiliza específicamente para contrastar RQ4/H4 sobre disponibilidad de la conectividad exterior; P19 se mantiene como prueba metodológica de persistencia y reproducibilidad.
 
 Podrá calcularse el porcentaje de pruebas satisfactorias global y por bloque, pero este valor se obtendrá únicamente después de ejecutar el conjunto definitivo. Las incidencias encontradas durante la construcción del laboratorio se analizarán separadamente cuando aporten información sobre la reproducibilidad o las limitaciones del entorno.
 
