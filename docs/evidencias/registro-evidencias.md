@@ -120,7 +120,7 @@ P17 queda cerrada con **PASS**. Las evidencias muestran túnel WireGuard activo,
 
 ### Cierre de evidencias P18 — 2026-10-12
 
-P18 queda cerrada con **PASS**. Evidencias finales: `P18_EV01_gateways_estado_inicial.png`; `P18_EV02_grupo_gateway_failover.png`; `P18_EV03_conectividad_wan_principal.png`; `P18_EV04_failover_wan_principal_caida.png`; `P18_EV05_conectividad_wan_backup.png`; `P18_EV06_failback_wan_principal_recuperada.png`; `P18_EV07_conectividad_tras_failback.png`. Las capturas adicionales de gateways durante caída y recuperación se conservan como complementarias.
+P18 constituye la prueba principal de **RQ4/H4** sobre disponibilidad de la conectividad exterior mediante Multi-WAN y queda cerrada con **PASS**. Evidencias finales: `P18_EV01_gateways_estado_inicial.png`; `P18_EV02_grupo_gateway_failover.png`; `P18_EV03_conectividad_wan_principal.png`; `P18_EV04_failover_wan_principal_caida.png`; `P18_EV05_conectividad_wan_backup.png`; `P18_EV06_failback_wan_principal_recuperada.png`; `P18_EV07_conectividad_tras_failback.png`. Las capturas adicionales de gateways durante caída y recuperación se conservan como complementarias.
 
 Secuencia observada: `2.155.114.153` (WAN principal) → `77.211.5.162` (WAN_BACKUP durante caída de Tier 1) → `2.155.114.153` (failback). DNS y HTTPS permanecieron operativos. No se documenta tiempo de recuperación por no haberse medido de forma reproducible.
 
