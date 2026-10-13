@@ -59,7 +59,7 @@ No se fuerza una captura por cada comprobación. Se prioriza legibilidad y traza
 | P15 | PASS | Figura candidata: servicios corporativos permitidos/bloqueo gestión | P15_EV01-06 y EV08 según legibilidad | Prompt de credenciales Samba no usado como autenticación | Resultados H3 |
 | P16 | PARCIAL | Sí: una figura que explique la limitación experimental | P16_EV01-04 y P16_DIAG01 SYN-RECV | Diagnósticos que no prueben una causa exacta | Resultados / limitaciones |
 | P17 | PASS | Sí: estado WireGuard + política de mínimo privilegio | P17_EV01-06, priorizando handshake, SMB, bloqueos e Internet | Pruebas previas con FS01 apagado | Resultados H2 |
-| P18 | PASS | Sí: secuencia normal → failover → failback | P18_EV01-07 | Capturas intermedias complementarias | Disponibilidad complementaria |
+| P18 | PASS | Sí: secuencia normal → failover → failback | P18_EV01-07 | Capturas intermedias complementarias | Resultados H4 / disponibilidad exterior |
 | P19 | PASS | Una vista final de VMware/reproducibilidad | P19_EV01-09 y selección de equipos/servicios | Inventario exhaustivo si hace el anexo ilegible | Reproducibilidad |
 
 ## Figuras candidatas para el cuerpo principal
@@ -89,7 +89,7 @@ Objetivo editorial inicial: aproximadamente **12-20 figuras en el cuerpo**, suje
 - Matriz resumida de comunicaciones.
 - Correspondencia RQ ↔ hipótesis ↔ pruebas.
 - Resumen consolidado P01-P19.
-- Resultados por H1/H2/H3.
+- Resultados por H1/H2/H3/H4.
 - Limitaciones y líneas futuras, solo si mejora la lectura.
 
 Las tablas extensas de reglas, direccionamiento completo o configuraciones se trasladarán a anexos.
