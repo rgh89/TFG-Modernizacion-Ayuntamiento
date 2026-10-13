@@ -14,6 +14,8 @@ La conclusión se limita al comportamiento funcional observado. No se extrapola 
 
 **RQ3/H3.** P06, P14 y P15 apoyan H3. Las redes WIFI_CORP y WIFI_PUBLICA obtuvieron direccionamiento independiente y aplicaron políticas diferenciadas. La red pública mantuvo Internet sin acceso a los recursos internos comprobados, mientras la corporativa accedió a los servicios previstos sin disponer de acceso administrativo a la infraestructura.
 
+**RQ4/H4.** P18 apoya H4. Ante la caída controlada de WAN_DHCP (Tier 1), WAN_BACKUP_DHCP (Tier 2) mantuvo la conectividad exterior comprobada mediante DNS y HTTPS; al recuperar el enlace principal, el sistema realizó failback automático y volvió al Tier 1. La conclusión se limita a disponibilidad básica de la salida exterior: no se midió tiempo de conmutación ni se demuestra alta disponibilidad de toda la arquitectura.
+
 ## 10.3 Cumplimiento de objetivos
 
 Se ha caracterizado el escenario, diseñado la arquitectura, implementado el laboratorio, definido una matriz de comunicaciones y ejecutado una campaña estructurada P01-P19 con resultados esperados, observados y evidencias. También se ha documentado el entorno con el objetivo de facilitar su reconstrucción y revisión.
