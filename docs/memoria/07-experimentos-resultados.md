@@ -67,7 +67,7 @@ Antes de la campaña formal P01-P19 se completaron además las siguientes valida
 - La política inter-VLAN mantiene bloqueo por defecto y excepciones explícitas para servicios autorizados.
 - La configuración final de switching quedó guardada.
 
-Estas validaciones son resultados reales de implementación, pero la campaña P01-P19 seguirá siendo el marco sistemático para seleccionar evidencias finales y vincularlas con RQ1-RQ3 e H1-H3.
+Estas validaciones son resultados reales de implementación, pero la campaña P01-P19 seguirá siendo el marco sistemático para seleccionar evidencias finales y vincularlas con RQ1-RQ4 e H1-H4.
 
 ## 7.5 Incidencia de policy-routing hacia DMZ
 
@@ -124,11 +124,11 @@ La resolución de `google.com` mediante `10.10.100.1` presentó un timeout inici
 La captura previa en la que SMB resultó `False` mientras SRV-FS01 no estaba disponible no se considera incidencia ni evidencia final. P17 se cierra como **PASS**.
 
 
-### P18 — PASS: failover/failback WAN
+### P18 — PASS: failover/failback WAN (RQ4/H4)
 
 La campaña formal confirmó `WAN_DHCP` como Tier 1 y `WAN_BACKUP_DHCP` como Tier 2. En estado normal, PC-IT (`192.168.30.10`) presentó IP pública `2.155.114.153`, DNS operativo y HTTPS funcional. Al desconectar controladamente en VMware la WAN principal, OPNsense mostró Tier 1 caído y Tier 2 operativo; PC-IT pasó a presentar la IP pública `77.211.5.162`, manteniendo DNS y `google.com:443` con resultado `True`. Tras reconectar WAN principal, ambos miembros recuperaron estado operativo y la IP pública volvió a `2.155.114.153`, manteniéndose DNS y HTTPS.
 
-La secuencia `2.155.114.153 → 77.211.5.162 → 2.155.114.153` demuestra failover al enlace de respaldo y failback automático al enlace prioritario. No se informa de un tiempo de recuperación porque no se midió mediante un procedimiento reproducible. La prueba acredita continuidad básica de salida a Internet, no continuidad transparente de sesiones WireGuard durante el cambio de WAN. P18 se cierra como **PASS**.
+La secuencia `2.155.114.153 → 77.211.5.162 → 2.155.114.153` demuestra failover al enlace de respaldo y failback automático al enlace prioritario. DNS y HTTPS permanecieron operativos durante las comprobaciones, por lo que la evidencia apoya **H4** y permite responder afirmativamente a **RQ4** dentro del alcance experimental. No se informa de un tiempo de recuperación porque no se midió mediante un procedimiento reproducible. La prueba acredita disponibilidad básica de la conectividad exterior mediante Multi-WAN activo/pasivo, no alta disponibilidad de toda la arquitectura ni continuidad transparente de sesiones WireGuard durante el cambio de WAN. P18 se cierra como **PASS**.
 
 
 ### P19 — PASS: persistencia y reproducibilidad
