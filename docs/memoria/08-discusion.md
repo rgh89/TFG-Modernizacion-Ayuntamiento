@@ -32,13 +32,19 @@ P06, P14 y P15 contrastan H3. P06 verificó la asignación DHCP independiente pa
 
 Estos resultados apoyan H3: la separación en VLAN distintas permite aplicar políticas diferentes a ambos perfiles sin impedir la conectividad prevista.
 
-## 8.5 Pruebas complementarias: disponibilidad y reproducibilidad
+## 8.5 RQ4 e H4 — Disponibilidad de la conectividad exterior
 
-P18 no se utiliza para afirmar alta disponibilidad de toda la arquitectura. La prueba demuestra un mecanismo Multi-WAN activo/pasivo: ante la caída controlada de la WAN principal, la salida pasó al enlace de respaldo y, tras la recuperación, volvió al Tier 1. DNS y HTTPS permanecieron operativos durante las comprobaciones. No se declara un tiempo de recuperación porque no se midió de forma reproducible.
+RQ4 analiza si el esquema de doble WAN permite mantener la conectividad exterior ante la indisponibilidad controlada del enlace principal y recuperar automáticamente el enlace prioritario. P18 constituye la prueba principal de contraste de H4.
+
+En estado normal la salida utilizó WAN_DHCP (Tier 1). Tras provocar su caída, WAN_BACKUP_DHCP (Tier 2) permaneció operativo, cambió la IP pública observada y se mantuvieron DNS y HTTPS. Después de recuperar la WAN principal, el sistema volvió automáticamente al Tier 1 y recuperó la salida inicial. La evidencia obtenida apoya H4 y permite responder afirmativamente a RQ4 dentro del escenario probado.
+
+El resultado no implica alta disponibilidad de toda la arquitectura: permanecen puntos únicos de fallo y no se midió un tiempo de conmutación reproducible ni continuidad transparente de sesiones ya establecidas.
+
+## 8.6 Reproducibilidad como dimensión metodológica
 
 P19 documenta la persistencia y reproducibilidad del laboratorio mediante inventario VMware, redes virtuales, asignación de interfaces, VLAN, versiones, backup de OPNsense y persistencia de la configuración AOS-CX. Esta documentación no garantiza que un tercero reproduzca de forma idéntica cada detalle del entorno, pero reduce la dependencia del laboratorio original y permite reconstruir sus elementos esenciales.
 
-## 8.6 Incidencias y aprendizaje experimental
+## 8.7 Incidencias y aprendizaje experimental
 
 Las incidencias detectadas durante la implementación aportan información que una descripción puramente teórica no mostraría. INC-01 permitió localizar un bucle de capa 2 causado por la utilización de un segmento VMware compartido entre conexiones que debían ser independientes. La corrección consistió en separar los segmentos virtuales de impresora por planta; no se presenta la activación de STP como una corrección que no fue aplicada.
 
@@ -46,7 +52,7 @@ INC-10 mostró la importancia del orden de evaluación de las reglas del firewal
 
 Ambos casos refuerzan el valor del diagnóstico por capas y de conservar evidencias de los resultados negativos cuando explican una decisión de implementación.
 
-## 8.7 Limitaciones y amenazas a la validez
+## 8.8 Limitaciones y amenazas a la validez
 
 El escenario es virtual, controlado y de escala reducida. Por ello, la validez externa está limitada: no se han medido carga sostenida, capacidad máxima, latencia, jitter, roaming, cobertura radioeléctrica, comportamiento de hardware físico ni convergencia bajo escenarios complejos.
 
@@ -56,10 +62,10 @@ La gestión HTTP utilizada por OPNsense en el laboratorio y los certificados aut
 
 La principal limitación específica de la campaña es P16. La geometría de la WAN simulada en VMware no permitió demostrar una sesión HTTPS externa completa, aunque sí permitió localizar experimentalmente hasta qué punto progresaba la conexión. Una reproducción futura con separación L3 externa más fiel permitiría repetir esa prueba sin introducir complejidad adicional en el TFG actual.
 
-## 8.8 Relación con los objetivos
+## 8.9 Relación con los objetivos
 
 Los objetivos de diseño, implementación, definición de la matriz de comunicaciones, ejecución de P01-P19, análisis de resultados y documentación para reproducibilidad se han abordado mediante el laboratorio y su campaña experimental. La valoración definitiva debe entenderse dentro del alcance funcional establecido: el trabajo demuestra segmentación y control de comunicaciones en el escenario estudiado, no seguridad integral, rendimiento ni disponibilidad completa.
 
-## 8.9 Contraste con el marco tecnológico
+## 8.10 Contraste con el marco tecnológico
 
 El contraste con estándares, guías y literatura se completará al desarrollar definitivamente el capítulo 2 y la bibliografía. Este apartado deberá relacionar los resultados observados con los principios de segmentación 802.1Q, filtrado stateful, separación de WLAN y recomendaciones aplicables al contexto de administraciones locales, utilizando únicamente fuentes realmente consultadas.
