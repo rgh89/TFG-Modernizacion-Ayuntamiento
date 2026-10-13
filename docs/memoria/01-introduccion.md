@@ -22,7 +22,7 @@ Una red con segmentación insuficiente dificulta la aplicación de políticas di
 
 El problema de investigación consiste, por tanto, en determinar hasta qué punto una arquitectura segmentada y controlada centralmente puede hacer cumplir una política municipal de comunicaciones en un entorno reproducible.
 
-La pregunta principal, las preguntas RQ1-RQ3, las hipótesis H1-H3 y los objetivos se desarrollan en el capítulo 3 para mantener una trazabilidad explícita entre planteamiento, experimento y resultados.
+La pregunta principal, las preguntas RQ1-RQ4, las hipótesis H1-H4 y los objetivos se desarrollan en el capítulo 3 para mantener una trazabilidad explícita entre planteamiento, experimento y resultados.
 
 ## 1.4 Alcance
 
