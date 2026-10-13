@@ -15,7 +15,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Introducción, motivación y contexto.
 - [ ] Estado del arte con bibliografía real.
 - [ ] Gap y objetivos.
-- [ ] RQ1-RQ3 y correspondencia con H1-H3.
+- [ ] RQ1-RQ4 y correspondencia con H1-H4.
 - [ ] Metodología y diseño experimental.
 - [ ] Dataset: explicar que procede de P01-P19 y que 19 pruebas no equivalen a 19 muestras.
 - [ ] Métricas y baseline sin inventar un antes/después no medido.
@@ -76,7 +76,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Para cada PXX registrar esperado, observado, PASS/FAIL, evidencia y RQ/H cuando proceda.
 - [ ] No repetir pruebas ya validadas salvo necesidad de evidencia.
 - [ ] Nmap solo focalizado si refuerza verificación de exposición.
-- [ ] P18: medir recuperación/pérdidas solo si es reproducible.
+- [x] P18 se utiliza para contrastar RQ4/H4; no se declara tiempo de recuperación al no haberse medido de forma reproducible.
 - [ ] No añadir iperf3 sin una pregunta/métrica de rendimiento.
 
 ## 6. Evidencias
@@ -104,10 +104,10 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] RQ1/H1: P02-P05.
 - [ ] RQ2/H2: P07-P13 y P16-P17 cuando corresponda.
 - [ ] RQ3/H3: P06, P14, P15.
-- [ ] P18 sigue como disponibilidad complementaria.
+- [x] RQ4/H4: P18 failover/failback Multi-WAN y mantenimiento de conectividad exterior.
 - [x] P19 cubre persistencia/reproducibilidad.
 - [ ] Discusión: esperado frente a observado, desviaciones y limitaciones.
-- [ ] Conclusiones solo tras resolver H1-H3.
+- [x] Conclusiones contrastadas con H1-H4 a partir de P01-P18; P19 permanece como reproducibilidad.
 - [ ] Revisar Resumen/Abstract al final.
 
 ## 8. Repositorio
