@@ -9,7 +9,7 @@
 - GitHub actúa como borrador vivo, repositorio técnico y soporte de reproducibilidad.
 - La documentación técnica detallada permanece en `docs/implementacion`, `docs/arquitectura` y el resto de carpetas técnicas.
 - P01-P19 constituye la batería experimental principal y ya está cerrada.
-- Cada conclusión debe poder trazarse hasta una pregunta/hipótesis, una prueba y una evidencia.
+- Cada conclusión debe poder trazarse hasta una pregunta/hipótesis, una prueba y una evidencia. RQ4/H4 incorpora formalmente la disponibilidad de la conectividad exterior mediante Multi-WAN, contrastada por P18.
 - Las referencias, figuras y tablas se adaptarán al formato exigido por la plantilla definitiva.
 
 ## Estructura canónica
@@ -55,12 +55,12 @@ La campaña experimental está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PA
 - **00 Resumen/Abstract:** base existente; revisar al final cuando el texto definitivo esté estabilizado.
 - **01 Introducción:** base válida; revisión editorial final pendiente.
 - **02 Estado del arte:** principal vacío de contenido; requiere desarrollo y bibliografía realmente consultada.
-- **03 RQ/H/objetivos:** capítulo canónico `03-preguntas-hipotesis-objetivos.md`.
+- **03 RQ/H/objetivos:** capítulo canónico `03-preguntas-hipotesis-objetivos.md`, actualizado a RQ1-RQ4/H1-H4.
 - **04 Metodología:** capítulo canónico `04-metodologia.md`.
 - **05 Diseño:** base desarrollada y alineada con la arquitectura final.
 - **06 Implementación:** base desarrollada; requiere revisión editorial y selección de figuras.
 - **07 Experimentos/resultados:** P01-P19 consolidados; requiere maquetación y referencias cruzadas.
-- **08 Discusión:** consolidada a partir de los resultados finales; pendiente contraste bibliográfico tras cerrar capítulo 2.
+- **08 Discusión:** consolidada a partir de los resultados finales, incluida RQ4/H4; pendiente contraste bibliográfico tras cerrar capítulo 2.
 - **09 Reproducibilidad:** base desarrollada; revisar coherencia con P19 y anexos.
 - **10 Conclusiones:** primera versión final redactada a partir de P01-P19; revisar después del estado del arte/discusión bibliográfica.
 - **11 Referencias:** pendiente de poblar con fuentes realmente consultadas.
