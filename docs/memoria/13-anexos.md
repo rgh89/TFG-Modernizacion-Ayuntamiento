@@ -23,7 +23,7 @@ La campaña se organiza con la misma nomenclatura P01-P19 utilizada durante la e
 - A.15 — P15 WiFi corporativa.
 - A.16 — P16 DMZ y publicación HTTPS.
 - A.17 — P17 WireGuard.
-- A.18 — P18 Failover/failback.
+- A.18 — P18 Failover/failback (RQ4/H4).
 - A.19 — P19 Persistencia y reproducibilidad.
 
 Las capturas incluidas serán una selección de las evidencias disponibles. El repositorio conservará el conjunto completo. No se duplicarán imágenes equivalentes únicamente para aumentar el volumen documental.
