@@ -6,6 +6,7 @@ Este directorio documenta las evidencias técnicas de implementación y de la ca
 
 - `registro-evidencias.md`: índice maestro y estado final de las evidencias.
 - `plan-demostraciones-P01-P19.md`: procedimiento y criterios utilizados durante la campaña.
+- `CIERRE-EVIDENCIAS-2026-10-19.md`: auditoría del ZIP, límites de P16/P19 y custodia segura de capturas/configuraciones.
 
 Los subdirectorios históricos `01_entorno`, `02_switching`, `03_fortigate`, `04_servidores` y `05_pruebas` proceden de la fase inicial. En particular, `03_fortigate` se conserva solo como antecedente porque FortiGate-VM fue sustituido por OPNsense para la implementación principal.
 
