@@ -1,6 +1,6 @@
 # Plan de demostraciones P01-P19
 
-Este documento guía la campaña final de validación. Cada prueba debe registrar fecha, origen/destino, procedimiento, resultado esperado, resultado observado, PASS/FAIL y evidencia asociada.
+Este documento conserva el plan original de demostraciones y su evolución. La campaña P01-P19 ya está cerrada: P01-P15 PASS, P16 PARCIAL y P17-P19 PASS. Las propuestas históricas de capturas y pruebas que aparecen más abajo no deben interpretarse como evidencias finales verificadas. Para el cierre prevalecen `registro-evidencias.md`, `docs/pruebas/resultados.csv` y la selección del Anexo A.
 
 ## Organización de evidencias
 
@@ -48,11 +48,11 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 | P09 | Samba autorizado | acceso/escritura permitida | RQ2/H2 |
 | P10 | Samba no autorizado | denegación y permisos | RQ2/H2 |
 | P11 | Administración autorizada | SSH FS01 + RDP/RSAT DC01 | RQ2/H2 |
-| P12 | Default-deny inter-VLAN | cliente negativo + log BLOCK | RQ2/H2 |
+| P12 | Bloqueo administrativo desde origen no autorizado | pruebas funcionales negativas; sin atribuir un log BLOCK no conservado | RQ2/H2 |
 | P13 | Impresión segmentada | acceso autorizado VLAN60 | RQ2/H2 |
 | P14 | WIFI_PUBLICA aislada | Internet sí + red interna no | RQ3/H3 |
 | P15 | WIFI_CORP | servicios corporativos previstos | RQ3/H3 |
-| P16 | DMZ | HTTP/HTTPS permitido + aislamiento interno | RQ2/H2 |
+| P16 | DMZ (PARCIAL) | servicio web local, aislamiento interno e identidad del cliente WAN simulado; publicación HTTPS exterior no demostrada | RQ2/H2 |
 | P17 | WireGuard | handshake + SMB permitido + bloqueos | RQ2/H2 |
 | P18 | Failover/failback WAN | estados antes/durante/después; DNS/HTTPS y retorno a Tier 1 | RQ4/H4 |
 | P19 | Persistencia y reproducibilidad | configuración persistente, inventario y reconstrucción documentada | Reproducibilidad |
@@ -70,14 +70,14 @@ Conservar solo configuración relevante: AD/DNS de DC01; integración AD, red y 
 - P09: `P09_EV-13_samba-autorizado`.
 - P10: `P10_EV-14_samba-denegado`, `P10_EV-15_permisos-herencia`.
 - P11: `P11_EV-16_ssh-fs01`, `P11_EV-18_rdp-dc01`.
-- P12: `P12_EV-24_default-deny`, `P12_EV-25_log-block`.
+- P12: se conservan como selección final las evidencias de identidad del cliente y bloqueos funcionales de servicios administrativos. No se cita como evidencia final un log BLOCK ausente.
 - P13: `P13_EV-23_impresion-autorizada`.
 - P14: `P14_EV01_identidad_wifi_publica.png`, `P14_EV02_dns_internet_wifi_publica.png`, `P14_EV03_bloqueo_redes_internas_01.png`, `P14_EV03_bloqueo_redes_internas_02.png`, `P14_EV04_bloqueo_dmz_wifi_publica.png`, `P14_EV05_navegacion_internet_wifi_publica.png`, `P14_EV06_bloqueo_web_dmz_navegador.png`; incidente DNS asociado a INC-10.
 - P15: `P15_EV01_identidad_wifi_corporativa.png`, `P15_EV02_dns_corporativo_wifi.png`, `P15_EV03_servicios_corporativos_wifi.png`, `P15_EV04_bloqueo_gestion_wifi.png`, `P15_EV05_dmz_wifi_corporativa.png`, `P15_EV06_internet_wifi_corporativa.png`, `P15_EV08_acceso_cups_wifi_corporativa.png`.
-- P16: `P16_EV-29_web01`, `P16_EV-30_dmz-bloqueo-interno`, `P16_EV-31_corp-web`.
+- P16: selección final únicamente `P16_EV01_identidad_servicios_web01`, `P16_EV02_aislamiento_dmz_red_interna` y `P16_EV03_identidad_cliente_externo` (verificar las extensiones exactas frente al archivo original).
 - P17: `P17_EV-41_handshake`, `P17_EV-42_smb-fs01`, `P17_EV-43_bloqueo-gestion`, `P17_EV-44_bloqueo-dc`, `P17_EV-45_internet`.
 - P18: `P18_EV-35_wan1-caida`, `P18_EV-36_salida-backup`, `P18_EV-37_wan1-recuperada`, `P18_EV-38_failback`.
-- P19: inventario VMware/OPNsense/AOS-CX, `startup-config`/`running-config`, backup OPNsense, servicios y clientes representativos.
+- P19: inventario VMware, redes/adaptadores virtuales, asignación de interfaces y VLAN OPNsense, versión y evidencia del backup. Persistencia de AOS-CX documentada mediante su interfaz de administración; sin capturas finales de `write memory` ni de `startup-config`.
 
 ## Wireshark
 
@@ -91,10 +91,10 @@ Usarlo solo donde aporte evidencia adicional: una captura representativa de trun
 - P07-P13: cerradas y superadas con las evidencias funcionales consolidadas en el registro maestro.
 - P14: cerrada y superada. WIFI_PUBLICA obtiene 192.168.90.50/24, resuelve mediante 192.168.90.1, navega por Internet y queda aislada de DC01, FS01, gestión y DMZ. La incidencia de precedencia de la regla DNS se resolvió y queda documentada como INC-10.
 - P15: cerrada y superada. WIFI_CORP obtiene 192.168.80.50/24, resuelve el dominio mediante DC01 y nombres externos mediante OPNsense; alcanza FS01/SMB y PRN-01/IPP-CUPS, accede funcionalmente a CUPS, mantiene bloqueada la gestión y dispone de acceso HTTPS a WEB01/DMZ e Internet.
-- P16: cerrada como PARCIAL por limitación experimental de la topología WAN simulada; DNAT, llegada del SYN y aislamiento DMZ demostrados, sin handshake externo completo.
+- P16: cerrada como PARCIAL. Se validaron servicios web locales, aislamiento de la DMZ e identidad del cliente externo simulado; se configuró DNAT TCP/443, pero no se demostró la publicación HTTPS de extremo a extremo. La topología WAN simulada es una posible limitación, no una causa demostrada.
 - P17: cerrada y superada. WireGuard activo; SMB a FS01 permitido; DC01 y Gestión bloqueados; DNS e Internet por el túnel validados y correlacionados con reglas/Live View.
 - P18: cerrada y superada. Se validó WAN_DHCP Tier 1 → WAN_BACKUP_DHCP Tier 2 durante caída controlada → retorno automático a Tier 1, manteniendo DNS/HTTPS; IP públicas 2.155.114.153 → 77.211.5.162 → 2.155.114.153.
-- P19: cerrada y superada. Inventario VMware, redes virtuales, interfaces/VLAN OPNsense, backup, persistencia AOS-CX y startup-config de SW-CPD evidenciados.
+- P19: cerrada y superada. Inventario VMware, redes virtuales, interfaces/VLAN y backup OPNsense documentados; las configuraciones AOS-CX se conservaron mediante las opciones de persistencia de su interfaz de administración, sin evidencia final de comandos `write memory` o `startup-config`.
 
 ## Resultados ya validados durante la implementación
 
@@ -102,7 +102,7 @@ Se reutilizarán, sin repetir innecesariamente: failover/failback WAN; WireGuard
 
 ## Flujo de cierre
 
-Tras cada PXX: guardar la evidencia, actualizar el registro maestro, trasladar el resultado observado a `docs/memoria/07-experimentos-resultados.md` y registrar cualquier desviación real como incidencia. No declarar PASS sin evidencia.
+Durante la campaña se guardaron evidencias, se actualizaron resultados y se registraron incidencias. En esta fase de cierre solo se comprueba la coherencia entre el registro maestro, el CSV, la memoria y los archivos existentes; no se agregan pruebas ni evidencias no verificadas.
 
 
 ## Revisión externa y posibles refuerzos
@@ -118,9 +118,9 @@ Como segunda opinión se han considerado pruebas adicionales. No se incorporará
 
 Las pruebas ofensivas amplias, pentesting, escaneo de vulnerabilidades, IDS/IPS, SIEM, ENS/MAGERIT y hardening sistemático quedan reservados para el TFG de Ciberseguridad.
 
-## Decisiones pendientes antes del cierre
+## Propuestas históricas consideradas antes del cierre
 
-Estas propuestas quedan registradas para revisión conjunta antes de modificar el laboratorio:
+Estas opciones se documentaron durante el desarrollo y no constituyen trabajos pendientes: la campaña experimental está terminada y no se prevén nuevas pruebas para el cierre.
 
 - **Multi-WAN/PBR:** mantener como referencia el failover/failback Tier 1/Tier 2 ya validado. Valorar únicamente una demostración temporal de PBR con ambas WAN en uso; el balanceo avanzado, SLA y SD-WAN se reservan preferentemente para un futuro trabajo de Telemática.
 - **VPN de usuarios:** WireGuard permanece implementado y validado. Comparar documentalmente con OpenVPN en autenticación, revocación, gestión de usuarios y trazabilidad antes de decidir cualquier cambio. Una evaluación profunda de identidad, auditoría y seguridad VPN encaja mejor en Ciberseguridad.
@@ -161,7 +161,7 @@ Esta revisión se conserva como **control de calidad y preparación de defensa**
 
 ### P16 — cierre PARCIAL (2026-10-12)
 
-Se verificaron WEB01/HTTPS, acceso desde red autorizada, DNAT `WAN_BACKUP:443 → 192.168.100.10:443`, PASS de firewall, llegada del SYN a WEB01 (`SYN-RECV`) y aislamiento DMZ hacia los destinos internos probados. El three-way handshake desde el cliente externo simulado no se completó. Se documenta como limitación experimental de la topología WAN simulada, sin afirmar una causa exacta no capturada extremo a extremo.
+Se verificaron el funcionamiento local de los servicios web de SRV-WEB01, el aislamiento de la DMZ frente a los recursos internos evaluados y la identidad del cliente WAN simulado. Se configuró DNAT TCP/443 hacia 192.168.100.10, pero no se demostró de extremo a extremo la publicación HTTPS exterior. No se usa una captura `SYN-RECV` como evidencia final y no se atribuye una causa concreta al resultado parcial. Las únicas evidencias finales seleccionadas son P16_EV01, P16_EV02 y P16_EV03.
 
 ### P17 — cierre PASS (2026-10-12)
 
@@ -177,6 +177,6 @@ Evidencias: `P18_EV01_gateways_estado_inicial.png`, `P18_EV02_grupo_gateway_fail
 
 ### P19 — cierre PASS (2026-10-12)
 
-Se documentó el inventario final de VMware Workstation Pro 26H1 y las redes VMnet8 NAT, WAN_BACKUP bridged y `TRUNK-FW-SWCPD`. FW-CPD quedó trazado desde sus vNIC VMware hasta em0-em3, wg0 y las VLAN10-100. Se registraron versión y mecanismo de backup de OPNsense. Los cuatro AOS-CX guardaron configuración mediante `write memory` y SW-CPD mostró su configuración persistente mediante `show startup-config`. P19 se cierra como **PASS**. Los secretos del backup de OPNsense quedan fuera de Git salvo copia saneada.
+Se documentó el inventario final de VMware Workstation Pro 26H1 y las redes VMnet8 NAT, WAN_BACKUP bridged y `TRUNK-FW-SWCPD`. FW-CPD quedó trazado desde sus vNIC VMware hasta em0-em3, wg0 y las VLAN10-100. Se registraron versión y mecanismo de backup de OPNsense. Las configuraciones de los cuatro AOS-CX se guardaron mediante las opciones de persistencia disponibles en su interfaz de administración, sin capturas finales de `write memory` o `startup-config`. P19 se cierra como **PASS**. Los secretos del backup de OPNsense quedan fuera de Git salvo copia saneada.
 
 Con P19 se da por finalizada la campaña: **P01-P15 PASS; P16 PARCIAL; P17-P19 PASS**.
