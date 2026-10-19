@@ -70,7 +70,7 @@ Distribución validada:
 - SW-P2: VLAN 30, 60, 70, 80 y 90.
 - SW-CPD concentra los trunks, VLAN50 de servidores y VLAN100 de DMZ.
 
-Tras cualquier cambio AOS-CX debe ejecutarse `write memory`. P19 contrastó `running-config` y `startup-config` en los cuatro switches.
+Las configuraciones utilizadas durante el laboratorio se guardaron de forma persistente mediante las opciones disponibles en la interfaz de administración de AOS-CX. No se exige disponer de capturas de comandos `write memory` para considerar reproducible el escenario.
 
 ## 6. Servicios y extremos representativos
 
@@ -94,7 +94,7 @@ Durante P19, PC-VPN-01 presentó además 10.99.28.173/24 en la red externa obser
 2. Desplegar FW-CPD y asignar em0-em3.
 3. Crear VLAN10-100 sobre em2 y sus gateways.
 4. Desplegar SW-CPD y los tres switches de planta; crear VLAN, access y trunks.
-5. Guardar configuración AOS-CX con `write memory`.
+5. Guardar de forma persistente la configuración de los switches mediante la interfaz de administración.
 6. Desplegar SRV-DC01 y configurar AD DS/DNS y el dominio `aytoriesgosa.local`.
 7. Desplegar SRV-FS01, unirlo al dominio y configurar Samba.
 8. Desplegar SRV-WEB01 en VLAN100 y Apache.
@@ -107,8 +107,8 @@ Durante P19, PC-VPN-01 presentó además 10.99.28.173/24 en la red externa obser
 
 La reconstrucción no exige que las WAN reciban las mismas direcciones DHCP o IP públicas observadas en la campaña original. Deben conservarse la estructura lógica, las VLAN, la política de comunicaciones, las funciones de los servicios y las condiciones de cada prueba.
 
-Resultado final de la campaña original: **P01-P15 PASS, P16 PARCIAL, P17-P19 PASS**. P16 conserva explícitamente la limitación del handshake externo en la topología WAN simulada.
+Resultado final de la campaña original: **P01-P15 PASS, P16 PARCIAL, P17-P19 PASS**. En P16 se verificaron el funcionamiento local de SRV-WEB01 y el aislamiento de la DMZ, pero no se demostró de extremo a extremo la publicación HTTPS desde el cliente WAN simulado.
 
 ## 9. Secretos y artefactos excluidos
 
-No versionar contraseñas, claves privadas WireGuard, PSK, hashes sensibles, licencias, ISO, OVA, discos VMDK ni un XML completo de OPNsense sin saneado.
+No versionar contraseñas, claves privadas WireGuard, PSK, hashes sensibles, licencias, ISO, OVA, discos VMDK ni un XML completo de OPNsense sin saneado. Las máquinas virtuales originales y las evidencias completas pueden mantenerse en almacenamiento externo privado como respaldo; no son requisito para clonar el repositorio.
