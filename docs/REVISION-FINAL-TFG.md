@@ -69,10 +69,10 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [x] P13 impresión segmentada: PC-IT instaló la cola IPP de PRN-01 192.168.60.10:631; CUPS procesó `PDF-4` de `informatica.TFG` y CUPS-PDF generó el `job_4.pdf` correspondiente.
 - [x] P14 WiFi pública aislada + Internet: PC-WIFI-PUBLICO 192.168.90.50/24 usa gateway/DNS 192.168.90.1; DNS e Internet HTTPS/navegación validados; DC01:53, FS01:445, SW-CPD:443 y WEB01:443 bloqueados. Durante la prueba se corrigió la precedencia de la regla DNS de WIFI_PUBLICA (INC-10).
 - [x] P15 WiFi corporativa: PC-WIFI-CORPORATIVO 192.168.80.50/24; DNS corporativo/DC01 y DNS externo validados; FS01 SMB/445 e impresión IPP/CUPS/631 alcanzables; CUPS accesible funcionalmente por navegador; SW-CPD/gestión 192.168.70.10:443 bloqueado; WEB01/DMZ:443 e Internet:443 permitidos. La solicitud de credenciales Samba desde un cliente no unido al dominio no se usa como evidencia de autenticación funcional.
-- [x] P16 DMZ — PARCIAL: WEB01/HTTPS, DNAT, paso por firewall, llegada del SYN (`SYN-RECV`) y aislamiento DMZ demostrados; no se completó el handshake externo por limitación experimental de la topología WAN simulada, sin atribuir una causa exacta no capturada extremo a extremo.
+- [x] P16 DMZ — PARCIAL: servicios web locales, aislamiento de la DMZ e identidad del cliente externo simulado verificados; DNAT TCP/443 configurado, sin publicación HTTPS extremo a extremo demostrada. No atribuir causa concreta.
 - [x] P17 WireGuard — PASS: túnel activo `10.10.100.2/32`, DNS `10.10.100.1`, handshake y tráfico RX/TX; SMB a FS01:445 permitido; DC01:53 y Gestión:443 bloqueados; resolución DNS e Internet HTTPS por el túnel validados; reglas `VPN_SMB` → `VPN_BLOQ_REDES` → `VPN_INTERNET` y Live View correlacionados.
 - [x] P18 failover/failback — PASS: WAN_DHCP Tier 1 y WAN_BACKUP_DHCP Tier 2; IP pública 2.155.114.153 en estado normal, 77.211.5.162 durante caída de WAN principal y retorno a 2.155.114.153 tras recuperación; DNS y HTTPS permanecieron operativos. Sin tiempo de recuperación declarado al no haberse medido de forma reproducible.
-- [x] P19 persistencia/reproducibilidad — PASS: inventario VMware, redes virtuales, vNIC de FW-CPD, asignación em0-em3/wg0, VLAN10-100, versión/backup OPNsense, `write memory` en los cuatro AOS-CX y `startup-config` de SW-CPD evidenciados.
+- [x] P19 persistencia/reproducibilidad — PASS: inventario VMware, redes virtuales, interfaces/VLAN OPNsense, versión y backup OPNsense documentados; configuraciones de AOS-CX guardadas desde la interfaz de administración. Sin capturas finales de write memory o startup-config.
 - [ ] Para cada PXX registrar esperado, observado, PASS/FAIL, evidencia y RQ/H cuando proceda.
 - [ ] No repetir pruebas ya validadas salvo necesidad de evidencia.
 - [ ] Nmap solo focalizado si refuerza verificación de exposición.
@@ -122,7 +122,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
 - [ ] Revisar switching, OPNsense, clientes, servidores e inventario de VM por contenido obsoleto.
 - [ ] Completar configs/ con exports finales saneados.
 - [ ] Export final saneado de OPNsense.
-- [ ] Configuración final Aruba y persistencia con write memory.
+- [x] Persistencia AOS-CX mediante interfaz de administración documentada, sin capturas de comandos CLI.
 - [ ] Registrar versiones finales de VMware, OPNsense, AOS-CX y sistemas.
 - [ ] Revisar enlaces internos.
 - [ ] Revisar que el material entregable no exponga información sensible.
@@ -186,7 +186,7 @@ Documento vivo para comprobar, al finalizar cada fase, que memoria, repositorio,
   - [ ] Documentar cada vNIC → VMnet/LAN Segment → interfaz/puerto lógico → VLAN/red → IP → función.
   - [ ] Documentar VMnet y LAN Segments, incluidos los segmentos separados de impresoras.
   - [ ] OPNsense: export/configuración relevante de interfaces, VLAN, aliases, reglas, NAT, gateways/WAN_FAILOVER, Kea DHCP, Unbound y WireGuard, eliminando claves/secretos.
-  - [ ] AOS-CX: conservar configuración final de VLAN, puertos access/trunk, gestión y LLDP; guardar con `write memory` antes de la captura/exportación.
+  - [x] AOS-CX: documentar VLAN, puertos access/trunk, gestión y LLDP; persistencia realizada mediante interfaz de administración, sin atribuir capturas CLI inexistentes.
   - [ ] Windows Server: evidencias/configuración reproducible de AD DS, DNS, dominio, OU/grupos/usuarios representativos y equipos unidos; GPO solo si están realmente implementadas y probadas.
   - [ ] Linux: documentar configuración relevante de Samba/Winbind, CUPS/IPP y Apache/WEB01.
   - [x] Crear `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md` con requisitos, versiones, orden de construcción, direccionamiento, redes VMware, configuración de equipos y procedimiento para ejecutar P01-P19.
