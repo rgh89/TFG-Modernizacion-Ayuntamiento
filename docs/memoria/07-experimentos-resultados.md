@@ -67,7 +67,7 @@ Antes de la campaña formal P01-P19 se completaron además las siguientes valida
 - La política inter-VLAN mantiene bloqueo por defecto y excepciones explícitas para servicios autorizados.
 - La configuración final de switching quedó guardada.
 
-Estas validaciones son resultados reales de implementación, pero la campaña P01-P19 seguirá siendo el marco sistemático para seleccionar evidencias finales y vincularlas con RQ1-RQ4 e H1-H4.
+Estas validaciones son resultados de implementación; la campaña P01-P19 constituye el marco sistemático de selección de evidencias finales y vinculación con RQ1-RQ4 e H1-H4.
 
 ## 7.5 Incidencia de policy-routing hacia DMZ
 
@@ -111,9 +111,9 @@ Los resultados agregados se calcularán únicamente a partir de pruebas realment
 
 ### P16 — PARCIAL: publicación HTTPS en DMZ
 
-SRV-WEB01 (`192.168.100.10`) mantuvo Apache operativo en TCP/443 y el acceso desde una red interna expresamente autorizada resultó funcional. La publicación sobre WAN_BACKUP aplicó DNAT hacia `192.168.100.10:443` y Live View confirmó el paso permitido por OPNsense. En WEB01 se observaron conexiones en estado `SYN-RECV` procedentes del cliente externo simulado, demostrando que el SYN alcanzó el servidor. Desde WEB01 se verificó además el aislamiento hacia SRV-DC01, SRV-FS01 y Gestión.
+SRV-WEB01 (`192.168.100.10`) mantuvo Apache HTTP/HTTPS operativo localmente. Se verificaron el aislamiento de la DMZ respecto a los recursos internos evaluados y la identidad del cliente externo simulado. Se configuró DNAT TCP/443 hacia WEB01, pero su funcionamiento completo extremo a extremo no quedó demostrado.
 
-El cliente externo simulado no completó el three-way handshake TCP. La prueba se cierra como **PARCIAL** por una limitación del entorno experimental/topología WAN simulada. Las evidencias sitúan la desviación en el camino de retorno, pero no permiten atribuir de forma concluyente una causa concreta al no haberse capturado el SYN-ACK extremo a extremo. Una reproducción completa requeriría una separación L3 externa más fiel, por ejemplo mediante un router externo físico o virtual. No se introduce esa complejidad únicamente para forzar un PASS.
+La publicación HTTPS desde el cliente WAN simulado no pudo demostrarse de extremo a extremo y P16 se cierra como **PARCIAL**. La topología WAN simulada constituye una posible limitación experimental, no una causa probada. No se utiliza ninguna supuesta captura `SYN-RECV` como evidencia final. La selección del Anexo A se limita a identidad/servicios de WEB01, aislamiento de DMZ e identidad del cliente externo.
 
 ### P17 — PASS: WireGuard y mínimo privilegio
 
@@ -135,6 +135,6 @@ La secuencia `2.155.114.153 → 77.211.5.162 → 2.155.114.153` demuestra failov
 
 La prueba final documentó el inventario del laboratorio sobre VMware Workstation Pro 26H1 y sus redes externas/virtuales relevantes. Se verificó VMnet8 como NAT sobre 172.16.250.0/24, WAN_BACKUP en puente con el adaptador Wi-Fi físico y el segmento `TRUNK-FW-SWCPD` para el enlace 802.1Q entre FW-CPD y SW-CPD. En OPNsense se contrastó la correspondencia em0 WAN, em1 LAN auxiliar, em2 padre de VLAN10-100, em3 WAN_BACKUP y wg0 VPN_REMOTA, junto con los gateways .1/24 de cada VLAN.
 
-La persistencia de switching se comprobó ejecutando `write memory` en SW-CPD, SW-PBJ, SW-P1 y SW-P2 y revisando `show startup-config` en SW-CPD. También se registraron la versión de OPNsense y el mecanismo de exportación/backup de su configuración. El backup completo se conserva fuera del repositorio cuando contiene secretos; Git solo debe almacenar una versión saneada.
+Las configuraciones de los cuatro switches AOS-CX se guardaron mediante las opciones de persistencia disponibles en su interfaz de administración. No existen capturas finales de `write memory` o `startup-config`. También se documentaron la versión de OPNsense y el mecanismo de exportación/backup de su configuración. El backup completo se conserva fuera del repositorio cuando contiene secretos; Git solo debe almacenar una versión saneada.
 
 Con estas evidencias, P19 se cierra como **PASS**. La reproducibilidad se limita al experimento virtual documentado: bridges físicos, DHCP externo y versiones pueden variar entre anfitriones. La campaña P01-P19 queda finalizada con **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**.
