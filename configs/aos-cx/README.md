@@ -15,6 +15,6 @@ Versión observada en P19: **AOS-CX Virtual 10.18.0001**.
 
 Los trunks y VLAN finales se documentan en `docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md` y `docs/implementacion/despliegue-switches-planta.md`.
 
-En los cuatro switches se ejecutó `write memory`. P19 contrastó `running-config` y `startup-config` sin diferencias relevantes en la configuración documentada.
+Las configuraciones de los cuatro switches se guardaron mediante las opciones de persistencia disponibles en la interfaz de administración. No se dispone de capturas finales que acrediten la ejecución de `write memory` ni un contraste entre `running-config` y `startup-config`.
 
 No se incorporan secretos ni volcados innecesarios. Las configuraciones completas solo deben añadirse cuando estén saneadas.
