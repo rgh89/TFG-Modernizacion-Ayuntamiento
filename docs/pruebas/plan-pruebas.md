@@ -55,11 +55,11 @@ Los resultados observados y las referencias de evidencia se mantienen en `docs/p
 
 ## Cierre P16 — DMZ (2026-10-12)
 
-P16 se cierra como **PARCIAL**. Se verificaron WEB01 `192.168.100.10/24`, Apache en TCP/80 y TCP/443, el acceso HTTPS desde una red interna expresamente autorizada, el DNAT `WAN_BACKUP:443 → 192.168.100.10:443`, el paso permitido por OPNsense y la llegada del SYN a WEB01, observada como `SYN-RECV`. También se validó el aislamiento de la DMZ hacia SRV-DC01, SRV-FS01 y Gestión.
+P16 se cierra como **PARCIAL**. Se verificaron la identidad de WEB01 (`192.168.100.10/24`), el funcionamiento local de Apache HTTP/HTTPS, el aislamiento de la DMZ respecto a los recursos internos evaluados y la identidad del cliente WAN simulado. Se configuró DNAT TCP/443 hacia WEB01, sin demostración extremo a extremo de la publicación exterior.
 
-No se consiguió completar el three-way handshake TCP desde el cliente externo simulado. El resultado se atribuye a una **limitación del entorno experimental/topología WAN simulada**, sin afirmar una causa exacta del camino de retorno al no haberse capturado el SYN-ACK extremo a extremo. Para una reproducción completa sería necesario un segmento externo con separación L3 más fiel, por ejemplo mediante un router externo físico o virtual. Se decide no introducir esa complejidad únicamente para forzar un PASS ni alterar la arquitectura estable ya validada.
+No se consiguió demostrar la publicación HTTPS desde el cliente externo simulado. La topología WAN simulada podría haber condicionado el resultado, pero no se ha determinado una causa concreta y no se afirma que el DNAT haya sido validado íntegramente.
 
-Evidencias a conservar: `P16_EV01_identidad_servicios_web01.png`, `P16_EV02_aislamiento_dmz_red_interna.png`, `P16_EV03_acceso_https_web01_desde_red_autorizada.png`, `P16_EV04_dnat_https_web01_firewall.png` y `P16_DIAG01_web01_syn_recv_dnat_https.png`.
+Evidencias finales seleccionadas: `P16_EV01_identidad_servicios_web01`, `P16_EV02_aislamiento_dmz_red_interna` y `P16_EV03_identidad_cliente_externo`. Las extensiones y presencia física quedan sujetas a cotejo con el ZIP original; las demás capturas de diagnóstico no forman parte de la selección final.
 
 
 ## Cierre P17 — WireGuard y mínimo privilegio (2026-10-12)
@@ -80,8 +80,8 @@ Evidencias: `P18_EV01_gateways_estado_inicial.png`, `P18_EV02_grupo_gateway_fail
 
 ## Cierre P19 — Persistencia y reproducibilidad (2026-10-12)
 
-P19 se cierra como **PASS**. Se documentaron el inventario final de VMware Workstation Pro 26H1, VMnet8 NAT, WAN_BACKUP bridged, el LAN Segment `TRUNK-FW-SWCPD`, los cuatro adaptadores de FW-CPD, la correspondencia em0-em3, wg0 y VLAN10-100. Se obtuvieron evidencias de versión y backup/exportación de OPNsense. En los cuatro switches AOS-CX se ejecutó `write memory` y se contrastaron `running-config` y `startup-config`, sin diferencias relevantes en la configuración documentada.
+P19 se cierra como **PASS**. Se documentaron el inventario final de VMware Workstation Pro 26H1, VMnet8 NAT, WAN_BACKUP bridged, el LAN Segment `TRUNK-FW-SWCPD`, los cuatro adaptadores de FW-CPD, la correspondencia em0-em3, wg0 y VLAN10-100. Se obtuvieron evidencias de versión y backup/exportación de OPNsense. Las configuraciones AOS-CX se guardaron mediante las opciones de persistencia disponibles en la interfaz de administración. No se dispone de capturas finales de `write memory` ni de `startup-config`.
 
 El XML completo de OPNsense no se versiona sin saneado cuando contiene secretos. La reproducibilidad se refiere al escenario virtual documentado y no garantiza direcciones DHCP externas idénticas en otro anfitrión.
 
-Evidencias principales: `P19_EV01_inventario_vmware_laboratorio.png`, `P19_EV02_redes_vmware_vmnet.png`, `P19_EV03_adaptadores_vmware_opnsense.png`, `P19_EV04_asignacion_interfaces_opnsense.png`, `P19_EV05_vlans_opnsense.png`, capturas de persistencia de los cuatro switches, versión y backup de OPNsense, y evidencias finales de servidores y clientes representativos.
+Evidencias principales: `P19_EV01_inventario_vmware_laboratorio.png`, `P19_EV02_redes_vmware_vmnet.png`, `P19_EV03_adaptadores_vmware_opnsense.png`, `P19_EV04_asignacion_interfaces_opnsense.png`, `P19_EV05_vlans_opnsense.png`, `P19_EV07_version_opnsense.png` y `P19_EV08_backup_configuracion_opnsense.png`. El guardado de AOS-CX se describe en el procedimiento, sin atribuirle capturas inexistentes.
