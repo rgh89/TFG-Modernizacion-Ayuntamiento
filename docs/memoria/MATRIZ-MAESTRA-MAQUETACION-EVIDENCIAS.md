@@ -1,6 +1,6 @@
 # Matriz maestra de maquetación y evidencias
 
-> Documento de trabajo para convertir las evidencias técnicas P01-P19 en una memoria académica legible, trazable y sin capturas redundantes. No sustituye al registro maestro de evidencias ni al plan de pruebas.
+> Documento de trabajo para convertir las evidencias técnicas P01-P19 en una memoria académica legible, trazable y sin capturas redundantes.
 
 ## Criterio editorial
 
@@ -8,113 +8,81 @@ Las evidencias se distribuyen en tres niveles:
 
 1. **Cuerpo de la memoria:** solo figuras que ayudan a comprender la arquitectura, una decisión de diseño o un resultado especialmente relevante.
 2. **Anexo A — Evidencias de la campaña experimental:** selección suficiente para demostrar P01-P19 sin trasladar al cuerpo todas las capturas.
-3. **Repositorio:** conjunto completo de evidencias, configuraciones, incidencias y material complementario. Una captura puede permanecer solo en Git si no añade valor académico al documento.
+3. **Archivo externo / repositorio:** el conjunto original de evidencias puede conservarse externamente; Git mantiene la trazabilidad, resultados y documentación necesaria. No es obligatorio versionar todas las capturas.
 
-No se fuerza una captura por cada comprobación. Se prioriza legibilidad y trazabilidad.
+No se fuerza una captura por cada comprobación. Se priorizan legibilidad, trazabilidad y correspondencia con los resultados realmente demostrados.
 
-## Propuesta de estructura de anexos
+## Estructura final de anexos
 
-- **Anexo A. Evidencias de la campaña experimental**
-  - A.1 P01 — Topología e inventario
-  - A.2 P02 — VLAN
-  - A.3 P03 — Trunk OPNsense–SW-CPD
-  - A.4 P04 — Trunks de planta
-  - A.5 P05 — Gestión VLAN70
-  - A.6 P06 — DHCP WiFi
-  - A.7 P07 — AD/DNS
-  - A.8 P08 — Integración Debian–AD
-  - A.9 P09 — Samba autorizado
-  - A.10 P10 — Samba denegado
-  - A.11 P11 — Administración autorizada
-  - A.12 P12 — Default-deny
-  - A.13 P13 — Impresión segmentada
-  - A.14 P14 — WiFi pública
-  - A.15 P15 — WiFi corporativa
-  - A.16 P16 — DMZ y publicación HTTPS
-  - A.17 P17 — WireGuard
-  - A.18 P18 — Failover/failback
-  - A.19 P19 — Persistencia y reproducibilidad
-- **Anexo B. Configuraciones técnicas relevantes**
-- **Anexo C. Matriz de comunicaciones y direccionamiento**
-- **Anexo D. Reproducibilidad del laboratorio**
+- **Anexo A. Evidencias de la campaña experimental:** P01-P19.
+- **Anexo B. Configuración del entorno experimental.**
+- **Anexo C. Matriz de comunicaciones y direccionamiento.**
+- **Anexo D. Reproducibilidad del entorno experimental.**
 
 ## Matriz P01-P19
 
-| Prueba | Resultado | Selección para cuerpo | Selección para Anexo A | Material que puede quedar solo en Git | Apartado principal |
-|---|---|---|---|---|---|
-| P01 | PASS | Una vista/topología final del laboratorio | Evidencia de inventario, GUI/gestión y LLDP representativa | Capturas redundantes de conectividad | Diseño / implementación |
-| P02 | PASS | Tabla/diagrama VLAN10-100; captura solo si mejora la explicación | VLAN de SW-CPD/OPNsense representativas | Salidas repetidas de todos los equipos | Diseño |
-| P03 | PASS | No imprescindible si el diagrama explica el trunk | Enlace 1/1/1 UP y parent/tags em2 | Comprobaciones duplicadas | Implementación |
-| P04 | PASS | No imprescindible | Evidencia representativa de los tres trunks de planta | Capturas equivalentes sin información adicional | Implementación |
-| P05 | PASS | Comparación breve de administración autorizada frente a bloqueada | P05_EV01, P05_EV02 y bloqueos P05_EV03_01/_02 | Duplicados diagnósticos | Resultados H1/H2 |
-| P06 | PASS | Tabla DHCP WiFi; figura opcional de leases Kea | P06_EV01, P06_EV03 y P06_EV05 | ICMP a gateway conservado solo como observación | Resultados H3 |
-| P07 | PASS | Una figura de resolución/localización del DC si aporta legibilidad | DNS/SRV, TCP AD y nltest | ICMP bloqueado no usado como prueba positiva | Resultados H2 |
-| P08 | PASS | No imprescindible | testjoin, servicios y resolución de identidades | Salidas repetidas wbinfo/getent | Resultados H2 |
-| P09 | PASS | Figura candidata: acceso/escritura Samba autorizado | Configuración/acceso y fichero creado/leído | Capturas redundantes del mismo acceso | Resultados H2 |
-| P10 | PASS | Figura candidata junto a P09 para contraste | TCP/445 alcanzable + acceso denegado | Repeticiones del mismo error | Resultados H2 |
-| P11 | PASS | Tabla de servicios administrativos autorizados | Pruebas TCP y SSH representativas | Sesiones SSH duplicadas | Resultados H2 |
-| P12 | PASS | Figura/tabla comparativa PC-IT vs Urbanismo | Bloqueos de gestión/SSH y SMB permitido | Timeouts redundantes | Resultados H2 |
-| P13 | PASS | Figura candidata de CUPS/trabajo procesado | P13_EV01/02/03a/03b/04 seleccionadas por legibilidad | TCP/9100 fallido como nota técnica, no figura principal | Resultados H2 |
-| P14 | PASS | Figura candidata: navegación pública + aislamiento | P14_EV01-06; INC-10 solo si se documenta la incidencia | Capturas de diagnóstico redundantes | Resultados H3 |
-| P15 | PASS | Figura candidata: servicios corporativos permitidos/bloqueo gestión | P15_EV01-06 y EV08 según legibilidad | Prompt de credenciales Samba no usado como autenticación | Resultados H3 |
-| P16 | PARCIAL | Sí: una figura que explique la limitación experimental | P16_EV01-04 y P16_DIAG01 SYN-RECV | Diagnósticos que no prueben una causa exacta | Resultados / limitaciones |
-| P17 | PASS | Sí: estado WireGuard + política de mínimo privilegio | P17_EV01-06, priorizando handshake, SMB, bloqueos e Internet | Pruebas previas con FS01 apagado | Resultados H2 |
-| P18 | PASS | Sí: secuencia normal → failover → failback | P18_EV01-07 | Capturas intermedias complementarias | Resultados H4 / disponibilidad exterior |
-| P19 | PASS | Una vista final de VMware/reproducibilidad | P19_EV01-09 y selección de equipos/servicios | Inventario exhaustivo si hace el anexo ilegible | Reproducibilidad |
+| Prueba | Resultado | Criterio final de evidencia | Relación principal |
+|---|---|---|---|
+| P01 | PASS | Topología, acceso a OPNsense e inventario VMware | soporte |
+| P02 | PASS | VLAN en SW-CPD | RQ1/H1 |
+| P03 | PASS | trunk OPNsense-SW-CPD | RQ1/H1 |
+| P04 | PASS | trunks de los tres switches de planta | RQ1/H1 |
+| P05 | PASS | gestión autorizada y bloqueos desde usuarios | RQ1/H1, RQ2/H2 |
+| P06 | PASS | DHCP corporativo, público y leases | RQ3/H3 |
+| P07 | PASS | DNS y localización del DC | RQ2/H2 |
+| P08 | PASS | unión al dominio e identidades AD | RQ2/H2 |
+| P09 | PASS | Samba autorizado | RQ2/H2 |
+| P10 | PASS | Samba denegado | RQ2/H2 |
+| P11 | PASS | SSH administrativo autorizado | RQ2/H2 |
+| P12 | PASS | default-deny y registro de bloqueo | RQ2/H2 |
+| P13 | PASS | CUPS, IPP y trabajo procesado | RQ2/H2 |
+| P14 | PASS | WiFi pública: Internet permitido e internos/DMZ bloqueados | RQ3/H3 |
+| P15 | PASS | WiFi corporativa: servicios permitidos, gestión bloqueada y DMZ permitida | RQ3/H3 |
+| P16 | PARCIAL | WEB01 local + aislamiento DMZ + identidad del cliente WAN simulado | RQ2/H2 |
+| P17 | PASS | WireGuard, SMB permitido, bloqueos, Internet y política | RQ2/H2 |
+| P18 | PASS | secuencia normal → failover → backup → failback | RQ4/H4 |
+| P19 | PASS | inventario, redes/interfaces/VLAN, versión y backup OPNsense; persistencia documentada | soporte |
 
-## Figuras candidatas para el cuerpo principal
+## Selección final del Anexo A
 
-La numeración definitiva se realizará al maquetar el documento; no asignar números manuales todavía.
-
-- Topología lógica final.
-- Arquitectura VMware y relación OPNsense–SW-CPD–switches de planta.
-- Segmentación VLAN / esquema de direccionamiento, si no se resuelve mejor mediante tabla.
-- Política de gestión: origen autorizado frente a origen bloqueado.
-- Integración AD/Samba: una evidencia funcional representativa.
-- Impresión IPP/CUPS segmentada.
-- WiFi pública: Internet permitido y redes internas bloqueadas.
-- WiFi corporativa: servicios corporativos permitidos y gestión bloqueada.
-- P16: llegada del SYN a WEB01 y explicación de la limitación experimental.
-- WireGuard: túnel activo y política de acceso.
-- Failover/failback WAN.
-- Vista final del laboratorio/reproducibilidad.
-
-Objetivo editorial inicial: aproximadamente **12-20 figuras en el cuerpo**, sujeto a la plantilla y a la legibilidad. No es una cuota obligatoria.
-
-## Tablas candidatas para el cuerpo principal
-
-- Inventario resumido de componentes.
-- VLAN, subred, gateway y función.
-- Equipos principales e IP.
-- Matriz resumida de comunicaciones.
-- Correspondencia RQ ↔ hipótesis ↔ pruebas.
-- Resumen consolidado P01-P19.
-- Resultados por H1/H2/H3/H4.
-- Limitaciones y líneas futuras, solo si mejora la lectura.
-
-Las tablas extensas de reglas, direccionamiento completo o configuraciones se trasladarán a anexos.
-
-## Índices que deberá generar el documento final
-
-- Índice general.
-- Índice de figuras.
-- Índice de tablas.
-- Relación de anexos.
-
-Las figuras y tablas deberán usar títulos/captions automáticos y referencias cruzadas; no se numerarán manualmente.
+- P01: A.1-A.3.
+- P02: A.4.
+- P03: A.5.
+- P04: A.6-A.8.
+- P05: A.9-A.12.
+- P06: A.13-A.15.
+- P07: A.16-A.17.
+- P08: A.18-A.19.
+- P09: A.20.
+- P10: A.21.
+- P11: A.22.
+- P12: A.23-A.24.
+- P13: A.25-A.27.
+- P14: A.28-A.32.
+- P15: A.33-A.36.
+- P16: A.37-A.39.
+- P17: A.40-A.45.
+- P18: A.46-A.52.
+- P19: A.53 para el backup de OPNsense. Solo se añadirá una evidencia adicional si existe realmente y se incorpora a la versión final.
 
 ## Tratamiento de P16
 
-P16 se mostrará como **PARCIAL**, no como fallo oculto ni como PASS forzado. El cuerpo resumirá que se validaron WEB01/HTTPS, DNAT/PASS, llegada del SYN y aislamiento de DMZ, pero no se completó el three-way handshake desde el cliente externo simulado. El anexo conservará las evidencias técnicas. No se atribuirá una causa exacta sin captura extremo a extremo.
+P16 se mantiene como **PARCIAL**. La selección final acredita el funcionamiento local de HTTP/HTTPS en SRV-WEB01, el aislamiento de la DMZ respecto a los recursos internos evaluados y la identidad del cliente WAN simulado. Se configuró DNAT TCP/443 hacia SRV-WEB01, pero la publicación HTTPS no pudo demostrarse de extremo a extremo.
 
-## Incidencias
+No se utiliza como evidencia final una captura de `SYN-RECV` ni se afirma que el conjunto visual demuestre el procesamiento completo de DNAT.
 
-Las incidencias con valor académico no se mezclarán indiscriminadamente con P01-P19. Se citarán en implementación/discusión cuando expliquen una decisión o aprendizaje, y sus capturas detalladas podrán permanecer en Git o en un subapartado de anexos. INC-01 e INC-10 son candidatas por su relación directa con la topología L2 y la precedencia de reglas DNS.
+## Tratamiento de P18
 
-## Pendiente antes de maquetar
+P18 se mantiene como **PASS** para RQ4/H4. Se documentó la secuencia WAN principal → caída controlada → WAN_BACKUP → recuperación → failback automático. DNS y HTTPS permanecieron operativos durante la validación. No se documentaron de forma reproducible tiempos de conmutación, recuperación o pérdida de paquetes, por lo que no se presenta como una prueba completa de alta disponibilidad.
 
-- Verificar físicamente qué ficheros de imagen están incorporados al repositorio y cuáles existen solo fuera de Git.
-- Revisar resolución y legibilidad de cada captura seleccionada.
-- Sanear secretos, claves privadas y datos innecesarios.
-- Consolidar capítulos canónicos y retirar del flujo de maquetación versiones históricas/duplicadas sin borrarlas a ciegas.
-- Ajustar la estructura y numeración a la plantilla oficial de Mundae antes de generar la versión definitiva.
+## Tratamiento de P19
+
+P19 se mantiene como **PASS** y tiene función metodológica. Las configuraciones de los switches se guardaron mediante las opciones de persistencia disponibles en su interfaz de administración. No existen capturas finales de `write memory`; por tanto, no deben citarse como evidencia.
+
+El backup XML completo de OPNsense se conserva fuera de Git si contiene secretos. Solo una versión saneada sería apta para versionado.
+
+## Conservación de evidencias y máquinas virtuales
+
+Las máquinas virtuales originales pueden conservarse en almacenamiento externo privado y no deben subirse a Git. Las evidencias originales también pueden mantenerse en almacenamiento externo; para Git es suficiente conservar documentación, resultados, índices de evidencias y, si se desea, una selección saneada de capturas.
+
+Antes de publicar o compartir cualquier artefacto debe comprobarse que no contenga contraseñas, claves WireGuard, PSK, hashes sensibles, licencias u otros secretos.
