@@ -35,7 +35,7 @@ Quedan fuera del alcance principal una adecuación completa al ENS, MAGERIT, SIE
 - `docs/arquitectura/`: diseño, direccionamiento, VLAN y matriz de comunicaciones.
 - `docs/implementacion/`: construcción y estado técnico del laboratorio.
 - `docs/pruebas/`: campaña experimental y dataset de resultados.
-- `docs/evidencias/`: registro y plan de evidencias.
+- `docs/evidencias/`: registro, plan y [criterios de cierre/custodia](docs/evidencias/CIERRE-EVIDENCIAS-2026-10-19.md).
 - `docs/memoria/`: borrador vivo de la memoria académica.
 - `docs/ciberseguridad/`: material reservado para la continuidad del proyecto.
 - `docs/referencias/`: fuentes realmente consultadas.
