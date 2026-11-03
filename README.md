@@ -22,7 +22,9 @@ FortiGate-VM fue evaluado inicialmente, pero se descartó para la validación pr
 
 ## Validación
 
-La campaña experimental P01-P19 está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P16 conserva como limitación experimental la imposibilidad de completar el handshake externo de la publicación DMZ en la topología WAN simulada, sin convertir esa limitación en un resultado positivo. Las pruebas y evidencias finales se mantienen en `docs/pruebas/` y `docs/evidencias/`.
+La campaña experimental P01-P19 está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P16 conserva como limitación experimental que **no se demostró la publicación HTTPS de extremo a extremo** ni se determinó su causa; no se presenta como PASS. P18 prueba *failover/failback* funcional, sin tiempos medidos ni alta disponibilidad integral. P19 documenta inventario, persistencia y copias de configuración, pero **no** una restauración completa desde cero. P12 y P15 se describen con el alcance exacto de las comprobaciones de conectividad realizadas.
+
+Las pruebas y su trazabilidad se encuentran en [resultados.csv](docs/pruebas/resultados.csv), la [documentación de pruebas](docs/pruebas/README.md), el [registro de evidencias](docs/evidencias/registro-evidencias.md) y la [guía de reconstrucción](docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md). Las capturas originales y exportaciones sensibles pueden estar únicamente bajo custodia privada: no se presupone que todas estén alojadas en Git.
 
 ## Alcance
 
@@ -36,9 +38,13 @@ Quedan fuera del alcance principal una adecuación completa al ENS, MAGERIT, SIE
 - `docs/implementacion/`: construcción y estado técnico del laboratorio.
 - `docs/pruebas/`: campaña experimental y dataset de resultados.
 - `docs/evidencias/`: registro, plan y [criterios de cierre/custodia](docs/evidencias/CIERRE-EVIDENCIAS-2026-10-19.md).
-- `docs/memoria/`: borrador vivo de la memoria académica.
+- `docs/memoria/`: documentos de trabajo e histórico modular; [matriz de correspondencia con las ilustraciones del PDF](docs/memoria/MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md). **No sustituye al Word/PDF entregable ni está sincronizado automáticamente con él.**
 - `docs/ciberseguridad/`: material reservado para la continuidad del proyecto.
 - `docs/referencias/`: fuentes realmente consultadas.
 - `configs/`: configuraciones saneadas cuando se incorporen.
 
-No se almacenan contraseñas, claves privadas, PSK, licencias, ISO, OVA ni discos de máquinas virtuales.
+No se almacenan contraseñas, claves privadas, PSK, archivos XML de configuración completos, ISO, OVA ni discos de máquinas virtuales. Los hashes de administración capturados en algunas evidencias P19 permanecen fuera de Git hasta su saneamiento.
+
+## Licencia y distribución
+
+**Pendiente de decisión del autor:** todavía no existe un archivo `LICENSE` que conceda permisos de reutilización de este proyecto. No debe darse por aplicada MIT, Apache-2.0 ni otra licencia de manera implícita. Antes del depósito definitivo, elegir una licencia reconocida compatible con la normativa académica y aplicarla solo a los contenidos cuyos derechos puedan licenciarse; las capturas y archivos sensibles no deben hacerse públicos.
