@@ -17,10 +17,10 @@ La campaña experimental P01-P19 está cerrada: **P01-P15 PASS, P16 PARCIAL y P1
 | P09 | PASS | acceso, escritura y lectura Samba autorizados | RQ2/H2 |
 | P10 | PASS | acceso Samba denegado a usuario no autorizado | RQ2/H2 |
 | P11 | PASS | administración SSH autorizada | RQ2/H2 |
-| P12 | PASS | bloqueos de gestión/SSH desde origen no autorizado | RQ2/H2 |
+| P12 | PASS | TCP hacia dos destinos de gestión sin conexión establecida; acceso SMB autorizado (no se acredita qué regla provocó cada fallo) | RQ2/H2 |
 | P13 | PASS | CUPS/IPP y trabajo procesado | RQ2/H2 |
 | P14 | PASS | WiFi pública: Internet permitido e internos/DMZ bloqueados | RQ3/H3 |
-| P15 | PASS | WiFi corporativa: servicios permitidos, gestión bloqueada y DMZ permitida | RQ3/H3 |
+| P15 | PASS | WiFi corporativa: accesos previstos, gestión restringida y TCP/443 a WEB01 (no prueba TLS integral) | RQ3/H3 |
 | P16 | PARCIAL | servicio web local, aislamiento DMZ e identidad del cliente WAN simulado | RQ2/H2 |
 | P17 | PASS | WireGuard, SMB permitido, bloqueos, DNS/Internet y política | RQ2/H2 |
 | P18 | PASS | secuencia WAN principal → failover → backup → failback | RQ4/H4 |
@@ -36,7 +36,7 @@ No se versionan máquinas virtuales, ISO, OVA, VMDK, contraseñas, claves privad
 
 ### P12
 
-Las evidencias finales disponibles acreditan funcionalmente el bloqueo desde PC-Urbanismo hacia servicios administrativos. No debe describirse una captura como log BLOCK de OPNsense si ese fichero no forma parte del conjunto final conservado.
+Las capturas finales muestran intentos TCP sin conexión desde PC-Urbanismo a OPNsense (80) y SW-CPD (443), más conectividad SMB permitida hacia FS01 (445). **Un TCP no establecido no identifica de manera concluyente el firewall ni la regla causante**: también puede influir la disponibilidad del servicio. Las pruebas SSH anotadas en el CSV no deben presentarse como imágenes consolidadas si no están disponibles. No debe describirse una captura como log BLOCK de OPNsense si ese archivo no forma parte del conjunto final conservado.
 
 ### P16
 
