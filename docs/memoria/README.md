@@ -1,6 +1,6 @@
-# Borrador vivo de la memoria del TFG
+# Material de trabajo y trazabilidad de la memoria del TFG
 
-> **Área de trabajo — TFG Tipo B: Investigación aplicada.** Estos documentos sirven para consolidar la memoria académica definitiva a partir del laboratorio y de la campaña P01-P19 ya finalizados.
+> **Área de trabajo — TFG Tipo B: Investigación aplicada.** Los archivos Markdown conservan el desarrollo modular y la trazabilidad histórica de la investigación. La memoria Word/PDF entregable se revisa por separado: **no hay sincronización automática** entre estas versiones.
 
 ## Criterio de trabajo
 
@@ -12,7 +12,7 @@
 - Cada conclusión debe poder trazarse hasta una pregunta/hipótesis, una prueba y una evidencia. RQ4/H4 incorpora formalmente la disponibilidad de la conectividad exterior mediante Multi-WAN, contrastada por P18.
 - Las referencias, figuras y tablas se adaptarán al formato exigido por la plantilla definitiva.
 
-## Estructura canónica
+## Estructura modular histórica del repositorio
 
 1. Introducción y motivación.
 2. Estado del arte / marco tecnológico.
@@ -46,26 +46,13 @@ Discusión y conclusiones
 Memoria Word definitiva
 ```
 
-## Estado de consolidación — 12/10/2026
+## Estado documental — 03/11/2026
 
 La campaña experimental está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P16 permanece como resultado parcial documentado por limitación del entorno experimental; no se fuerza su conversión a PASS.
 
-### Estado por capítulo
+El PDF revisado de 121 páginas contiene 9 capítulos principales y cuatro anexos (A–D), además de los índices de ilustraciones y tablas. Su estructura **no coincide uno a uno** con los nombres numerados de este directorio, que incluyen borradores históricos. No deben utilizarse los Markdown como copia automática del PDF definitivo.
 
-- **00 Resumen/Abstract:** base existente; revisar al final cuando el texto definitivo esté estabilizado.
-- **01 Introducción:** base válida; revisión editorial final pendiente.
-- **02 Estado del arte:** principal vacío de contenido; requiere desarrollo y bibliografía realmente consultada.
-- **03 RQ/H/objetivos:** capítulo canónico `03-preguntas-hipotesis-objetivos.md`, actualizado a RQ1-RQ4/H1-H4.
-- **04 Metodología:** capítulo canónico `04-metodologia.md`.
-- **05 Diseño:** base desarrollada y alineada con la arquitectura final.
-- **06 Implementación:** base desarrollada; requiere revisión editorial y selección de figuras.
-- **07 Experimentos/resultados:** P01-P19 consolidados; requiere maquetación y referencias cruzadas.
-- **08 Discusión:** consolidada a partir de los resultados finales, incluida RQ4/H4; pendiente contraste bibliográfico tras cerrar capítulo 2.
-- **09 Reproducibilidad:** base desarrollada; revisar coherencia con P19 y anexos.
-- **10 Conclusiones:** primera versión final redactada a partir de P01-P19; revisar después del estado del arte/discusión bibliográfica.
-- **11 Referencias:** pendiente de poblar con fuentes realmente consultadas.
-- **12 Declaración IA:** pendiente de adaptar exactamente a la plantilla/normativa de Mundae.
-- **13 Anexos:** estructura A-D definida; selección de evidencias controlada por la matriz maestra de maquetación.
+Las 19 pruebas están cerradas: 18 PASS y P16 PARCIAL. El CSV identifica P01 y P19 como apoyo experimental. La [matriz de maquetación y evidencias](MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md) usa ahora la numeración real de ilustraciones del cuerpo del PDF y no presupone que las imágenes originales estén publicadas en Git.
 
 ## Archivos históricos no canónicos
 
@@ -83,16 +70,15 @@ Su contenido útil se integra, cuando procede, en los capítulos canónicos. No 
 
 ## Maquetación y evidencias
 
-`MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md` define qué evidencias son candidatas para el cuerpo, cuáles se trasladan al Anexo A y cuáles pueden permanecer únicamente como material complementario en Git.
+`MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md` documenta la correspondencia entre P01–P19 y las ilustraciones seleccionadas del PDF, además de las evidencias que permanecen bajo custodia privada.
 
-La numeración de figuras y tablas no se fijará manualmente en Markdown. Se generará en el documento final mediante captions y referencias cruzadas para permitir índice general, índice de figuras, índice de tablas y relación de anexos.
+La numeración y el índice del PDF deben contrastarse con los pies reales de sus 61 ilustraciones y 21 tablas. Los cambios en este repositorio **no corrigen automáticamente** los índices, las referencias cruzadas ni la paginación del Word/PDF.
 
-## Prioridades actuales
+## Pendientes del documento entregable y del repositorio
 
-1. Desarrollar el estado del arte con bibliografía académica/oficial verificable.
-2. Consolidar referencias y citas.
-3. Revisar discusión frente al marco tecnológico.
-4. Revisar implementación y reproducibilidad para eliminar texto provisional.
-5. Seleccionar físicamente las evidencias/figuras del cuerpo y anexos.
-6. Revisar Resumen/Abstract al final.
-7. Trasladar la estructura consolidada a la plantilla Word definitiva.
+1. En el **Word/PDF**, actualizar el índice de ilustraciones y sus referencias internas, reparar las separaciones de títulos/tablas y revisar la Tabla 19 de trazabilidad. No modificar el pie original de ninguna ilustración o tabla salvo decisión expresa del autor.
+2. Verificar las referencias de evidencias con el conjunto original custodiado: una etiqueta en Markdown no demuestra que exista una imagen con ese nombre en Git.
+3. Corregir los metadatos del autor del PDF y reexportar desde la versión Word actual.
+4. En Git, la clasificación de P01, las aclaraciones de P12/P15 y la documentación de pruebas se han ajustado. **La licencia y el acceso al tribunal quedan pendientes de decisión/gestión.**
+
+No publicar XML completo de OPNsense, capturas con hashes de credenciales, claves WireGuard, PSK ni máquinas virtuales.
