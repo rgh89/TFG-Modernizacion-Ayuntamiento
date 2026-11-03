@@ -34,10 +34,10 @@ No se fuerza una captura por cada comprobación. Se priorizan legibilidad, traza
 | P09 | PASS | Samba autorizado | RQ2/H2 |
 | P10 | PASS | Samba denegado | RQ2/H2 |
 | P11 | PASS | SSH administrativo autorizado | RQ2/H2 |
-| P12 | PASS | default-deny y registro de bloqueo | RQ2/H2 |
+| P12 | PASS | TCP de gestión no establecido desde PC-Urbanismo hacia OPNsense/SW-CPD; SMB autorizado hacia FS01. No atribuir un log BLOCK inexistente al conjunto final | RQ2/H2 |
 | P13 | PASS | CUPS, IPP y trabajo procesado | RQ2/H2 |
 | P14 | PASS | WiFi pública: Internet permitido e internos/DMZ bloqueados | RQ3/H3 |
-| P15 | PASS | WiFi corporativa: servicios permitidos, gestión bloqueada y DMZ permitida | RQ3/H3 |
+| P15 | PASS | WiFi corporativa: servicios autorizados, gestión restringida y conectividad **TCP/443** hacia WEB01 (sin prueba TLS completa) | RQ3/H3 |
 | P16 | PARCIAL | WEB01 local + aislamiento DMZ + identidad del cliente WAN simulado | RQ2/H2 |
 | P17 | PASS | WireGuard, SMB permitido, bloqueos, Internet y política | RQ2/H2 |
 | P18 | PASS | secuencia normal → failover → backup → failback | RQ4/H4 |
@@ -45,25 +45,31 @@ No se fuerza una captura por cada comprobación. Se priorizan legibilidad, traza
 
 ## Selección final del Anexo A
 
-- P01: A.1-A.3.
-- P02: A.4.
-- P03: A.5.
-- P04: A.6-A.8.
-- P05: A.9-A.12.
-- P06: A.13-A.15.
-- P07: A.16-A.17.
-- P08: A.18-A.19.
-- P09: A.20.
-- P10: A.21.
-- P11: A.22.
-- P12: A.23-A.24.
-- P13: A.25-A.27.
-- P14: A.28-A.32.
-- P15: A.33-A.36.
-- P16: A.37-A.39.
-- P17: A.40-A.45.
-- P18: A.46-A.52.
-- P19: A.53 para el backup de OPNsense. Solo se añadirá una evidencia adicional si existe realmente y se incorpora a la versión final.
+Las **ilustraciones** de la versión PDF revisada del TFG (121 páginas, noviembre de 2026) tienen numeración correlativa. Este mapa sirve para localizar las capturas **dentro de ese PDF**; no implica que los ficheros originales de cada captura se encuentren en Git.
+
+| Prueba | Ilustraciones en el PDF | Contenido |
+|---|---|---|
+| P01 | 3–5 | LLDP, gestión OPNsense e inventario VMware |
+| P02 | 6 | VLAN SW-CPD |
+| P03 | 7 | Trunk OPNsense–SW-CPD |
+| P04 | 8–10 | Trunks hacia los tres switches de planta |
+| P05 | 11–14 | PC-IT autorizado y accesos de usuarios rechazados |
+| P06 | 15–17 | DHCP de los dos segmentos lógicos Wi-Fi |
+| P07 | 18–19 | DNS y localización AD |
+| P08 | 20–21 | Unión a AD e identidades |
+| P09 | 22 | Samba autorizado |
+| P10 | 23 | Samba denegado |
+| P11 | 24 | SSH administrativo |
+| P12 | 25–26 | TCP de gestión no establecido y SMB permitido; **no** registro de firewall BLOCK |
+| P13 | 27–29 | CUPS, IPP y trabajo impreso |
+| P14 | 30–34 | WIFI_PUBLICA |
+| P15 | 35–38 | WIFI_CORP, TCP/443 de WEB01 incluido |
+| P16 | 39–41 | Servicio WEB01 local, aislamiento DMZ y cliente WAN |
+| P17 | 42–47 | VPN WireGuard |
+| P18 | 48–54 | Failover/failback WAN |
+| P19 | 55 | Exportación OPNsense; documentación adicional en anexos B y D |
+
+Las ilustraciones **1–2** se encuentran en el capítulo 3 (escenario inicial y topología), y **56–61** corresponden a la documentación complementaria de los anexos B y D. El índice del PDF entregable debe actualizarse a partir de los pies existentes, sin renombrarlos.
 
 ## Tratamiento de P16
 
