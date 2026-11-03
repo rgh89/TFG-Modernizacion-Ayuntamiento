@@ -38,7 +38,7 @@ Quedan fuera del alcance principal una adecuación completa al ENS, MAGERIT, SIE
 - `docs/implementacion/`: construcción y estado técnico del laboratorio.
 - `docs/pruebas/`: campaña experimental y dataset de resultados.
 - `docs/evidencias/`: registro, plan y [criterios de cierre/custodia](docs/evidencias/CIERRE-EVIDENCIAS-2026-10-19.md).
-- `docs/memoria/`: documentos de trabajo e histórico modular; [matriz de correspondencia con las ilustraciones del PDF](docs/memoria/MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md). **No sustituye al Word/PDF entregable ni está sincronizado automáticamente con él.**
+- `docs/defensa/`: [guía de presentación, tiempos, evidencias y preguntas del tribunal](docs/defensa/README.md).\n- `docs/memoria/`: documentos de trabajo e histórico modular; [matriz de correspondencia con las ilustraciones del PDF](docs/memoria/MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md). **No sustituye al Word/PDF entregable ni está sincronizado automáticamente con él.**
 - `docs/ciberseguridad/`: material reservado para la continuidad del proyecto.
 - `docs/referencias/`: fuentes realmente consultadas.
 - `configs/`: configuraciones saneadas cuando se incorporen.
