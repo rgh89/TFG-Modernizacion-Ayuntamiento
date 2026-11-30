@@ -1,8 +1,8 @@
-# TFG - Diseño e implementación de una red segmentada y segura para un entorno municipal
+# Modernización tecnológica de un Ayuntamiento — TFG de Ingeniería Informática
 
-Repositorio de trabajo del Trabajo Fin de Grado de Ingeniería Informática, planteado como **TFG Tipo B — Investigación aplicada**.
+Repositorio del Trabajo Fin de Grado de Ingeniería Informática, **tipología B — Investigación aplicada**. La memoria Word/PDF oficial se facilita al tutor y al tribunal por el canal académico. Los documentos de `docs/memoria/` son borradores y materiales históricos, no una copia actualizada del PDF entregable.
 
-El proyecto diseña, implementa y valida experimentalmente una arquitectura de red segmentada para un ayuntamiento ficticio de pequeño tamaño. El laboratorio reproduce los elementos necesarios para comprobar VLAN, trunks 802.1Q, routing inter-VLAN, política de firewall, servicios corporativos, Wi-Fi, DMZ, acceso remoto y continuidad básica de Internet.
+El proyecto diseña, implementa y valida experimentalmente una arquitectura de red segmentada para un escenario representativo de un ayuntamiento de pequeño tamaño, sin mediciones en una red municipal real. El laboratorio reproduce los elementos necesarios para comprobar VLAN, trunks 802.1Q, routing inter-VLAN, política de firewall, servicios corporativos, Wi-Fi, DMZ, acceso remoto y continuidad básica de Internet.
 
 ## Solución implementada
 
@@ -24,7 +24,9 @@ FortiGate-VM fue evaluado inicialmente, pero se descartó para la validación pr
 
 La campaña experimental P01-P19 está cerrada: **P01-P15 PASS, P16 PARCIAL y P17-P19 PASS**. P16 conserva como limitación experimental que **no se demostró la publicación HTTPS de extremo a extremo** ni se determinó su causa; no se presenta como PASS. P18 prueba *failover/failback* funcional, sin tiempos medidos ni alta disponibilidad integral. P19 documenta inventario, persistencia y copias de configuración, pero **no** una restauración completa desde cero. P12 y P15 se describen con el alcance exacto de las comprobaciones de conectividad realizadas.
 
-Las pruebas y su trazabilidad se encuentran en [resultados.csv](docs/pruebas/resultados.csv), la [documentación de pruebas](docs/pruebas/README.md), el [registro de evidencias](docs/evidencias/registro-evidencias.md) y la [guía de reconstrucción](docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md). Las capturas originales y exportaciones sensibles pueden estar únicamente bajo custodia privada: no se presupone que todas estén alojadas en Git.
+Las pruebas y su trazabilidad se encuentran en [resultados.csv](docs/pruebas/resultados.csv), la [documentación de pruebas](docs/pruebas/README.md), el [registro de evidencias](docs/evidencias/registro-evidencias.md) y la [guía de reconstrucción](docs/implementacion/GUIA-REPRODUCCION-LABORATORIO.md). El [manifiesto de origen de evidencias](docs/evidencias/MANIFIESTO-ORIGEN-2026.md) identifica 23 capturas seleccionadas con nombres, tamaños y huellas SHA-256 cotejables con el ZIP original. Las capturas y exportaciones sensibles no se alojan en GitHub. El [paquete de evidencias seleccionado](docs/evidencias/MANIFIESTO-ORIGEN-2026.md) debe facilitarse por un canal privado al tribunal cuando proceda.
+
+La coherencia documental de los 19 resultados se comprueba ejecutando `python scripts/validar_campana.py`. Para inventariar el ZIP privado sin extraer secretos: `python scripts/inventariar_zip_evidencias.py /ruta/Informe.zip --salida inventario.csv`. Véase [guía de scripts](scripts/README.md). Estos scripts no sustituyen la revisión de evidencias.
 
 ## Alcance
 
@@ -38,13 +40,22 @@ Quedan fuera del alcance principal una adecuación completa al ENS, MAGERIT, SIE
 - `docs/implementacion/`: construcción y estado técnico del laboratorio.
 - `docs/pruebas/`: campaña experimental y dataset de resultados.
 - `docs/evidencias/`: registro, plan y [criterios de cierre/custodia](docs/evidencias/CIERRE-EVIDENCIAS-2026-10-19.md).
-- `docs/defensa/`: [guía de presentación, tiempos, evidencias y preguntas del tribunal](docs/defensa/README.md).\n- `docs/memoria/`: documentos de trabajo e histórico modular; [matriz de correspondencia con las ilustraciones del PDF](docs/memoria/MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md). **No sustituye al Word/PDF entregable ni está sincronizado automáticamente con él.**
+- `docs/defensa/`: [guía de presentación, tiempos, evidencias y preguntas del tribunal](docs/defensa/README.md).
+- `scripts/`: [validación del CSV e inventariado de evidencias](scripts/README.md).
+- `docs/memoria/`: documentos de trabajo e histórico modular; [matriz de correspondencia con las ilustraciones del PDF](docs/memoria/MATRIZ-MAESTRA-MAQUETACION-EVIDENCIAS.md). **No sustituye al Word/PDF entregable ni está sincronizado automáticamente con él.**
 - `docs/ciberseguridad/`: material reservado para la continuidad del proyecto.
 - `docs/referencias/`: fuentes realmente consultadas.
-- `configs/`: configuraciones saneadas cuando se incorporen.
+- `configs/`: documentación de interfaces y criterios para generar configuraciones saneadas. No se distribuyen exportaciones completas ni secretos.
 
 No se almacenan contraseñas, claves privadas, PSK, archivos XML de configuración completos, ISO, OVA ni discos de máquinas virtuales. Los hashes de administración capturados en algunas evidencias P19 permanecen fuera de Git hasta su saneamiento.
 
 ## Licencia y distribución
 
-**Pendiente de decisión del autor:** todavía no existe un archivo `LICENSE` que conceda permisos de reutilización de este proyecto. No debe darse por aplicada MIT, Apache-2.0 ni otra licencia de manera implícita. Antes del depósito definitivo, elegir una licencia reconocida compatible con la normativa académica y aplicarla solo a los contenidos cuyos derechos puedan licenciarse; las capturas y archivos sensibles no deben hacerse públicos.
+Los materiales técnicos propios del repositorio se ofrecen bajo [licencia MIT](LICENSE) con las exclusiones y condiciones indicadas en [LICENSING.md](LICENSING.md). **MIT permite también la reutilización comercial**, por lo que su alcance debe ser conocido por el autor. No incluye credenciales, sistemas de terceros, copias de seguridad originales, capturas sensibles ni la memoria académica entregada separadamente.
+
+## Estado de entrega
+
+- **Campaña de pruebas:** cerrada (18 PASS, P16 PARCIAL); CSV y documentación disponibles.
+- **Documentación, trazabilidad y comprobaciones:** preparadas; las capturas originales se custodian fuera del repositorio.
+- **Pendiente administrativo:** facilitar el PDF definitivo y la selección de evidencias al tribunal por un canal apropiado, y conceder acceso al repositorio privado **como mínimo 48 horas antes de la defensa**.
+- **Revisión técnica:** las pruebas negativas de TCP no permiten atribuir causalidad a una regla sin registros; no se debe declarar restauración completa ni publicación HTTPS exterior demostrada.
