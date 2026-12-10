@@ -1,5 +1,7 @@
 # Modernización tecnológica de un Ayuntamiento — TFG de Ingeniería Informática
 
+> **Para el director del TFG:** [Guía de revisión para Javier Plitt-Stevens](docs/GUIA-PARA-EL-TUTOR.md). Incluye los accesos directos a la arquitectura, la matriz de pruebas, los resultados, las evidencias disponibles y las limitaciones. La memoria oficial se comparte por separado mediante el canal académico.
+
 Repositorio del Trabajo Fin de Grado de Ingeniería Informática, **tipología B — Investigación aplicada**. La memoria Word/PDF oficial se facilita al tutor y al tribunal por el canal académico. Los documentos de `docs/memoria/` son borradores y materiales históricos, no una copia actualizada del PDF entregable.
 
 El proyecto diseña, implementa y valida experimentalmente una arquitectura de red segmentada para un escenario representativo de un ayuntamiento de pequeño tamaño, sin mediciones en una red municipal real. El laboratorio reproduce los elementos necesarios para comprobar VLAN, trunks 802.1Q, routing inter-VLAN, política de firewall, servicios corporativos, Wi-Fi, DMZ, acceso remoto y continuidad básica de Internet.
