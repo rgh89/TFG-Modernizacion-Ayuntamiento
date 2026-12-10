@@ -1,0 +1,53 @@
+# Ficheros y credenciales locales: nunca versionar
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.p8
+*.ovpn
+*.kdbx
+*.jks
+*.keystore
+*privatekey*
+*private_key*
+*secrets*
+*credentials*
+
+# Exportaciones potencialmente sensibles de dispositivos
+*.xml
+*.backup
+*.bak
+*.cfg.backup
+*config*.tar.gz
+
+# Imágenes, máquinas virtuales y paquetes grandes
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.vmsd
+*.vmsn
+*.vmem
+*.nvram
+*.ova
+*.ovf
+*.iso
+*.qcow2
+*.vbox
+*.zip
+*.7z
+*.rar
+
+# Evidencias originales y datos de custodia local
+inventario_evidencias_local.csv
+originales/
+evidencias_originales/
+privado/
+private/
+__pycache__/
+*.pyc
+
+# El .gitignore NO elimina archivos ya versionados ni borra el historial Git.
